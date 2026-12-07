@@ -1,0 +1,27 @@
+## BFS classical clamp, full beta
+A V= -1.498158 -1.497315 -1.497755 -1.497888 -1.497946 -1.497979
+  rel.change %: -0.056 +0.029 +0.009 +0.004 +0.002
+  triplet meshes 0,1,2: p_obs=0.94  Aitken limit=-1.497604
+  triplet meshes 1,2,4: p_obs=1.20  Aitken limit=-1.498094
+E V= +0.193425 +0.193585 +0.193502 +0.193476 +0.193465 +0.193459
+  rel.change %: +0.083 -0.043 -0.013 -0.006 -0.003
+  triplet meshes 0,1,2: p_obs=0.94  Aitken limit=+0.193530
+  triplet meshes 1,2,4: p_obs=1.20  Aitken limit=+0.193437
+## BFS all-derivative root, full beta
+A V= -1.526595 -1.509470 -1.502773 -1.500906 -1.500067 -1.499598
+  rel.change %: -1.122 -0.444 -0.124 -0.056 -0.031
+  triplet meshes 0,1,2: p_obs=1.35  Aitken limit=-1.498473
+  triplet meshes 1,2,4: p_obs=1.31  Aitken limit=-1.498231
+E V= +0.186409 +0.190915 +0.192555 +0.192957 +0.193124 +0.193212
+  rel.change %: +2.417 +0.859 +0.209 +0.086 +0.045
+  triplet meshes 0,1,2: p_obs=1.46  Aitken limit=+0.193493
+  triplet meshes 1,2,4: p_obs=1.53  Aitken limit=+0.193427
+## Q9 classical clamp, full beta
+A V= -1.505222 -1.500495 -1.498991 -1.498594 -1.498421 -1.498328
+  rel.change %: -0.314 -0.100 -0.027 -0.012 -0.006
+  triplet meshes 0,1,2: p_obs=1.65  Aitken limit=-1.498290
+  triplet meshes 1,2,4: p_obs=1.40  Aitken limit=-1.498074
+E V= +0.192083 +0.192981 +0.193267 +0.193342 +0.193375 +0.193393
+  rel.change %: +0.467 +0.148 +0.039 +0.017 +0.009
+  triplet meshes 0,1,2: p_obs=1.65  Aitken limit=+0.193400
+  triplet meshes 1,2,4: p_obs=1.40  Aitken limit=+0.193441

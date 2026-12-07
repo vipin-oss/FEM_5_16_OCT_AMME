@@ -67,3 +67,7 @@ No equations or numerical outcomes have been changed in order to populate this f
 
 ### Scientific provenance of the two-panel polarity figure
 The 48x24 classical-clamp sample values come from the stored 3x3 alpha grid. An affine fit gives `V_E = 0.01529186*alpha1 + 0.03253166*alpha3` V (alpha quantities in units of 1e-6 K^-1); the largest fit residual is approximately 2.3e-14 V. The model's zero-voltage line is `alpha3 = -0.4700607985*alpha1`. The zero crossing at nominal `alpha1 = 21.8` occurs near `alpha3 = -10.2473` (in the same scaled units), outside the original 3-point alpha3 grid. This is an exact affine fixed-mesh model consequence, NOT an independently performed FE run. No 3D alpha surface or joint uncertainty ellipse is included. The compiler must be started at repository root to resolve figure CSV paths. This presentation follows a separate independent-referee assessment that rejected using a fixed figure count as a scientific target.
+
+
+## Q1 upgrade baseline (WP0)
+Frozen source commit: `226cc57bf8e2eb67271803b0b6e173fca8419d49`. The five original scripts were executed unmodified in an isolated workspace on 2026-12-07. Logs, environment and CSVs are in `verification/results_baseline/`. The 80x40 classical clamp D/A/E results match the stated reference at relative tolerance 1e-9. No scientific claim has been revised in WP0.
