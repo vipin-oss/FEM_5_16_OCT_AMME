@@ -6,3 +6,5 @@ WP3: published exact electromechanical reference matched within 0.295% (rounded 
 WP4 checkpoint: same-source five-point fit reverses nominal Case E sign; sensitivity evidence, not proof of local 300 K coefficient. SI unavailable. See WP4_MATERIAL_AUDIT.md. WP4 incomplete, WP5–7 not started; author decision required.
 
 WP2 extension: 3D nominal Case E positive at W/h 50 and 100 (both meshes), omitted-y negative; Case A stays negative. Finite-span gap decreases with L/h. See WP2_EXTENSION.md.
+
+WP4: diagnostic complete as scoped; local 300 K coefficient not identifiable from available sparse points, independent compatible dataset not found, Eklund SI pending. WP4_HIGH_RISK.md.
