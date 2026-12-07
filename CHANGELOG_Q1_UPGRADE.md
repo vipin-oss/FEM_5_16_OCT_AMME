@@ -118,3 +118,9 @@ bracket CSVs and a two-panel plot. Added the scoped material sensitivity table,
 figure and wording; clarified mixed-source accuracy interpretation and S3
 wording. Alpha superposition and prior nominal/WP6c values were regression
 checked; interpolation is visualization/estimation only, not a certified root.
+
+## WP6e
+Source and provenance corrections only: user-reported independent SI PDF
+verification and S3 rows, corrected measured/fitted Zgonik d-value attribution,
+Lang ceramic and transition-temperature context, line-specific number mapping,
+and submission checklist. No new physics or FE solve.

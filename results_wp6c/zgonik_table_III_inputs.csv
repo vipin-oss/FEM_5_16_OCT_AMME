@@ -1,3 +1,5 @@
-parameter,value,accuracy,unit,source
-d31,-33.4,2,pm/V,"user-supplied PDF text extract, Table III page 8, 23 C"
-d33,90,5,pm/V,"user-supplied PDF text extract, Table III page 8, 23 C"
+parameter,value,unit,kind,accuracy,accuracy_source,source_note
+d31,-33.4,pm/V,fitted,,,"Table I/III fitted value; user-reported; Table III cell OCR-garbled in available extract"
+d31,-32.5,pm/V,measured,2,Table III,"user-reported; Table III cell OCR-garbled in available extract"
+d33,90,pm/V,fitted,,,"Table I fitted value; user-reported; Table III cell OCR-garbled in available extract"
+d33,90,pm/V,measured,5,text/Table I,"user-reported; Table III cell OCR-garbled in available extract"

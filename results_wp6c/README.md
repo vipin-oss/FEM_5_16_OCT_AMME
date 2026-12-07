@@ -15,10 +15,11 @@ points for display, not additional FE solves.
 
 `free_body_diagnostic.csv`: p2=e31*(2 alpha1)+e33*alpha3; d-c form uses
 E=0 and e31=d31*(c11+c12)+d33*c13, e33=2*d31*c13+d33*c33.
-The d coefficients are derived Table III values, not independent inputs to the
-FE sensitivity; e and d-c forms need not coincide after rounding and measurement.
+The d-c diagnostic uses fitted d31=-33.4 and d33=90, not independent inputs to the
+FE sensitivity; measured/fitted provenance and accuracy labels are corrected in
+`zgonik_table_III_inputs.csv` and `CLAIM_LEDGER.md`; e and d-c forms need not coincide after rounding and measurement.
 The diagnostic uses alpha1=21.8 and alpha3=-4.3 in micro/K and p1=-341 in
-microC/m2/K. Eklund S3 -341, +72, -269 are verified per user confirmation;
+microC/m2/K. Eklund S3 -341, +72, -269 are verified from the SI PDF, as reported by the user;
 Eklund main text reports -270 and its cited Lang et al. range -180 to -230;
 Lang original was not inspected. These are mixed-source consistency checks,
 not a consistent material dataset, validation or a resolved sign convention.

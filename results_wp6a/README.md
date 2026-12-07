@@ -26,8 +26,8 @@ zz and z-electric components, right hand side [beta*,-p*], with full
 condensed constitutive blocks; voltage is -E_z DeltaT h/2 for the linear
 thermal profile. Local lambda is not a function of W/h in this work.
 
-Secondary diagnostic: Table S3 p1/p2 values were **provided by the user**, not
-independently retrieved or verified in this run. The e/alpha inputs are from
+Secondary diagnostic: Eklund and Karttunen SI Table S3 was verified from the SI PDF, as reported
+by the user; the assistant did not personally inspect the PDF in this run. The e/alpha inputs are from
 the mixed-source nominal code; this is a consistency diagnostic, **not a
 valid combined material dataset or physical validation**. Eklund DFT e_ij and
 alpha values from the main paper: NOT AVAILABLE in this run. External thermal

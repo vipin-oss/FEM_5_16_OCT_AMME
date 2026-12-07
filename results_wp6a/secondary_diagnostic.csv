@@ -1,7 +1,7 @@
 quantity,value,unit,source
-p1,-341.0,microC/m2/K,"user-provided Eklund SI S3 transcription, not independently checked"
-p2,72.0,microC/m2/K,"user-provided Eklund SI S3 transcription, not independently checked"
-total,-269.0,microC/m2/K,sum of user-provided values
+p1,-341.0,microC/m2/K,"Eklund and Karttunen SI Table S3, verified from the SI PDF"
+p2,72.0,microC/m2/K,"Eklund and Karttunen SI Table S3, verified from the SI PDF"
+total,-269.0,microC/m2/K,"Eklund and Karttunen SI Table S3, verified from the SI PDF"
 e31,-0.7,C/m2,program/verification/tpfem.py
 e33,6.7,C/m2,program/verification/tpfem.py
 alpha1,21.8,micro/K,program/verification/tpfem.py
