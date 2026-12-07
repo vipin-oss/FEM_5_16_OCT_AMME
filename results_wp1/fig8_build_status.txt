@@ -1,0 +1,1 @@
+NOT RUN: pdflatex is not installed; source-to-PDF equivalence remains unverified.
