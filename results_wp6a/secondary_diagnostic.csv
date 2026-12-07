@@ -1,0 +1,10 @@
+quantity,value,unit,source
+p1,-341.0,microC/m2/K,"user-provided Eklund SI S3 transcription, not independently checked"
+p2,72.0,microC/m2/K,"user-provided Eklund SI S3 transcription, not independently checked"
+total,-269.0,microC/m2/K,sum of user-provided values
+e31,-0.7,C/m2,program/verification/tpfem.py
+e33,6.7,C/m2,program/verification/tpfem.py
+alpha1,21.8,micro/K,program/verification/tpfem.py
+alpha3_nominal,-4.300000000000001,micro/K,program/verification/tpfem.py
+nominal_p2_from_mixed_tensors,-59.330000000000005,microC/m2/K,2*e31*alpha1+e33*alpha3
+alpha3_required_for_transcribed_p2,15.301492537313433,micro/K,(p2-2*e31*alpha1)/e33

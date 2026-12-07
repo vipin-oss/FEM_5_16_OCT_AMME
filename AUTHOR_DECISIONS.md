@@ -7,3 +7,15 @@
 - WP4 STOP: approve conditional confinement/material sensitivity framing rather than robust universal reversal. Supply Eklund supplementary Table S3; independent matching near-300 K alpha evidence not verified.
 
 - Author approved conditional polarity framing; old WP4 stop cleared. Eklund SI still pending. WP3 new stop: thermal benchmark comparison mismatch, reproduce only after clarification/author approval. WP5 skipped; WP6 awaiting separate approval.
+
+## WP6a / prospective WP6b decisions
+
+- Review the phase-map assumptions, sampled-width interpolation, mixed-source
+  material limitations, and the user-provided Eklund S3 transcription against
+  the actual SI before permitting any material claim.
+- Decide and document FEM_4 overlap/disclosure; author names, affiliations,
+  journal selection and cover-letter declarations require author confirmation.
+- Identify a verified reference for any claim that simplified thermal reduction
+  is used in prior literature; otherwise retain `[ref needed]` and do not
+  assert that claim as established.
+- WP6b is not started and requires a separate go-ahead after reviewing WP6a.

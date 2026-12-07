@@ -128,3 +128,22 @@ See `results_width_refinement/fully_constrained_thermal.csv`.
 The free-block p1+p2 identity is consistent with the stated code convention,
 but correspondence to Eklund source signs remains UNRESOLVED pending its SI.
 See `results_width_refinement/free_block_conventions.md`. WP6 not undertaken.
+
+## WP6a preliminary computations (no manuscript draft)
+
+Added 42 independent basis/nominal FE solves spanning six 3D widths, two
+mesh levels and the 2D plane stress/strain limits. Case E nominal-combination
+residuals are at most 7.1e-14 V. Full and half-width level-2 nominal results
+match prior full-width outputs at widths 40, 50 and 100. The greatest
+level-1-to-level-2 nominal-voltage change in the sampled widths is about
+0.0022 V; this is not a continuum error bound. See `results_wp6a/`.
+
+The local interior formula returns lambda=0.473564...; no mapping from lambda
+to width is implied. The provided Eklund S3 values and the nominal mixed-source
+tensor diagnostic are inconsistent; the S3 numbers were supplied by the user
+and were not independently source-verified in this run. DFT inputs NOT
+AVAILABLE. The phase diagram interpolates between sampled widths solely for
+visualization, and its bands use the four-point fit SE conditionally.
+External thermal benchmark NOT VERIFIED; third lateral level and experimental
+validation NOT DONE. `NUMBER_TO_SOURCE.md` maps preliminary numbers to outputs.
+WP6b manuscript work has not started, pending user review.

@@ -1,0 +1,5 @@
+Python: see environment.log
+Dependencies: numpy 2.4.6, scipy 1.17.1, matplotlib 3.11.2
+Deterministic; no random seed. OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1.
+3D process address-space ceiling 3300000 KiB; each solve serial.
+Source base: integration commit ed4da5106d7c3c030d2af337a5cc9c6e4bdb31a4.
