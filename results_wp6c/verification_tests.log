@@ -1,0 +1,98 @@
+=== unit_tests.py ===
+PASS  linear-field recovery (elastic energy rel. error): 3.568e-15 (tol 1e-12)
+PASS  partition of unity / load kernel (eps.beta*area): 2.909e-15 (tol 1e-12)
+PASS  linear potential energy: 2.044e-16 (tol 1e-12)
+PASS  reduced-matrix symmetry: 2.405e-17 (tol 1e-12)
+PASS  zero-alpha null, Case E (V): 0.000e+00 (tol 1e-12)
+PASS  zero-p: Case A == Case E: 0.000e+00 (tol 1e-10)
+PASS  Case D vs exact 1D (rel.): -1.523e-13 (tol 1e-10)
+PASS  p3 linearity max residual (V): 4.885e-15 (tol 1e-09)
+slope per unit p3 scale: -1.690900355902579
+PASS  4x4 vs 6x6 Gauss Kuu (rel.): 3.733e-16 (tol 1e-12)
+PASS  solve_bfs zero temperature: all fields: 0.000e+00 (tol 1e-12)
+PASS  solve_q9 zero temperature: all fields: 0.000e+00 (tol 1e-12)
+PASS  BFS default is classical: 0.000e+00 (tol 1e-12)
+=== test_confinement.py ===
+PASS stress condensation
+PASS electric condensation
+PASS transverse spring equilibrium
+PASS stress condensation
+PASS electric condensation
+PASS transverse spring equilibrium
+PASS stress condensation
+PASS electric condensation
+PASS transverse spring equilibrium
+PASS stress condensation
+PASS electric condensation
+PASS transverse spring equilibrium
+PASS stress condensation
+PASS electric condensation
+PASS transverse spring equilibrium
+PASS stress condensation
+PASS electric condensation
+PASS transverse spring equilibrium
+PASS stress condensation
+PASS electric condensation
+PASS transverse spring equilibrium
+PASS stress condensation
+PASS electric condensation
+PASS transverse spring equilibrium
+PASS stress condensation
+PASS electric condensation
+PASS transverse spring equilibrium
+PASS stress condensation
+PASS electric condensation
+PASS transverse spring equilibrium
+PASS stress condensation
+PASS electric condensation
+PASS transverse spring equilibrium
+PASS stress condensation
+PASS electric condensation
+PASS transverse spring equilibrium
+PASS stress condensation
+PASS electric condensation
+PASS transverse spring equilibrium
+PASS stress condensation
+PASS electric condensation
+PASS transverse spring equilibrium
+PASS stress condensation
+PASS electric condensation
+PASS transverse spring equilibrium
+PASS stress condensation
+PASS electric condensation
+PASS transverse spring equilibrium
+PASS hex8 affine electroelastic energy
+PASS hex8 relative symmetry
+=== test_graded_width.py ===
+PASS positive, symmetric, nested lateral meshes
+PASS affine 3D electroelastic element patch
+=== test_wp1.py ===
+PASS classical D: -3.4386472481393 V
+PASS classical A: -1.49797881392475 V
+PASS classical E: +0.193459055513249 V
+PASS all D: -3.4386472481393 V
+PASS all A: -1.49959799768497 V
+PASS all E: +0.193211761037157 V
+PASS default clamp, zero-temperature and zero-alpha regression checks
+=== test_wp6a.py ===
+PASS phase nominal against independent prior full-width 3D CSV at 40/50/100
+PASS interior root and 42 basis/check solves; root 0.47356419149323026
+=== test_wp6c.py ===
+PASS WP6c: 36 unique cases, residuals, nominal baselines, diagnostic identities and 11 input records
+PASS manuscript sensitivity table transcription
+=== audit_wp6b_numbers.py ===
+PASS five cited keys and one Introduction reference placeholder
+PASS width table E/A transcription
+PASS analytic constraint, published discrepancy, MMS and e=0 numeric statements
+PASS interior zero/endpoints, phase-map residual and mesh sensitivity
+PASS mixed-source diagnostic calculations; SI transcription separately user-confirmed
+PASS all 8 lattice table rows and both reported uncertainties against transcribed CSV
+Audit scope: selected numerical claims, not validation or full source verification.
+=== check_wp6b_latex.py ===
+PASS manuscript_FINEL.tex balanced braces/environments, input and figure paths, labels/refs, citations, protected metadata; cited keys: Nakatani2016,Pouladkhan2021,Nakatani2016,EklundKarttunen2023,Yang2005,EklundKarttunen2023,Zgonik1994,Nakatani2016,EklundKarttunen2023
+PASS manuscript_IJES_anonymized.tex balanced braces/environments, input and figure paths, labels/refs, citations, protected metadata; cited keys: Nakatani2016,Pouladkhan2021,Nakatani2016,EklundKarttunen2023,Yang2005,EklundKarttunen2023,Zgonik1994,Nakatani2016,EklundKarttunen2023
+PASS abstract.tex braces
+PASS highlight.tex braces
+PASS cover letter and title-page unchanged
+REF NEEDED: simplified-reduction literature use; manual reference verification required
+STATIC CHECK ONLY: does not replace pdflatex/BibTeX or editorial review
