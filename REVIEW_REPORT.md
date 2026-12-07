@@ -147,3 +147,25 @@ visualization, and its bands use the four-point fit SE conditionally.
 External thermal benchmark NOT VERIFIED; third lateral level and experimental
 validation NOT DONE. `NUMBER_TO_SOURCE.md` maps preliminary numbers to outputs.
 WP6b manuscript work has not started, pending user review.
+
+## WP6b draft checkpoint
+
+Both manuscript frontmatter files now input the same self-contained WP6b body;
+abstract and highlights are reframed around conditional Case E polarity and
+sampled Case A. The weak form, element description, local condensation and
+interior formula are included. FEM_4 is unpublished per user and is not cited;
+author overlap/disclosure decision remains open. The supplied Eklund S3 values
+are confirmed independently per the user; this session did not inspect the SI
+and DFT material inputs remain unavailable. The sign discrepancy is unresolved.
+
+The paper retains [ref needed] for a literature-use claim on the omitted
+expansion, and treats the phase figure as interpolated. Manuscript numbers are
+mapped in NUMBER_TO_SOURCE.md. No authors, affiliations, journal macro,
+funding, declarations or cover-letter wording were changed. Numerical
+verification is not experimental validation; the external thermal benchmark
+and full third lateral level remain incomplete.
+
+LaTeX compilation: NOT DONE (`pdflatex`/BibTeX unavailable). The static
+brace, environment, label/reference, citation-key, figure-path and protected
+metadata checks are in `results_wp6b/latex_static.log`; these are not a
+substitute for a LaTeX build or editorial review.

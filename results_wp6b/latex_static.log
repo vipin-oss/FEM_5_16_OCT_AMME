@@ -1,0 +1,7 @@
+PASS manuscript_FINEL.tex balanced braces/environments, input and figure paths, labels/refs, citations, protected metadata; cited keys: Nakatani2016,Pouladkhan2021,Nakatani2016,EklundKarttunen2023,Zgonik1994,Nakatani2016,EklundKarttunen2023
+PASS manuscript_IJES_anonymized.tex balanced braces/environments, input and figure paths, labels/refs, citations, protected metadata; cited keys: Nakatani2016,Pouladkhan2021,Nakatani2016,EklundKarttunen2023,Zgonik1994,Nakatani2016,EklundKarttunen2023
+PASS abstract.tex braces
+PASS highlight.tex braces
+PASS cover letter and title-page unchanged
+REF NEEDED: simplified-reduction literature use; manual reference verification required
+STATIC CHECK ONLY: does not replace pdflatex/BibTeX or editorial review

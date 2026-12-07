@@ -92,3 +92,13 @@ fully constrained uniform-temperature e=0 face-reaction benchmark, and
 free-block sign conventions marked unresolved pending Eklund SI. Attempted
 third lateral level with MINRES; no converged solution was produced. WP6 and
 manuscript edits not undertaken.
+
+## WP6b draft
+
+Reframed the shared abstract, highlights and two manuscript frontmatter files;
+added a self-contained shared formulation, numerical verification, conditional
+results, limitations and appendices. FEM_4 is unpublished and not cited.
+Preserved authors, affiliations, journal macro, declarations and cover letter.
+Added Pouladkhan bibliographic entry checked against the issue page. Eklund SI
+transcription verification is recorded as user confirmation, with DFT input
+and sign mismatch unresolved. Compilation status is recorded in the check log.

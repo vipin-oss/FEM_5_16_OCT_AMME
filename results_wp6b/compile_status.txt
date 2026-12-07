@@ -1,0 +1,3 @@
+NOT DONE: pdflatex and BibTeX are not installed in this environment.
+Static structural checks: latex_static.log; these do not prove compilability,
+layout, bibliography rendering, or scientific validity.

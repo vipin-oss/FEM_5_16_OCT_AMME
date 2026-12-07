@@ -1,0 +1,371 @@
+\section{Introduction}
+\label{sec:introduction}
+Temperature changes in a pyroelectric crystal produce polarization changes
+through both the fixed-strain response and deformation-mediated piezoelectric
+coupling. In a constrained body the latter contribution depends on the strain
+field and on the thermal expansion in all material directions. A reduction of
+the constitutive law before the full thermal stress is formed can therefore
+change the computed thermal loading. A documented prior use of such a
+simplification in the literature has not been established here [ref needed].
+
+The effect of transverse restraint and thermal-expansion uncertainty on the
+polarity of the predicted thermopiezoelectric voltage is examined for a
+barium titanate microcantilever. Variable-temperature lattice measurements
+provide the input data for an assessment of the expansion coefficients
+\cite{Nakatani2016}. The model combines material constants from different
+sources and is not a representation of a single independently characterized
+specimen. Two-dimensional reductions and finite-width three-dimensional
+calculations are compared under the same idealized thermal and electrode
+conditions. A diagnostic case with zero primary pyroelectric coefficient is
+reported separately from the total coupled response.
+
+\section{Formulation}
+\label{sec:formulation}
+\subsection{Constitutive equations and loading}
+Let $\bm\varepsilon$ denote small strain in engineering-Voigt notation,
+$\bm E=-\nabla\phi$ the electric field, and $\theta=T-T_0$ the prescribed
+temperature increment. The stress-charge equations are
+\begin{equation}
+\bm\sigma=\mathbf C(\bm\varepsilon-\bm\alpha\theta)-\mathbf e^{T}\bm E,
+\qquad
+\bm D=\mathbf e\bm\varepsilon+\bm\kappa\bm E+\bm p\theta .
+\label{eq:constitutive}
+\end{equation}
+Here $\bm p$ is the fixed-strain, fixed-electric-field pyroelectric coefficient,
+$\mathbf C$ is the elastic stiffness, $\mathbf e$ is the piezoelectric stress
+matrix and $\bm\kappa$ is the permittivity at fixed strain. For the tetragonal
+material poled along $z$, the normal thermal strain is
+$(\alpha_1,\alpha_1,\alpha_3)\theta$. The full three-dimensional thermal
+stress vector $\bm\beta=\mathbf C\bm\alpha$ is formed before any transverse
+strain is constrained or eliminated. In plane strain its normal components
+are
+\begin{equation}
+\beta_{xx}=(C_{11}+C_{12})\alpha_1+C_{13}\alpha_3,\qquad
+\beta_{zz}=2C_{13}\alpha_1+C_{33}\alpha_3 .
+\label{eq:beta}
+\end{equation}
+The comparison in which the $y$-axis thermal expansion is set to zero before
+this contraction is a counterfactual, not a material law for a free edge.
+
+The assumed electric enthalpy density, apart from terms depending only on
+$\theta$, is
+\begin{equation}
+\mathcal H=\tfrac12\bm\varepsilon^T\mathbf C\bm\varepsilon
+ -\bm\varepsilon^T\mathbf e^T\bm E-\tfrac12\bm E^T\bm\kappa\bm E
+ -\theta\bm\beta^T\bm\varepsilon-\theta\bm p^T\bm E .
+\label{eq:enthalpy}
+\end{equation}
+For the cantilever calculations a linear temperature increment
+$\theta(z)=\Delta T\,z/h$ is prescribed. The root is mechanically fixed, the
+remaining external mechanical surfaces are traction-free, the bottom
+electrode is grounded and the top electrode is equipotential with zero net
+free charge. Lateral surfaces of the finite-width model are mechanically free
+and electrically insulating. The signed voltage is the top potential relative
+to the bottom potential.
+
+Case A retains the nominal fixed-strain primary coefficient and all
+piezoelectric couplings. Case E sets the three-dimensional primary coefficient
+$p_3$ to zero before reduction and retains the piezoelectric coupling and the
+full thermal contraction. Case E is a diagnostic counterfactual, not the
+total pyroelectric response. Case D suppresses the piezoelectric coupling
+while retaining the primary pyroelectric coefficient. Case voltages are not
+assumed to add because coupling changes the response of the electric field.
+
+\subsection{Transverse constraint and reduction}
+Let $\bm s=(\varepsilon_{xx},\varepsilon_{zz},\gamma_{xz})^T$ and
+$q=\varepsilon_{yy}$. The constitutive partition uses the in-plane stiffness
+$\mathbf C_s$, coupling vector $\bm c=(C_{12},C_{13},0)^T$, transverse
+stiffness $C_{11}$, in-plane piezoelectric block $\mathbf e_s$ and transverse
+piezoelectric column $\bm g=(0,e_{31})^T$. The thermal-load components are
+$\bm\beta_s$ and $\beta_y$. A local energetic restraint $Kq^2/2$ gives
+\begin{equation}
+q=\frac{\beta_y\theta+\bm g^T\bm E-\bm c^T\bm s}{C_{11}+K},\qquad
+\lambda=\frac{K}{K+C_{11}} .
+\label{eq:restraint}
+\end{equation}
+For $K=0$ the transverse stress vanishes locally; the limit $K\to\infty$
+imposes $q=0$. The reduced stiffness, piezoelectric, dielectric,
+thermal-stress and pyroelectric blocks are given in Appendix~\ref{app:condense}.
+The local parameter $\lambda$ is an idealized restraint parameter and is not
+identified with $W/h$. A generalized-plane-strain model instead treats $q$
+as a spatially uniform global unknown whose transverse resultant is
+prescribed. It is distinct from both local condensation and a finite-width
+body with a fully fixed three-dimensional root.
+
+\section{Numerical method}
+\label{sec:numerical}
+The mechanical and charge-balance weak forms are, for admissible test fields
+$\bm v$ and $\psi$,
+\begin{equation}
+\int_\Omega\bm\varepsilon(\bm v)^T\bm\sigma\,\mathrm d\Omega=0,
+\qquad
+\int_\Omega(\nabla\psi)^T\bm D\,\mathrm d\Omega=0,
+\label{eq:weak}
+\end{equation}
+with zero mechanical and electrical natural data on the free surfaces. The
+second test space includes a constant test value on the floating electrode;
+its equation imposes zero net electrode charge. These equations are obtained
+from Eq.~\eqref{eq:enthalpy}, with $\theta$ prescribed and not solved as a
+heat-transfer field.
+
+The two-dimensional implementation uses bicubic Bogner--Fox--Schmit (BFS)
+displacements and bilinear potential, with a biquadratic potential used in
+manufactured-solution comparisons. The finite-width model uses trilinear
+hexahedral displacement and potential fields. Element matrices, floating
+potential constraint and mesh definitions are summarized in
+Appendix~\ref{app:finite}. The prescribed geometry and nominal material
+inputs are listed in Appendix~\ref{app:material}. The reported results do not
+include flexoelectricity.
+
+\section{Solution verification}
+\label{sec:verification}
+The exact one-dimensional pyroelectric limit (Case D) and an analytical
+stress-free interior solution are used for verification. The interior system
+is derived from the condensed blocks in Appendix~\ref{app:condense}; it does
+not resolve the finite clamped-root region. At the nominal material point the
+interior Case E voltage changes sign near $\lambda=0.4736$. The local
+finite-element solution gives a nearby crossing, with a difference that is
+reduced in the examined longer-span calculations.
+
+A uniform-temperature thermoelastic check with piezoelectric coupling
+suppressed and all displacements constrained compares the element face
+reactions with the analytic thermal stresses. The maximum relative face-force
+difference is approximately $2.1\times10^{-16}$; this fully constrained block
+is not a root-only cantilever benchmark. A separate electromechanical
+thickness-stretch comparison uses the analytical open-circuit results of
+Pouladkhan~\cite{Pouladkhan2021}. The maximum discrepancy from the rounded
+published values is approximately 0.295\%. That comparison contains no thermal
+loading and does not verify a thermopiezoelectric device.
+
+For a smooth manufactured coupled problem, refinement from 16 to 32 elements
+per side gives potential $L^2/H^1$ rates of approximately 2.019/1.001 with
+bilinear potential and 2.976/2.008 with biquadratic potential. The associated
+displacement $L^2/H^1$ rates are 2.156/1.968 and 2.979/1.962, respectively.
+With the coupling matrix $\mathbf e$ set to zero, the displacement rates are
+approximately 3.956/2.974 for both potential orders. The manufactured problem
+is an internal discretization check; these rates are not used to assert a
+general convergence theorem.
+
+Classical and all-derivative root constraints were also compared, as were
+independent element formulations and two mesh levels for selected finite
+widths. The additional $x/z$ refinements at the wider widths retain the
+level-2 lateral mesh. Full third-level lateral refinement was not completed.
+These checks constitute numerical verification, not experimental validation;
+an external thermopiezoelectric benchmark has not been verified.
+
+\section{Results and discussion}
+\label{sec:results}
+\subsection{Plane-strain reference and restraint}
+For the nominal material set and the classical root condition, the
+$80\times40$ plane-strain solution gives $V_D=-3.4386$ V,
+$V_A=-1.4980$ V and $V_E=+0.1935$ V. The diagnostic Case E voltage becomes
+negative in the omitted-transverse-expansion counterfactual, while the total
+Case A remains negative in both plane-strain calculations. The corresponding
+plane-stress Case E results are negative with both full contraction and the
+counterfactual. This comparison does not establish a polarity change in the
+total response or in a real device.
+
+For the analytical interior, Case E is approximately $-0.2530$ V at the
+plane-stress endpoint and $+0.1975$ V at the plane-strain endpoint. The
+change with local restraint belongs to the idealized local model; the
+finite-width solution has different kinematics and is not assigned a value
+of $\lambda$.
+
+\subsection{Finite-width calculations}
+Table~\ref{tab:width} reports the full-contraction finite-width results at
+selected widths. It is observed that Case E is negative for the sampled
+narrower geometries and positive for the sampled wider geometries, whereas
+Case A is negative in the sampled nominal calculations. The nominal Case E
+sign change occurs near $W/h\sim39$--$40$ on the examined meshes; this is not
+a certified continuum crossing. The width scale is of the order of tens and
+is strongly dependent on $\alpha_3$: the examined $\pm1$ standard-error
+perturbations give interpolated estimates of approximately 23 to 86. Those
+estimates are not independently solved zeros or physical confidence bounds.
+
+\begin{table}[t]
+\centering
+\caption{Finite-width full-contraction results at nominal material inputs.
+Both columns use level-2 graded meshes; Case E is diagnostic.}
+\label{tab:width}
+\begin{tabular}{@{}rrr@{}}\toprule
+$W/h$ & Case E (V) & Case A (V)\\\midrule
+30 & $-0.05011$ & $-1.62468$\\
+40 & $+0.00372$ & $-1.59744$\\
+50 & $+0.03953$ & $-1.57933$\\
+100 & $+0.11438$ & $-1.54147$\\\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Polarity map and mesh sensitivity}
+For fixed geometry and other coefficients, the linear Case E equations give
+$V_E=a\widehat\alpha_1+b\widehat\alpha_3$, where the hatted coefficients are
+expressed in units of $10^{-6}\,\mathrm K^{-1}$. The boundary is
+$\widehat\alpha_3/\widehat\alpha_1=-a/b$ where $b\ne0$. The basis loads and
+an independent nominal load were solved for each sampled width. The largest
+absolute nominal-combination discrepancy in the 3D and 2D calculations is
+approximately $7.1\times10^{-14}$ V. The largest level-1 to level-2 nominal
+voltage difference over the sampled widths is approximately 0.0022 V; it is
+not an estimate of the continuum error.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\linewidth]{results_wp6a/phase_case_E.pdf}
+\caption{Conditional Case E voltage map at fixed $\alpha_1$. Coefficients
+between sampled widths are linearly interpolated for visualization; points on
+the zero line are computed from basis solutions at sampled widths. Bands use
+the standard error of a four-point linear fit and do not establish the local
+physical uncertainty of $\alpha_3(300\,\mathrm K)$.}
+\label{fig:phase}
+\end{figure}
+
+\subsection{Thermal-expansion sensitivity}
+The lattice data and reported standard uncertainties used in the fitting
+exercise are given in Table~\ref{tab:lattice}. For windows extending from
+298 K to successively higher temperatures, linear fits give $\alpha_3$
+slopes from approximately $-4$ to $-20$ in units of
+$10^{-6}\,\mathrm K^{-1}$. Quadratic local derivatives at 300 K from the
+same family of windows are approximately $+6$ to $+10$ in the same units.
+The opposing signs indicate model and window sensitivity; the sign of the
+local coefficient at 300 K is undetermined by this exercise. The four-point
+linear-fit standard error is approximately $3.26\times10^{-6}\,\mathrm K^{-1}$;
+it is conditional on that fit and does not settle the local derivative.
+Across the examined linear-slope and quadratic-derivative fits, representative
+standard errors are approximately $3$ to $8$ in the same units.
+
+\begin{table}[t]
+\centering
+\caption{Tetragonal lattice parameters and reported standard uncertainties
+from Nakatani et al.~\cite{Nakatani2016}; parentheses give the uncertainty in
+the final digits.}
+\label{tab:lattice}
+\begin{tabular}{@{}rrr@{}}\toprule
+$T$ (K) & $a$ (\AA) & $c$ (\AA)\\\midrule
+298 & 3.9925(2) & 4.0373(3)\\
+303 & 3.9925(2) & 4.0371(2)\\
+323 & 3.9946(1) & 4.0375(2)\\
+343 & 3.9962(2) & 4.0363(3)\\
+363 & 3.9981(2) & 4.0342(2)\\
+378 & 3.9996(3) & 4.0328(5)\\
+388 & 4.0008(1) & 4.0309(2)\\
+398 & 4.0020(1) & 4.0280(2)\\\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Secondary-pyroelectric consistency diagnostic}
+The Supporting Information values reported for 300 K by Eklund and
+Karttunen~\cite{EklundKarttunen2023} are primary $-341$, secondary $+72$
+and total $-269$ in $\mu\mathrm C\,\mathrm m^{-2}\mathrm K^{-1}$. For the
+sign convention in Eq.~\eqref{eq:constitutive}, the zero-field stress-free
+thermal contribution is $p_3^{(2)}=2e_{31}\alpha_1+e_{33}\alpha_3$.
+Using the nominal mixed-source inputs gives approximately $-59$ in the same
+units. Retaining the nominal $e_{31}$, $e_{33}$ and $\alpha_1$ while forcing
+this expression to equal $+72$ requires $\alpha_3\approx+15.3\times10^{-6}
+\,\mathrm K^{-1}$. This is only a consistency diagnostic: the measured and
+DFT sources are not a valid combined material set, and the DFT $e_{ij}$ and
+thermal-expansion inputs are not available here. The sign difference remains
+unresolved and is not used to select an experimental coefficient.
+
+\section{Limitations}
+\label{sec:limitations}
+The model uses linear, temperature-independent nominal tensors assembled
+from different sources, a prescribed temperature field and ideal electrodes.
+The uncertainty of the local thermal expansion and the source-convention
+comparison restrict material interpretation. Two lateral mesh levels and
+partial $x/z$ refinements do not establish full three-dimensional convergence.
+The numerical comparisons are verification checks; an external
+thermopiezoelectric benchmark has not been verified and experimental
+validation has not been performed. Predictions of device performance are
+outside the present scope.
+
+\section{Conclusions}
+\label{sec:conclusions}
+\begin{itemize}
+\item The thermal contraction in all three material directions is retained
+before applying the plane-strain or plane-stress reduction. The
+omitted-expansion comparator is a counterfactual.
+\item Diagnostic Case E polarity depends on restraint and thermal-expansion
+inputs. Total Case A remained negative for the sampled nominal cases; no
+universal device-polarity conclusion is established.
+\item The diagnostic width scale is of the order of tens of thicknesses and
+is strongly dependent on $\alpha_3$. The phase map interpolates between
+sampled widths and does not certify a continuum boundary.
+\item The sign of $\alpha_3$ near 300 K is undetermined by the examined
+linear and quadratic fitting windows.
+\item External thermopiezoelectric benchmark verification, full third-level
+lateral refinement and experimental validation remain incomplete.
+\end{itemize}
+
+\section{Future scope}
+Independent near-300 K thermal-expansion measurements and a consistent
+material dataset are needed to reduce the uncertainty in the polarity map.
+A source-verified external thermopiezoelectric benchmark, further lateral
+refinement and device-level experiments are needed before physical predictions
+can be assessed beyond the present numerical verification.
+
+\appendix
+\section{Condensation and interior formula}
+\label{app:condense}
+With $f=(1-\lambda)/C_{11}$, substitution of Eq.~\eqref{eq:restraint} in
+the enthalpy gives the reduced blocks
+\begin{align}
+\mathbf C^*&=\mathbf C_s-f\bm c\bm c^T,&
+\mathbf e^*&=\mathbf e_s-f\bm g\bm c^T,\\
+\bm\kappa^*&=\bm\kappa+f\bm g\bm g^T,&
+\bm\beta^*&=\bm\beta_s-f\bm c\beta_y,\\
+\bm p^*&=\bm p+f\bm g\beta_y.&&
+\label{eq:condensed}
+\end{align}
+For Case E, $\bm p=0$ is imposed before this reduction, so the induced term
+in $\bm p^*$ is retained. For a global generalized-plane-strain mode, the
+additional scalar $q$ is determined from the integrated transverse-force
+condition rather than pointwise elimination.
+
+In the stress-free interior, the active normal strains and $E_z$ per unit
+$\theta$ are obtained by solving
+\begin{equation}
+\begin{bmatrix}\mathbf C^*_{nn}&-\bm e^{*T}_{zn}\\
+\bm e^*_{zn}&\kappa^*_{zz}\end{bmatrix}
+\begin{bmatrix}\bm\varepsilon_n/\theta\\E_z/\theta\end{bmatrix}
+=\begin{bmatrix}\bm\beta^*_n\\-p^*_z\end{bmatrix},
+\qquad V_{\rm int}=-\frac{E_z}{\theta}\frac{\Delta T h}{2}.
+\label{eq:interior}
+\end{equation}
+The expression uses the linear through-thickness temperature profile and
+excludes root and end disturbances.
+
+\section{Finite-element details}
+\label{app:finite}
+In the two-dimensional mesh each BFS displacement component has nodal value,
+first derivatives and mixed derivative degrees of freedom. The bilinear
+potential has nodal values; its top-electrode degrees of freedom are tied to
+one unknown. In the three-dimensional Hex8 mesh each node has three
+displacement components and one electric potential. Standard element
+quadrature is used for the constitutive matrices and the linear temperature
+load. The root displacement degrees of freedom are fixed, the bottom-potential
+degrees of freedom are grounded and the tied top potential is left free. The
+associated assembled equation gives the net-charge condition.
+
+The finite-width level-1 and level-2 meshes use respectively $(n_x,n_z)=(20,2)$
+and $(40,4)$, with symmetric lateral edge grading and bisection between the
+levels. Half-width calculations impose the symmetry condition $u_y=0$ at the
+midplane, not an additional physical lateral clamp. The examined full-width
+and half-width solutions agree for the checked configurations. The maximum
+voltage changes between the two reported levels are mesh-sensitivity
+indicators only.
+
+\section{Material inputs}
+\label{app:material}
+The nominal model uses $L=10\,\mu\mathrm m$, $h=1\,\mu\mathrm m$ and
+$\Delta T=10\,\mathrm K$. The input constants are
+$C_{11}=2.22\times10^{11}$, $C_{12}=1.08\times10^{11}$,
+$C_{13}=1.11\times10^{11}$, $C_{33}=1.51\times10^{11}$,
+$C_{44}=6.10\times10^{10}$ and $C_{66}=1.34\times10^{11}$ Pa;
+$e_{15}=34.2$, $e_{31}=-0.7$ and $e_{33}=6.7$ C/m$^2$;
+$\kappa_{11}=2200\varepsilon_0$ and $\kappa_{33}=56\varepsilon_0$;
+$\alpha_1=21.8\times10^{-6}$ and $\alpha_3=-4.3\times10^{-6}$ K$^{-1}$;
+and $p_3=-3.41\times10^{-4}$ C m$^{-2}$ K$^{-1}$. The elastic,
+piezoelectric and dielectric constants follow the nominal single-crystal
+inputs \cite{Zgonik1994}, while the thermal and primary pyroelectric inputs
+are taken from separate sources \cite{Nakatani2016,EklundKarttunen2023}.
+This mixed-source set is used as a conditional numerical input, not as a
+jointly verified material dataset.

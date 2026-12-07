@@ -16,7 +16,7 @@ None of these calculations provides experimental validation.
 | The original 2D plane-strain omitted-transverse-expansion comparator reverses Case E sign; the consistent plane-stress counterpart does not. | `results_wp2/confinement_screen.csv`, rows at 80x40 | Conditional model comparison; omitted-y is a deliberately nonphysical counterfactual. It is not a measured change in total Case A voltage. |
 | The sign of alpha3 at 300 K is undetermined by the available fitting exercise. | `results_width_refinement/alpha_window_check.csv`, `program/verification/lattice_source.csv` | Linear and quadratic local-slope models give opposite signs for these windows; this is model sensitivity, not proof of a material sign. |
 | Candidate joint slope contour uses q=38. | `results_width_refinement/ellipse_explanation.md`, `ellipse_38.csv` | Only 2 residual dof; not for manuscript. Plug-in full covariance shape does not establish 95% coverage. |
-| Free-block p1+p2 identity is algebraically consistent with the code signs. | `results_width_refinement/free_block_conventions.md` | Source sign conventions **UNRESOLVED** pending Eklund SI; not physical validation. |
+| Free-block p1+p2 identity is algebraically consistent with the code signs. | `results_width_refinement/free_block_conventions.md` | S3 values **verified from SI, per user confirmation**; DFT e_ij/alpha inputs unavailable and the mixed-source sign mismatch remains unresolved. Not physical validation. |
 
 ## Additional refinement status
 
@@ -38,7 +38,7 @@ None of these calculations provides experimental validation.
 | Joint ellipse is a diagnostic only, two residual degrees of freedom; excluded from manuscript. | `WP4_MATERIAL_AUDIT.md`, arena ellipse explanation | Different contour constructions do not establish physical coverage. |
 | Published Pouladkhan comparison is piezoelectric verification only; thermal MMS internal. | `WP3_VERIFICATION.md`, `program/verification/results_wp3/published_benchmark.csv`, `mms.csv` | Limited; not external thermal validation. |
 | External thermopiezoelectric benchmark NOT verified. Lv et al. inputs and conventions ambiguous; numerical mismatch persisted. | `WP3_THERMAL_BENCHMARK_STOP.md`, `program/verification/results_wp3/thermal_benchmark_lv.csv` | Unverified; don't tune to match. Arena fully constrained thermal diagnostic is internal, not external validation. |
-| Secondary pyro sign unresolved pending Eklund SI Table S3. | `WP4_HIGH_RISK.md`, arena free block conventions | Unresolved. |
+| Eklund Table S3 transcription verified from SI, per user confirmation. | `results_wp6a/secondary_diagnostic.csv`; user confirmation | DFT e_ij/alpha inputs unavailable; the mixed-source sign mismatch remains unresolved. |
 | Fully nested third lateral refinement NOT DONE. | `results_width_refinement/attempt_status.txt`, `README.md` | Partial third x/z meshes only; failed direct/MINRES full refinement. |
 
 No universal reversal claim; no experimental validation; no manuscript changes.
@@ -50,10 +50,10 @@ No universal reversal claim; no experimental validation; no manuscript changes.
 | Case E at each sampled width is linear in the two thermal expansion inputs for this linear FE model. | `results_wp6a/phase_solves.csv`, `phase_coefficients.csv`; independent third solves | Max absolute nominal-combination residual 7.1e-14 V across the 3D and 2D solves. A zero ratio is computed from the basis, not a separate solve at that ratio. |
 | Level-1 to level-2 nominal Case E voltages change by up to about 0.0022 V for the selected widths. | `results_wp6a/mesh_sensitivity.csv` | At near-zero voltage this can be relatively important; two meshes do not certify convergence. |
 | Local-restraint interior Case E zero is near lambda=0.4736. | `results_wp6a/interior_lambda.csv`; `program/verification/wp6a_interior_secondary.py` | Conditional stress-free interior formula; lambda is not mapped to W/h. |
-| User-provided Eklund S3 transcription and mixed-source tensor inputs yield different secondary-polarization coefficients. | `results_wp6a/secondary_diagnostic.csv` | User transcription not independently checked here; combining DFT and measured tensors is not a valid material dataset. SI convention/source verification remains unresolved. |
+| Eklund S3 values are verified from SI per user confirmation; the mixed-source tensor combination differs. | `results_wp6a/secondary_diagnostic.csv`; user confirmation | DFT e_ij/alpha unavailable; sign mismatch unresolved. Combining DFT and measured tensors is not a valid material dataset. |
 
 `results_wp6a/phase_case_E.pdf` interpolates between sampled widths for display
 only. Alpha3(300 K) remains undetermined; crossing remains order of tens of
 W/h and strongly alpha3-dependent (about 23 to 86 for ±1 SE, interpolated).
 External thermal benchmark NOT VERIFIED; third lateral level and experiments
-NOT DONE. No manuscript authorization is inferred from these preliminary checks.
+NOT DONE. WP6b drafting was subsequently authorized; these restrictions remain applicable.
