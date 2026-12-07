@@ -46,3 +46,12 @@ rows and their uncertainties, is in `results_wp6b/numerical_audit.log`
 (script `program/verification/audit_wp6b_numbers.py`). The table above is a
 manual complete statement inventory; the automated test covers a subset of
 numerical statements and is not an independent recreation of the FE solves.
+
+## WP6c
+Piezoelectric sensitivity table and figure: `results_wp6c/piezo_sensitivity.csv`
+and `program/verification/wp6c_sensitivity.py`; numerical values rounded for
+publication. Table II/III inputs and accuracy: user-supplied PDF text extract
+in `results_wp6c/zgonik_table_II_inputs.csv` and `zgonik_table_III_inputs.csv`;
+not independently inspected. Free-body diagnostic and required alpha3 values:
+`results_wp6c/free_body_diagnostic.csv` and the same script. Eklund S3 and
+main-text/Lang context as described in `results_wp6c/README.md`.

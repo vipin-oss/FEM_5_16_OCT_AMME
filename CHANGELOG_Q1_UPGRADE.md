@@ -102,3 +102,11 @@ Preserved authors, affiliations, journal macro, declarations and cover letter.
 Added Pouladkhan bibliographic entry checked against the issue page. Eklund SI
 transcription verification is recorded as user confirmation, with DFT input
 and sign mismatch unresolved. Compilation status is recorded in the check log.
+
+## WP6c
+Recorded user-supplied Zgonik Table II/III PDF transcription and accuracy;
+computed the full nine-point e31/e33 sensitivity in Cases E and A for the
+specified 2D and 3D meshes, plus mixed-source e and d-c free-body diagnostics.
+Added a table/figure and diagnostic within Limitations, corrected verification
+wording, and added the publisher-verified Yang book. Source conventions remain
+unresolved; no external thermal validation, experiment or LaTeX compilation.

@@ -131,8 +131,8 @@ A uniform-temperature thermoelastic check with piezoelectric coupling
 suppressed and all displacements constrained compares the element face
 reactions with the analytic thermal stresses. The maximum relative face-force
 difference is approximately $2.1\times10^{-16}$; this fully constrained block
-is not a root-only cantilever benchmark. A separate electromechanical
-thickness-stretch comparison uses the analytical open-circuit results of
+is not a root-only cantilever benchmark. A separate piezo-only one-dimensional thickness-stretch closed-form check
+uses the analytical open-circuit results of
 Pouladkhan~\cite{Pouladkhan2021}. The maximum discrepancy from the rounded
 published values is approximately 0.295\%. That comparison contains no thermal
 loading and does not verify a thermopiezoelectric device.
@@ -267,11 +267,62 @@ unresolved and is not used to select an experimental coefficient.
 
 \section{Limitations}
 \label{sec:limitations}
-The model uses linear, temperature-independent nominal tensors assembled
+The piezoelectric constitutive formulation follows standard linear theory
+(e.g. Yang~\cite{Yang2005}). The model uses linear, temperature-independent nominal tensors assembled
 from different sources, a prescribed temperature field and ideal electrodes.
 The uncertainty of the local thermal expansion and the source-convention
 comparison restrict material interpretation. Two lateral mesh levels and
 partial $x/z$ refinements do not establish full three-dimensional convergence.
+The sensitivity to the reported Table II piezoelectric accuracies is
+examined at the nine combinations in Table~\ref{tab:piezo_sensitivity}, with
+other inputs fixed. It is observed that the Case E voltage at $W/h=40$
+changes sign over these points, while Case A remains negative at the sampled
+points. The near-zero Case E values are also mesh-sensitive. The reported
+accuracies do not define a probability distribution for this calculation.
+
+\begin{table}[t]
+\centering
+\caption{Computed voltages (V) for the piezoelectric sensitivity points.
+Plane strain uses an $80\times40$ classical-root mesh; 3D uses the level-2
+half-width mesh at $W/h=40$. Case E sets the primary pyroelectric coefficient
+to zero; Case A retains it. Other inputs remain nominal.}
+\label{tab:piezo_sensitivity}
+\begin{tabular}{@{}rrrrrr@{}}\toprule
+$e_{31}$ & $e_{33}$ & 2D E & 2D A & 3D E & 3D A\\\midrule
+-1.3 & 6.4 & 0.10285 & -1.57960 & -0.09240 & -1.67338\\
+-1.3 & 6.7 & 0.11064 & -1.50134 & -0.08366 & -1.59573\\
+-1.3 & 7.0 & 0.11760 & -1.42698 & -0.07553 & -1.52194\\
+-0.7 & 6.4 & 0.18872 & -1.57711 & -0.00132 & -1.67614\\
+-0.7 & 6.7 & 0.19346 & -1.49798 & 0.00372 & -1.59744\\
+-0.7 & 7.0 & 0.19747 & -1.42275 & 0.00832 & -1.52261\\
+-0.1 & 6.4 & 0.28197 & -1.56569 & 0.10056 & -1.66807\\
+-0.1 & 6.7 & 0.28336 & -1.48639 & 0.10139 & -1.58920\\
+-0.1 & 7.0 & 0.28412 & -1.41092 & 0.10195 & -1.51410\\
+\bottomrule\end{tabular}
+\end{table}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{results_wp6c/piezo_sensitivity.pdf}
+\caption{Computed piezoelectric sensitivity points; lines connect solved
+points for display. Case E is diagnostic and Case A includes the primary
+coefficient.}
+\label{fig:piezo_sensitivity}
+\end{figure}
+
+As a mixed-source free-body consistency diagnostic, using $p_1=-341$ and
+$\alpha_1=21.8$, $\alpha_3=-4.3$ in units of $10^{-6}\,\mathrm K^{-1}$,
+the Table II $e$-form gives $p_2=-59.33$ and $p_1+p_2=-400.33$ in
+$\mu\mathrm C\,\mathrm m^{-2}\,\mathrm K^{-1}$. Using the Table III $d$
+values and Table II stiffnesses gives $p_2=-71.55$ and total $-412.55$ in
+the same units. To obtain $p_2=+72$ at fixed $\alpha_1$, the corresponding
+$\alpha_3$ values are $+15.30$ and $+18.95$ in $10^{-6}\,\mathrm K^{-1}$.
+Eklund et al.~\cite{EklundKarttunen2023} report a total near $-270$ in the main text
+and a range of $-180$ to $-230$ attributed to Lang et al.; the latter original
+was not inspected here. The Table S3 values $-341$, $+72$, $-269$ are
+confirmed from the SI by the user. The DFT tensors and expansion inputs were
+not available for comparison; this mixed-source diagnostic is not a consistent
+material dataset and the source-convention mismatch remains unresolved.
+
 The numerical comparisons are verification checks; an external
 thermopiezoelectric benchmark has not been verified and experimental
 validation has not been performed. Predictions of device performance are

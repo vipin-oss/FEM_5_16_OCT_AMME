@@ -20,3 +20,8 @@ four entries. The Introduction still contains one separate `[ref needed]`
 placeholder for a documented literature use of the omitted-expansion
 simplification. Uncited entries retained in `references_FINEL.bib` were not
 verified in this pass and will not be emitted by the current citation list.
+
+WP6c: Yang, Jiashi, *An Introduction to the Theory of Piezoelectricity*,
+Springer New York, copyright 2005, DOI 10.1007/b101799, electronic ISBN
+978-0-387-23546-2. Publisher record https://link.springer.com/book/10.1007/b101799
+verified; 2005 denotes copyright, not a claim about the eBook publication date.

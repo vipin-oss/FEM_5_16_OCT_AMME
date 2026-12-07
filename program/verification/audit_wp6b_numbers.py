@@ -12,8 +12,8 @@ body=(root/'wp6b_body.tex').read_text()
 intro=body.split('\\section{Introduction}',1)[1].split('\\section{Formulation}',1)[0]
 assert intro.count('[ref needed]')==1
 cite=set(x.strip() for group in re.findall(r'\\cite\{([^}]+)\}',body) for x in group.split(','))
-assert cite=={'Zgonik1994','Nakatani2016','EklundKarttunen2023','Pouladkhan2021'}
-print('PASS four cited keys and one Introduction reference placeholder')
+assert cite=={'Zgonik1994','Nakatani2016','EklundKarttunen2023','Pouladkhan2021','Yang2005'}
+print('PASS five cited keys and one Introduction reference placeholder')
 for width,E,A in [(30,-.05011,-1.62468),(40,.00372,-1.59744),(50,.03953,-1.57933),(100,.11438,-1.54147)]:
  r=rows(f'results_width_refinement/width_{width}_level_2.csv')
  for case,expected in [('E',E),('A',A)]:near(next(x['V'] for x in r if x['case']==case and x['reduction']=='full'),expected,.0000051)

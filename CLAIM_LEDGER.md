@@ -57,3 +57,17 @@ only. Alpha3(300 K) remains undetermined; crossing remains order of tens of
 W/h and strongly alpha3-dependent (about 23 to 86 for ±1 SE, interpolated).
 External thermal benchmark NOT VERIFIED; third lateral level and experiments
 NOT DONE. WP6b drafting was subsequently authorized; these restrictions remain applicable.
+
+## WP6c source transcription
+
+The user confirms that all 11 Zgonik et al. (1994) Table II inputs were
+verified from the PDF. The values and stated accuracies in
+`results_wp6c/zgonik_table_II_inputs.csv` and the Table III d coefficients in
+`zgonik_table_III_inputs.csv` are transcribed from the user's PDF text extract
+(pages 7 and 8 respectively), not independently inspected by the assistant.
+Table II c66 is recorded for completeness; the 2D model does not use it.
+
+| WP6c item | Evidence | Restriction |
+|---|---|---|
+| Nine e31/e33 combinations give Case E of 0.10285–0.28412 V in 2D plane strain and -0.09240–0.10195 V at 3D W/h=40; all Case A voltages negative. | `results_wp6c/piezo_sensitivity.csv`, `solves.log`, `piezo_sensitivity.pdf` | Fixed nominal other inputs, specified meshes only; accuracies are not interpreted as a probability distribution. |
+| Free-body mixed-source p2 is -59.33 (e form) or -71.54856 (d-c form) microC/m2/K; totals -400.33 and -412.54856. | `results_wp6c/free_body_diagnostic.csv`, `wp6c_sensitivity.py` | Not a consistent dataset or validation; S3 verified per user, source convention unresolved, DFT tensors unavailable. |
