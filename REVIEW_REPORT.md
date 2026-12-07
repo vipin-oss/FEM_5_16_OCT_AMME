@@ -169,3 +169,20 @@ LaTeX compilation: NOT DONE (`pdflatex`/BibTeX unavailable). The static
 brace, environment, label/reference, citation-key, figure-path and protected
 metadata checks are in `results_wp6b/latex_static.log`; these are not a
 substitute for a LaTeX build or editorial review.
+
+## Citation and numerical-provenance audit
+
+The four distinct cite keys were compared against publisher or institutional
+records; bibliographic details and the accessible-source limits are in
+`BIBLIOGRAPHY_AUDIT.md`. The cited entries were retained unchanged. The
+Introduction contains one separate `[ref needed]` placeholder. The expanded
+`NUMBER_TO_SOURCE.md` inventories the numerical statements in the shared body;
+selected transcription checks are in `results_wp6b/numerical_audit.log`.
+`CLAIM_CROSSCHECK.md` records the abstract/conclusion comparison with the
+ledger. No abstract/conclusion claim was found unsupported when its existing
+sampled/model-specific qualifications are retained. Bibliographic metadata
+verification does not by itself verify source tensor values. The manuscript
+table had one uncertainty typo: at 363 K, a was
+3.9981(2) but both the CIF and saved CSV give 3.9981(1). The table entry was
+corrected; its central value, computed inputs, results, and bibliography
+were not changed.
