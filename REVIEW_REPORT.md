@@ -4,3 +4,5 @@ WP0: reproduced frozen baseline; nine original tests passed. WP1: 12 checks pass
 WP3: published exact electromechanical reference matched within 0.295% (rounded source). Fully coupled thermal MMS shows electric H1 rate ~1 for Q1 and ~2 for Q2; displacement H1 remains ~2. Jiang/Li thermal numerical benchmark could not be read; no claim made. WP4–7 pending.
 
 WP4 checkpoint: same-source five-point fit reverses nominal Case E sign; sensitivity evidence, not proof of local 300 K coefficient. SI unavailable. See WP4_MATERIAL_AUDIT.md. WP4 incomplete, WP5–7 not started; author decision required.
+
+WP2 extension: 3D nominal Case E positive at W/h 50 and 100 (both meshes), omitted-y negative; Case A stays negative. Finite-span gap decreases with L/h. See WP2_EXTENSION.md.

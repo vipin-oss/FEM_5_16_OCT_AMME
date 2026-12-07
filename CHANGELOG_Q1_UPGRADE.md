@@ -9,3 +9,5 @@ WP2: consistent local restraint condensation, generalized plane strain, independ
 WP3: verified published electromechanical thickness-stretch benchmark, independent manufactured thermal coupled solution and Q1/Q2 potential convergence; CSVs, logs and plot archived.
 
 WP4 checkpoint: verified lattice-fit window sensitivity; pause for author decision. WP4 incomplete.
+
+WP2 extension: nested graded meshes W/h 50 and 100, confinement span test and appendix derivation; approved conditional framing.
