@@ -1,0 +1,65 @@
+# Q1 upgrade changelog
+
+## WP0 — baseline freeze
+
+- Baseline source: `226cc57bf8e2eb67271803b0b6e173fca8419d49`.
+- Ran the nine existing unit checks, `run_p2.py`, `run_checks.py`,
+  `conv_stats.py` and `run_alpha_grid.py` in a temporary copy; complete logs,
+  CSV files and numerical environment are in `results_baseline/`.
+- The computed classical-clamp 80×40 Cases D/A/E satisfy the requested
+  relative tolerance against the baseline values. The two generated CSVs
+  match the checked-in values for all voltage entries in this environment.
+- No manuscript, author information, external account or existing result was changed.
+
+## WP1 — code hygiene
+
+- The default BFS root condition is classical; the historical all-derivative
+  condition remains explicitly selectable. A `delta_t` override in both
+  solvers enables genuine zero-temperature tests; the separate zero-alpha,
+  zero-pyroelectric test remains identified as such.
+- Removed the unused BFS `return_fields` and Q9 `clamp` arguments. Added
+  `program/verification/test_wp1.py`, including baseline regression for both
+  root treatments and genuine zero-temperature tests for both solvers.
+- Reran the complete mesh and alpha-grid regressions. All voltages match the
+  frozen baseline within the requested relative tolerance; see `results_wp1/`.
+- Moved duplicate program figure directories to `_to_delete/`, kept root
+  `figures/` canonical, and added a non-overwriting Fig. 8 review build script.
+  The Fig. 8 build and visual comparison remain unverified because `pdflatex`
+  is not installed in this environment.
+
+## WP2 — partial plane-stress screen; STOP CONDITION
+
+- Added `program/verification/confinement_screen.py` and saved the screen
+  output and environment to `results_wp2/`. The 3-D normal constitutive
+  relations are condensed pointwise under sigma_yy=0, including the induced
+  dielectric, piezoelectric and thermal-polarization terms. The same
+  classical-clamp 2-D BFS assembler is used for both idealizations.
+- The diagnostic deliberately omits the transverse thermal eigenstrain before
+  reduction; it is a counterfactual, not a physically correct alternative.
+- The 80×40 plane-stress Case E is negative for both full and omitted-y
+  inputs, unlike the reversal in the plane-strain comparison. This activates
+  the user-specified stop condition. No manuscript claims have been altered.
+- During implementation, an initial adapter mis-encoded the beta vector. It
+  was detected by the plane-strain reproduction check and corrected before
+  accepting the results. Tests now check the actual assembler load mapping.
+- Generalized plane strain, finite-width 3-D, map and figure: NOT DONE.
+  WP2 is incomplete and the 2-D idealizations do not establish 3-D validity.
+
+## Width refinement and conditional-claim checkpoint
+
+Added width and fit checking scripts and saved outputs under
+`results_width_refinement/`; no manuscript edit. Graded W/h=30 and 40 and
+bracket solves completed. Third partial x/z refinements at 50 and 100 were
+computed; full third lateral refinement exceeded available memory and remains
+NOT DONE. Added `CLAIM_LEDGER.md`, ellipse explanation and `_to_delete`
+inventory. Sign of alpha3 at 300 K is treated as undetermined by these fits.
+
+## Follow-up: sensitivity and diagnostics
+
+Added independently solved level-1 alpha3 ± one four-point OLS SE cases,
+mesh sensitivity estimates, a narrow-width graded mesh extension and tests,
+and saved free-block / e=0 manufactured-solution diagnostics. Updated ellipse
+explanation to distinguish full-covariance Hotelling F(2,1) from 2F(2,2);
+ellipse and voltage range are assumption-dependent and not for manuscript.
+Full third lateral refinement and iterative solve remain not done. WP6 not
+undertaken; no manuscript edits.

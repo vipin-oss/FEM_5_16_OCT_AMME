@@ -1,0 +1,14 @@
+_to_delete/program-figure-duplicates/figures/Fig1_model_schematic.pdf
+_to_delete/program-figure-duplicates/figures/Fig2_mesh_convergence.pdf
+_to_delete/program-figure-duplicates/figures/Fig3_p3_linearity.pdf
+_to_delete/program-figure-duplicates/figures/Fig4_voltages_decomposition.pdf
+_to_delete/program-figure-duplicates/figures/Fig5_solved_fields.pdf
+_to_delete/program-figure-duplicates/figures/Fig6_alpha_grid.pdf
+_to_delete/program-figure-duplicates/figures/Fig9_root_constraint_and_span.pdf
+_to_delete/program-figure-duplicates/figures_new/Fig1_model_schematic.pdf
+_to_delete/program-figure-duplicates/figures_new/Fig2_mesh_convergence.pdf
+_to_delete/program-figure-duplicates/figures_new/Fig3_p3_linearity.pdf
+_to_delete/program-figure-duplicates/figures_new/Fig4_voltages_decomposition.pdf
+_to_delete/program-figure-duplicates/figures_new/Fig5_solved_fields.pdf
+_to_delete/program-figure-duplicates/figures_new/Fig6_alpha_grid.pdf
+_to_delete/program-figure-duplicates/figures_new/Fig9_root_constraint_and_span.pdf

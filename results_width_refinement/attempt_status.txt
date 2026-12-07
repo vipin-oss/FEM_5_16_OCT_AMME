@@ -1,0 +1,6 @@
+Full symmetric width 50/100 at fully nested level 3 (nx=60 nz=6 lateral=3): scipy SuperLU MemoryError under 3300000 KiB address-space limit.
+Half-width width 50/100 with same fully nested level 3: SuperLU MemoryError under same limit.
+Half-width width 50, nx=60 nz=6 lateral=2: completed, see width_50_level_3_half_lateral2.csv.
+Half-width width 100, nx=60 nz=6 lateral=2: SuperLU MemoryError under same limit.
+Half-width width 100, nx=48 nz=6 lateral=2: completed, see width_100_level_3_half_lateral2.csv.
+No results were generated for failed attempts. See environment.txt for library versions. No extrapolation performed.
