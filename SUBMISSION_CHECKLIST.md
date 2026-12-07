@@ -6,9 +6,10 @@
   author approval required. Those protected files were not edited here.
 - [ ] Revise cover-letter novelty framing at author/final stage; do not imply
   experimental validation or a universal device polarity reversal.
-- [ ] Resolve the Introduction `[ref needed]` literature gap with verified sources.
-- [ ] Address the only-five-cited-references issue with a substantive,
-  independently verified literature review; do not add filler citations.
+- [x] Remove the unsupported Introduction `[ref needed]` assertion; WP6f uses verified bibliographic metadata and scoped abstract-level citations.
+- [ ] Review full texts before making stronger claims; three new entries remain intentionally uncited.
+- [x] Address the prior only-five-cited-references issue with the scoped WP6f Introduction.
+- [ ] Author to review the breadth and adequacy of the literature before submission.
 - [ ] Third lateral mesh refinement **NOT DONE**; review memory/solver limitations
   and retain convergence qualifications if not completed.
 - [ ] SI/Lang/Adkins originals: archive and recheck Eklund SI PDF provenance;

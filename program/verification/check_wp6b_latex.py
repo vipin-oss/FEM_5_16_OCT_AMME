@@ -46,5 +46,5 @@ for name in ('abstract.tex','highlight.tex'):
 for p in ('cover_letter.tex','title_page_IJES.tex'):
  assert not subprocess.check_output(['git','diff','HEAD','--',p]),f'{p} changed'
 print('PASS cover letter and title-page unchanged')
-print('REF NEEDED: simplified-reduction literature use; manual reference verification required')
+print('Introduction reference placeholder removed; abstract-level references require full-text review before stronger claims')
 print('STATIC CHECK ONLY: does not replace pdflatex/BibTeX or editorial review')

@@ -124,3 +124,23 @@ Source and provenance corrections only: user-reported independent SI PDF
 verification and S3 rows, corrected measured/fitted Zgonik d-value attribution,
 Lang ceramic and transition-temperature context, line-specific number mapping,
 and submission checklist. No new physics or FE solve.
+
+## WP6f
+Rewrote only the shared Introduction; replaced the prior unverified literature
+assertion with the present-study full-contraction statement. Processed all 19 listed bibliography records (the request called them 18 but
+listed 19): 17 added and two pre-existing records (Whatmore1986 and
+KayVousden1949) updated with their verified DOI, without duplication.
+Crossref metadata corrections and additions:
+- Maurini2006 author order: Maurini, Pouget, dell'Isola, not the supplied order.
+- Goernandt2002: Crossref surname is encoding-garbled; publisher supplies
+  Görnandt, recorded as G{\"o}rnandt.
+- Anticlastic2021: missing authors supplied by Crossref, H. Salmani, U. Hanke,
+  E. Halvorsen.
+- Bowen2014: Crossref provides Taylor, LeBoulbar, Zabek, Chauhan and Vaish
+  after Bowen (the request gave et al.); publisher correction recorded in audit.
+- Kuang2009: Crossref online date 2008, print volume 203 in 2009; print year
+  retained, as explicitly stated by publisher.
+- Karthik2011 and Tong2014 Crossref title formulae were garbled MathML; APS
+  publisher abstract pages supplied the legible chemical formulae.
+All new entries are abstract-level only; three intentionally uncited entries
+and the Megaw résumé limitation are documented in `BIBLIOGRAPHY_AUDIT.md`.

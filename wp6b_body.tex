@@ -1,23 +1,47 @@
 \section{Introduction}
 \label{sec:introduction}
-Temperature changes in a pyroelectric crystal produce polarization changes
-through both the fixed-strain response and deformation-mediated piezoelectric
-coupling. In a constrained body the latter contribution depends on the strain
-field and on the thermal expansion in all material directions. A reduction of
-the constitutive law before the full thermal stress is formed can therefore
-change the computed thermal loading. A documented prior use of such a
-simplification in the literature has not been established here [ref needed].
+Pyroelectric materials are used in thermal sensing and have been considered
+for energy harvesting under temperature variation~\cite{Whatmore1986,Bowen2014}.
+Their response involves the interaction of electrical, mechanical and
+thermal fields~\cite{Mindlin1974,Goernandt2002}. Governing equations and general theorems for
+thermopiezoelectric media have been developed~\cite{Mindlin1974,Nowacki1978},
+and a variational principle has been considered for a generalized dynamical
+formulation~\cite{Kuang2009}. A finite-element concept for the fully coupled
+three-field problem has also been presented~\cite{Goernandt2002}.
 
-The effect of transverse restraint and thermal-expansion uncertainty on the
-polarity of the predicted thermopiezoelectric voltage is examined for a
-barium titanate microcantilever. Variable-temperature lattice measurements
-provide the input data for an assessment of the expansion coefficients
-\cite{Nakatani2016}. The model combines material constants from different
-sources and is not a representation of a single independently characterized
-specimen. Two-dimensional reductions and finite-width three-dimensional
-calculations are compared under the same idealized thermal and electrode
-conditions. A diagnostic case with zero primary pyroelectric coefficient is
-reported separately from the total coupled response.
+Reduced descriptions require a choice of transverse mechanical constraint.
+Plane-stress equations have been formulated for a piezothermoelastic
+plate~\cite{Ashida2000}, and generalized-plane-strain analyses have been
+applied to thermoelastic and thermopiezoelectric laminated
+plates~\cite{Vel2001,Vel2003}. For piezoelectric bimorph cantilevers,
+plane-stress and plane-strain assumptions have been shown to give different
+results, with the former suited to narrow and the latter to wide cantilevers
+in the examined configurations~\cite{Curatolo2019}. Geometrical criteria for
+selecting reduced beam descriptions have been discussed~\cite{Luschi2019},
+and a beam model incorporating three-dimensional effects has been
+presented~\cite{Maurini2006}.
+
+The pyroelectric response includes a secondary contribution arising from
+thermal expansion and piezoelectric coupling~\cite{Karthik2011,Tong2014}.
+The secondary contribution can depend on mechanical
+constraint~\cite{Tong2014,Arli2024}. Primary and secondary pyroelectric
+coefficients of tetragonal barium titanate have been calculated using density
+functional theory~\cite{EklundKarttunen2023}. Lattice parameters of a barium
+titanate crystal have been measured as a function of temperature
+\cite{Nakatani2016}. The pyroelectric coefficient of a 95 wt\% BaTiO$_3$--5 wt\% CaTiO$_3$
+ceramic has also been measured~\cite{Lang1969}; the composition is reported
+by Eklund and Karttunen~\cite{EklundKarttunen2023}.
+
+The effect of transverse confinement and thermal expansion on the polarity
+of the voltage in a barium titanate microcantilever is examined here. The full
+three-dimensional thermal contraction is retained before the plane-strain
+reduction in the present study. Plane-strain and plane-stress reductions are
+compared with finite-width calculations under idealized thermal and electrode
+conditions. A diagnostic response with zero primary pyroelectric coefficient
+is distinguished from the total coupled response. The material inputs are
+assembled from different sources and do not represent a single independently
+characterized specimen. Numerical verification is reported; experimental
+validation has not been performed.
 
 \section{Formulation}
 \label{sec:formulation}

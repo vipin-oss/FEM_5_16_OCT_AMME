@@ -108,3 +108,16 @@ Zgonik Table III cell is OCR-garbled in the available extract; measured d33 =
 details were supplied by the user; the assistant did not independently
 inspect those original tables in this run. The WP6c d-c diagnostic used the
 fitted d31=-33.4 and d33=90, and has not been recalculated.
+
+## WP6f introduction and source boundaries
+
+The rewritten Introduction uses the references and the exact abstract-level
+claims enumerated in `BIBLIOGRAPHY_AUDIT.md`. No new listed reference was read
+in full; Anticlastic2021, Megaw1946 and KayVousden1949 are intentionally
+uncited. The accessible Megaw publisher résumé does not establish opposite
+signs of expansion coefficients, so that specific claim is not attributed to
+it. The specific study gap is the effect of transverse confinement and
+thermal expansion on microcantilever voltage polarity; it is not a claim that
+no previous work exists. Full 3D thermal contraction is retained before
+plane-strain reduction. Case E remains diagnostic, and verification does not
+constitute experimental validation.

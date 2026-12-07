@@ -25,3 +25,40 @@ WP6c: Yang, Jiashi, *An Introduction to the Theory of Piezoelectricity*,
 Springer New York, copyright 2005, DOI 10.1007/b101799, electronic ISBN
 978-0-387-23546-2. Publisher record https://link.springer.com/book/10.1007/b101799
 verified; 2005 denotes copyright, not a claim about the eBook publication date.
+
+## WP6f — Crossref and abstract-scope audit
+
+The listed Whatmore1986 and KayVousden1949 entries already existed and were
+updated with verified DOIs, not duplicated. Each DOI below resolved to a Crossref record with the stated first author,
+year and journal, except the surname encoding noted for Goernandt. The
+Crossref record for Kuang reports 2008 online and 2009 in print. Each item
+below is **NOT READ IN FULL — abstract-level support only**; entries marked
+intentionally uncited are retained in the bibliography but do not support a
+manuscript claim. Metadata and limitations are in `results_wp6f/reference_checks.csv`.
+
+| Key | Exact Introduction claim supported / status | Reading scope |
+|---|---|---|
+| Mindlin1974 | Governing equations for coupled thermopiezoelectric media. | **NOT READ IN FULL — abstract-level support only** |
+| Nowacki1978 | General theorems for thermopiezoelectric media. | **NOT READ IN FULL — abstract-level support only** |
+| Kuang2009 | A variational principle for generalized dynamical thermopiezoelectricity. | **NOT READ IN FULL — abstract-level support only** |
+| Goernandt2002 | A finite-element concept for the fully coupled three-field problem. Crossref surname encoding is garbled; first-author spelling Görnandt confirmed from https://link.springer.com/article/10.1007/BF01170703. | **NOT READ IN FULL — abstract-level support only** |
+| Ashida2000 | Plane-stress equations for a piezothermoelastic plate. | **NOT READ IN FULL — abstract-level support only** |
+| Vel2001 | Generalized-plane-strain analysis of thermoelastic laminated plates. | **NOT READ IN FULL — abstract-level support only** |
+| Vel2003 | Generalized-plane-strain analysis of thermopiezoelectric laminated plates. | **NOT READ IN FULL — abstract-level support only** |
+| Curatolo2019 | For examined bimorphs, plane-stress and plane-strain assumptions differ and suit narrow and wide cases respectively. | **NOT READ IN FULL — abstract-level support only** |
+| Luschi2019 | Geometrical criteria for selecting reduced beam descriptions. | **NOT READ IN FULL — abstract-level support only** |
+| Maurini2006 | A piezoelectric beam model incorporating three-dimensional effects. | **NOT READ IN FULL — abstract-level support only** |
+| Anticlastic2021 | Intentionally uncited: no permitted claim specified for this paper in WP6f. Crossref authors H. Salmani, U. Hanke, E. Halvorsen. | **NOT READ IN FULL — abstract-level support only** |
+| Karthik2011 | Secondary pyroelectric contribution from thermal expansion and piezoelectric coupling. | **NOT READ IN FULL — abstract-level support only** |
+| Tong2014 | Secondary piezoelectric/thermal-expansion response and its dependence on mechanical conditions. | **NOT READ IN FULL — abstract-level support only** |
+| Arli2024 | Secondary pyroelectric response depends on clamping. | **NOT READ IN FULL — abstract-level support only** |
+| Whatmore1986 | General pyroelectric applications/background. | **NOT READ IN FULL — abstract-level support only** |
+| Bowen2014 | Pyroelectric energy-harvesting background. Publisher correction https://doi.org/10.1039/c5ee90029h exists; recorded only, not cited. | **NOT READ IN FULL — abstract-level support only** |
+| Lang1969 | Pyroelectric coefficient of a barium titanate--calcium titanate ceramic measured; composition also reported via Eklund. Only Crossref abstract inspected in this work, not the full original. | **NOT READ IN FULL — abstract-level support only** |
+| Megaw1946 | Intentionally uncited: publisher résumé supports phase transition but does not establish the requested opposite-sign linear expansion claim. Do not infer that sign claim from the available résumé. | **NOT READ IN FULL — abstract-level support only** |
+| KayVousden1949 | Intentionally uncited: content not inspected; Crossref metadata only. | **NOT READ IN FULL — abstract-level support only** |
+
+Karthik2011 and Tong2014 Crossref titles contained malformed MathML; formulae
+were checked against their APS publisher abstract pages. No new reference is
+represented as read in full. Eklund, Nakatani, Zgonik, Pouladkhan and Yang were
+already in the bibliography; no duplicate entries were added.

@@ -6,7 +6,7 @@ from pathlib import Path
 body=Path('wp6b_body.tex').read_text();lines=body.splitlines()
 # Each anchor begins a source range and must occur exactly once, in order.
 anchors=[
-('\\section{Introduction}', 'Context/notation; Nakatani2016 citation, `program/verification/lattice_source.csv`.'),
+('\\section{Introduction}', 'Introduction citations and exact abstract-level scope: `BIBLIOGRAPHY_AUDIT.md`, `results_wp6f/reference_checks.csv`; Nakatani lattice values: `program/verification/lattice_source.csv`.'),
 ('\\section{Formulation}', 'Model definition and algebra, not measurements: `program/verification/tpfem.py`, `confinement.py`, `WP2_DERIVATION.md`.'),
 ('\\section{Numerical method}', 'FE formulation/element description: `program/verification/tpfem.py`, `width3d.py`.'),
 ('\\section{Solution verification}', 'Interior analytical crossing: `results_wp6a/interior_lambda.csv`, `program/verification/confinement.py`.'),
