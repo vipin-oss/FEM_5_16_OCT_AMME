@@ -232,6 +232,61 @@ it is conditional on that fit and does not settle the local derivative.
 Across the examined linear-slope and quadratic-derivative fits, representative
 standard errors are approximately $3$ to $8$ in the same units.
 
+
+For the Table II value $e_{31}=-0.7\pm0.6\,\mathrm{C/m^2}$
+reported by Zgonik et al.~\cite{Zgonik1994}, the sampled values in
+Table~\ref{tab:e31phase} show the combined sensitivity to $e_{31}$ and
+thermal expansion. At nominal expansion, the level-2 Case E sign-change
+brackets are $W/h=40$--100 for $e_{31}=-1.3$ and $W/h=20$--40 for both
+$e_{31}=-0.7$ and $-0.1\,\mathrm{C/m^2}$. Linear interpolation between
+these sampled widths gives approximately 84.5, 39.4 and 23.3, respectively;
+these are not independently solved or certified crossings. The nominal
+$e_{31}$ result at $W/h=40$ is near zero and mesh-sensitive. The maximum
+absolute residual of the independent nominal versus two-basis alpha
+combination across these computations is approximately
+$7.1\times10^{-14}$ V. No linear dependence on $e_{31}$ is assumed.
+
+\begin{table}[t]
+\centering
+\caption{Case E nominal voltage and alpha zero-line ratio for sampled
+$e_{31}$ values in $\mathrm{C/m^2}$ at fixed $e_{33}=6.7\,\mathrm{C/m^2}$.
+The 3D values use the level-2 mesh; plane strain uses the $80\times40$
+classical-root mesh. The ratio $-a/b$ gives $\alpha_3/\alpha_1$ at zero
+voltage for each fixed material and geometry. $\dagger$ indicates a
+near-zero mesh-sensitive value.}
+\label{tab:e31phase}
+\begin{tabular}{@{}rrrr@{}}\toprule
+$e_{31}$ & $W/h$ or model & $V_E$ (V) & $-a/b$\\\midrule
+-1.3 & 5 & $-0.31240$ & $+0.34166$\\
+-1.3 & 20 & $-0.20908$ & $+0.14960$\\
+-1.3 & 40 & $-0.08366$ & $-0.06460$\\
+-1.3 & 100 & $+0.02916$ & $-0.24171$\\
+-1.3 & Plane strain & $+0.11064$ & $-0.36112$\\
+-0.7 & 5 & $-0.22428$ & $+0.16369$\\
+-0.7 & 20 & $-0.12070$ & $-0.00951$\\
+-0.7 & 40 & $+0.00372^{\dagger}$ & $-0.20281$\\
+-0.7 & 100 & $+0.11438$ & $-0.36264$\\
+-0.7 & Plane strain & $+0.19346$ & $-0.47005$\\
+-0.1 & 5 & $-0.12182$ & $-0.01384$\\
+-0.1 & 20 & $-0.01983$ & $-0.16824$\\
+-0.1 & 40 & $+0.10139$ & $-0.34070$\\
+-0.1 & 100 & $+0.20798$ & $-0.48330$\\
+-0.1 & Plane strain & $+0.28336$ & $-0.57876$\\
+\bottomrule\end{tabular}
+\end{table}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{results_wp6d/e31_polarity_map.pdf}
+\caption{Level-2 Case E voltage at nominal expansion (left) and the
+alpha zero line at fixed $\alpha_1=21.8\times10^{-6}\,\mathrm K^{-1}$
+(right) for three independently solved $e_{31}$ values. Lines between
+sampled widths are interpolated for visualization only. The bands show
+$\pm1$ standard error from the four-point linear fit, centered on the fit
+or on nominal $\alpha_3$; neither establishes the physical uncertainty of
+the local coefficient at 300 K.}
+\label{fig:e31phase}
+\end{figure}
+
 \begin{table}[t]
 \centering
 \caption{Tetragonal lattice parameters and reported standard uncertainties
@@ -271,7 +326,9 @@ The piezoelectric constitutive formulation follows standard linear theory
 (e.g. Yang~\cite{Yang2005}). The model uses linear, temperature-independent nominal tensors assembled
 from different sources, a prescribed temperature field and ideal electrodes.
 The uncertainty of the local thermal expansion and the source-convention
-comparison restrict material interpretation. Two lateral mesh levels and
+comparison restrict material interpretation. The reported accuracies of
+$e_{31}$, $e_{33}$ and $c_{ij}$ do not themselves specify probability
+distributions or statistical independence. The Zgonik tensors form part of a mixed-source dataset. Two lateral mesh levels and
 partial $x/z$ refinements do not establish full three-dimensional convergence.
 The sensitivity to the reported Table II piezoelectric accuracies is
 examined at the nine combinations in Table~\ref{tab:piezo_sensitivity}, with
@@ -319,7 +376,7 @@ $\alpha_3$ values are $+15.30$ and $+18.95$ in $10^{-6}\,\mathrm K^{-1}$.
 Eklund et al.~\cite{EklundKarttunen2023} report a total near $-270$ in the main text
 and a range of $-180$ to $-230$ attributed to Lang et al.; the latter original
 was not inspected here. The Table S3 values $-341$, $+72$, $-269$ are
-confirmed from the SI by the user. The DFT tensors and expansion inputs were
+confirmed from SI Table S3. The DFT tensors and expansion inputs were
 not available for comparison; this mixed-source diagnostic is not a consistent
 material dataset and the source-convention mismatch remains unresolved.
 
@@ -334,11 +391,13 @@ outside the present scope.
 \item The thermal contraction in all three material directions is retained
 before applying the plane-strain or plane-stress reduction. The
 omitted-expansion comparator is a counterfactual.
-\item Diagnostic Case E polarity depends on restraint and thermal-expansion
-inputs. Total Case A remained negative for the sampled nominal cases; no
+\item Diagnostic Case E polarity depends on restraint, thermal-expansion
+coefficients and $e_{31}$; the reported Table II accuracy for $e_{31}$ is
+$\pm0.6\,\mathrm{C/m^2}$. Total Case A remained negative for the sampled nominal cases; no
 universal device-polarity conclusion is established.
 \item The diagnostic width scale is of the order of tens of thicknesses and
-is strongly dependent on $\alpha_3$. The phase map interpolates between
+is strongly dependent on $\alpha_3$ and $e_{31}$ for the sampled cases.
+The phase map interpolates between
 sampled widths and does not certify a continuum boundary.
 \item The sign of $\alpha_3$ near 300 K is undetermined by the examined
 linear and quadratic fitting windows.

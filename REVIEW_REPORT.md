@@ -186,3 +186,16 @@ table had one uncertainty typo: at 363 K, a was
 3.9981(2) but both the CIF and saved CSV give 3.9981(1). The table entry was
 corrected; its central value, computed inputs, results, and bibliography
 were not changed.
+
+## WP6d scope and verification
+
+The e31/thermal-expansion sweep gives level-2 sign-change brackets of 40–100,
+20–40 and 20–40 at e31 -1.3, -0.7 and -0.1 C/m2. The nominal e31 result and
+WP6a/WP6c reference outputs pass numerical regression; there is no observed
+contradiction to the conditional order-of-tens width scale. The interpolated
+estimates are not certified roots. Mesh differences and the near-zero screening
+criterion are recorded; two levels do not establish 3D convergence. The
+manuscript additions are limited to the requested abstract, highlights,
+conclusions, thermal-expansion sensitivity and limitations wording; metadata
+and cover letter are unchanged. External thermopiezoelectric benchmark,
+experiments, third-level lateral refinement and compilation remain not done.

@@ -110,3 +110,11 @@ specified 2D and 3D meshes, plus mixed-source e and d-c free-body diagnostics.
 Added a table/figure and diagnostic within Limitations, corrected verification
 wording, and added the publisher-verified Yang book. Source conventions remain
 unresolved; no external thermal validation, experiment or LaTeX compilation.
+
+## WP6d
+Independently solved 81 alpha-load cases across three e31 values, 3D widths
+and two mesh levels plus plane strain; added coefficients, mesh-difference and
+bracket CSVs and a two-panel plot. Added the scoped material sensitivity table,
+figure and wording; clarified mixed-source accuracy interpretation and S3
+wording. Alpha superposition and prior nominal/WP6c values were regression
+checked; interpolation is visualization/estimation only, not a certified root.

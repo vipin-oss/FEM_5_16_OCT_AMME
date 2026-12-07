@@ -55,3 +55,13 @@ in `results_wp6c/zgonik_table_II_inputs.csv` and `zgonik_table_III_inputs.csv`;
 not independently inspected. Free-body diagnostic and required alpha3 values:
 `results_wp6c/free_body_diagnostic.csv` and the same script. Eklund S3 and
 main-text/Lang context as described in `results_wp6c/README.md`.
+
+## WP6d
+`results_wp6d/basis_solves.csv` and `coefficients.csv`: 3 e31 × 4 widths ×
+2 3D mesh levels × 3 alpha loads, plus 3 × 3 plane-strain loads; manuscript
+table uses level-2 and plane-strain rows. `brackets.csv`: sampled sign-change
+brackets and interpolated, not solved, crossings. `mesh_sensitivity.csv`:
+level differences and explicit near-zero flag. `postprocess.log`: alpha
+linearity residual and fitted slope/SE. See `program/verification/wp6d_sweep.py`
+and `wp6d_postprocess.py`, and WP6c user-supplied Table II extract for e31
+accuracy. Fit SE is conditional, not a local-derivative physical uncertainty.
