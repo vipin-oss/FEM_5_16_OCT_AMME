@@ -38,7 +38,8 @@ W/h=50 uses (nx,nz)=(60,6); W/h=100 uses (48,6) because (60,6)
 with the same lateral mesh also exceeded the limit. They are **partial**
 third refinements, not the requested full lateral mesh convergence.
 
-Nominal Case E crosses near W/h ~40, depending on mesh and material.
+Case E crossing is of the order of tens of W/h, strongly dependent on alpha3
+(about 23 to 86 for ±1 SE, interpolated).
 See `sensitivity_summary.md` for the estimated mesh and alpha3 sensitivity;
 the saved raw sign-changing solves are not continuum certificates.
 CSV residuals are linear-algebra residuals, not FE error estimates.
@@ -51,3 +52,14 @@ plane-strain model evaluation, not a fresh FE run. See
 For the e=0 thermoelastic element, uniform-temperature free-block p1+p2
 identity and e=0 MMS diagnostics, see `remaining_diagnostics.log` and
 `mms_e0.csv`. These numerical checks are not experimental validation.
+
+The candidate F contour and its strict coverage limitation are in
+`ellipse_explanation.md`; the sign-convention status is in
+`free_block_conventions.md`. The fully constrained e=0 benchmark is in
+`fully_constrained_thermal.csv`: it fixes all displacements, not just the
+beam root. Level-3 diagonal-scaled MINRES at W/h=50 failed to reach the
+true-residual criterion in 3000 iterations; see `iterative_level3.log`.
+The iterative implementation matches the direct level-1 W/h=30 Case E voltage
+within 6e-12 V, with true scaled relative residual 9.4e-11; see
+`iterative_small_check.csv` and `iterative_regression.log`. This small-mesh
+check does not make the unconverged level-3 result acceptable.

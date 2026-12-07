@@ -1,0 +1,6 @@
+axis side stress_Pa expected_reaction_N actual_reaction_N relative_error [0, 0, np.float64(-67167000.0), np.float64(0.000335835), np.float64(0.00033583499999999993), np.float64(1.6141887719944385e-16)]
+axis side stress_Pa expected_reaction_N actual_reaction_N relative_error [0, 1, np.float64(-67167000.0), np.float64(-0.000335835), np.float64(-0.00033583499999999993), np.float64(1.6141887719944385e-16)]
+axis side stress_Pa expected_reaction_N actual_reaction_N relative_error [1, 0, np.float64(-67167000.0), np.float64(0.0006716700000000001), np.float64(0.0006716700000000001), np.float64(0.0)]
+axis side stress_Pa expected_reaction_N actual_reaction_N relative_error [1, 1, np.float64(-67167000.0), np.float64(-0.0006716700000000001), np.float64(-0.0006716700000000001), np.float64(0.0)]
+axis side stress_Pa expected_reaction_N actual_reaction_N relative_error [2, 0, np.float64(-41903000.0), np.float64(0.00209515), np.float64(0.0020951499999999996), np.float64(2.0699275421530762e-16)]
+axis side stress_Pa expected_reaction_N actual_reaction_N relative_error [2, 1, np.float64(-41903000.0), np.float64(-0.00209515), np.float64(-0.0020951499999999996), np.float64(2.0699275421530762e-16)]

@@ -1,0 +1,41 @@
+MINRES start 50.0 dofs 66876 nnz 5217786
+MINRES iterations 100 true_relative_residual 0.07755750764399652
+MINRES iterations 200 true_relative_residual 0.060376919473076954
+MINRES iterations 300 true_relative_residual 0.048334542081105825
+MINRES iterations 400 true_relative_residual 0.04110167506855875
+MINRES iterations 500 true_relative_residual 0.03874950555089342
+MINRES iterations 600 true_relative_residual 0.037115624295721204
+MINRES iterations 700 true_relative_residual 0.03506484332616466
+MINRES iterations 800 true_relative_residual 0.033730711930533945
+MINRES iterations 900 true_relative_residual 0.032530226896114615
+MINRES iterations 1000 true_relative_residual 0.03188223565319873
+MINRES iterations 1100 true_relative_residual 0.031002113816496157
+MINRES iterations 1200 true_relative_residual 0.030080249711108065
+MINRES iterations 1300 true_relative_residual 0.029529710959359176
+MINRES iterations 1400 true_relative_residual 0.029143742923120965
+MINRES iterations 1500 true_relative_residual 0.028597455200553606
+MINRES iterations 1600 true_relative_residual 0.0280761385626855
+MINRES iterations 1700 true_relative_residual 0.027491713244667454
+MINRES iterations 1800 true_relative_residual 0.02689597452878286
+MINRES iterations 1900 true_relative_residual 0.02626967415593454
+MINRES iterations 2000 true_relative_residual 0.025495971766216825
+MINRES iterations 2100 true_relative_residual 0.02483234727538227
+MINRES iterations 2200 true_relative_residual 0.024349384314849527
+MINRES iterations 2300 true_relative_residual 0.02399257308955654
+MINRES iterations 2400 true_relative_residual 0.023739366851505395
+MINRES iterations 2500 true_relative_residual 0.023511325643611743
+MINRES iterations 2600 true_relative_residual 0.023326790319334652
+MINRES iterations 2700 true_relative_residual 0.023148235059884833
+MINRES iterations 2800 true_relative_residual 0.02292215410529616
+MINRES iterations 2900 true_relative_residual 0.022684921287533345
+MINRES iterations 3000 true_relative_residual 0.02240697208382032
+MINRES end info 3000 iterations 3000 true_relative_residual 0.02240697208382032
+Traceback (most recent call last):
+  File "/home/user/FEM_5_16_OCT_AMME/program/verification/width3d_graded_check.py", line 101, in <module>
+    rows=solve(args.width,args.level,half=args.half,lateral_level=args.lateral_level,nx_override=args.nx,nz_override=args.nz,solver=args.solver,maxiter=args.maxiter,rtol=args.rtol)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/FEM_5_16_OCT_AMME/program/verification/width3d_graded_check.py", line 79, in solve
+    if info != 0 or actual > 1e-7: raise RuntimeError('MINRES did not achieve required true relative residual')
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: MINRES did not achieve required true relative residual
+process exit code=1

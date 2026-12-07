@@ -58,8 +58,17 @@ inventory. Sign of alpha3 at 300 K is treated as undetermined by these fits.
 
 Added independently solved level-1 alpha3 ± one four-point OLS SE cases,
 mesh sensitivity estimates, a narrow-width graded mesh extension and tests,
-and saved free-block / e=0 manufactured-solution diagnostics. Updated ellipse
-explanation to distinguish full-covariance Hotelling F(2,1) from 2F(2,2);
-ellipse and voltage range are assumption-dependent and not for manuscript.
-Full third lateral refinement and iterative solve remain not done. WP6 not
+and saved free-block / e=0 manufactured-solution diagnostics. Updated ellipse explanation; the old contour is superseded by the q=38
+conditional candidate. Coverage for its estimated covariance shape is not
+established, and its voltage range is not for manuscript.
+Full third lateral refinement remains not done; diagonal-scaled MINRES was
+subsequently attempted and did not converge within 3000 iterations. WP6 not
 undertaken; no manuscript edits.
+
+## Final ledger and constrained thermal benchmark
+
+Added q=38 plug-in contour with explicit covariance-shape qualification,
+fully constrained uniform-temperature e=0 face-reaction benchmark, and
+free-block sign conventions marked unresolved pending Eklund SI. Attempted
+third lateral level with MINRES; no converged solution was produced. WP6 and
+manuscript edits not undertaken.

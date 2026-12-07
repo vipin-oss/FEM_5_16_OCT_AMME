@@ -7,7 +7,7 @@ fitted slope is -4.344 × 10^-6/K, not exactly the rounded nominal value.
 We vary nominal alpha3 by that SE while holding alpha1 and all other
 parameters fixed. This is not a confidence interval for the local derivative.
 
-Level-1 and level-2 nominal solves each change sign near W/h ~40. Linear
+Level-1 and level-2 nominal solves each have a sign change of the order of tens of W/h. Linear
 interpolation between the nearest solved sign-changing widths is used only as
 a numerical sensitivity diagnostic, **not a solved zero**: it suggests the
 level-2 crossing is about 0.5 W/h higher than level 1. Both x/z and lateral

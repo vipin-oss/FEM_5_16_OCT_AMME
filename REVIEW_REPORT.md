@@ -64,8 +64,8 @@ compiled PDF and final audit. No inference is made about real device polarity.
 ## Subsequent width-refinement and material-sensitivity checkpoint
 
 Added W/h=30 and 40 graded 3D solves, and solved additional widths around
-Case E = 0. The crossing is approximately W/h ~40 for nominal alpha;
-it is mesh- and material-dependent, not a certified physical threshold. W/h=50 and 100 have third partial x/z meshes;
+Case E = 0. The Case E crossing is of the order of tens of W/h, strongly dependent on
+alpha3 (about 23 to 86 for ±1 SE, interpolated). W/h=50 and 100 have third partial x/z meshes;
 fully nested third-level lateral refinements failed the imposed memory limit.
 See `results_width_refinement/README.md`, CSVs and `attempt_status.txt`.
 The alpha3 sign at 300 K is undetermined by these window/model fits.
@@ -75,7 +75,8 @@ The meaning and assumptions of the earlier joint ellipse are explained in
 
 ## Follow-up sensitivity and outstanding diagnostics
 
-Nominal Case E crossing is approximately W/h ~40. A local secant diagnostic
+Case E crossing is of the order of tens of W/h, strongly dependent on alpha3
+(about 23 to 86 for ±1 SE, interpolated). A local secant diagnostic
 suggests a level-1-to-level-2 shift of about 0.5 W/h; this changes x/z and
 lateral mesh together. The four-point linear-fit SE of alpha3 is approximately
 3.26e-6/K. Independent 3D level-1 solves at nominal alpha3 ± SE give estimated
@@ -83,9 +84,10 @@ crossings around W/h 23 and 86, respectively: interpolated estimates, not
 solved zeros or physical confidence bounds. See
 `results_width_refinement/sensitivity_summary.md`.
 
-The joint ellipse and its voltage range are assumption-dependent, not for
-manuscript. The 798 threshold corresponds to a Hotelling F(2,1) reference for
-an estimated full covariance; 38 uses the different 2F(2,2) reference. See
+The requested q=38 candidate F contour and its voltage range are
+assumption-dependent, only two residual dof, and not for manuscript. Since
+the full paired covariance shape is estimated from the same residuals, the
+2F(2,2) construction does not by itself establish joint 95% coverage. See
 `results_width_refinement/ellipse_explanation.md`.
 
 The e=0 uniform-temperature free-block thermoelastic element patch relative
@@ -95,6 +97,19 @@ u L2/H1 rates are 3.956/2.974 for both potential orders. These are limited
 verification checks, not physical validation. The e=0 check is a uniform
 free-block patch, not a clamped beam analytic benchmark.
 
-Full third lateral refinement remains NOT DONE; prior direct solves failed
-memory limits and no iterative solver was tried. Partial x/z refinements are
+Full third lateral refinement remains NOT DONE; direct solves failed the
+memory limit and diagonal-scaled MINRES at W/h=50 failed to converge within
+3000 iterations (true scaled relative residual 0.0224). Partial x/z refinements are
 reported explicitly as such. WP6 not undertaken. Manuscript unchanged.
+
+## Fully constrained thermal benchmark and source-sign status
+
+For e=0, uniform ΔT=10 K and all displacements constrained, the analytical
+normal stresses are −67.167, −67.167 and −41.903 MPa. Hex8 face reactions
+match the analytic values to at worst 2.1e−16 relative. This is an all-DOF
+constraint benchmark, not a root-only cantilever or device validation.
+See `results_width_refinement/fully_constrained_thermal.csv`.
+
+The free-block p1+p2 identity is consistent with the stated code convention,
+but correspondence to Eklund source signs remains UNRESOLVED pending its SI.
+See `results_width_refinement/free_block_conventions.md`. WP6 not undertaken.
