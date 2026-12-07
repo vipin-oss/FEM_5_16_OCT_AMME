@@ -1,0 +1,11 @@
+# WP4 checkpoint — material uncertainty, author decision required
+
+Verified source: Nakatani et al. (2016), DOI 10.1107/S2052520615022544, printed p.153 Table 1, original PDF read locally. Eight tetragonal lattice points at 298, 303, 323, 343, 363, 378, 388, 398 K transcribed in lattice_source.csv. Regress a and c versus T; divide slopes by sample mean lattice constants (fixed normalization for residual covariance). Reproduce in program/verification with python material_uncertainty.py. Results and PDF plot archived.
+
+The exact four-point regression gives alpha1=21.757045 and alpha3=-4.344000 (10^-6/K), alpha3 SE=3.261083; plane-strain Case E +0.191388 V, consistent with rounded nominal +0.19348 V. Adding 363 K gives -0.006500 V; extensions to 378,388,398 K give -0.096642, -0.185683 and -0.306296 V. Longer windows are sensitivity tests, not estimates of the local 300 K coefficient. This establishes sensitivity of the nominal sign to fitting-window choice, not that the nominal solution is erroneous.
+
+Paired residual covariance (four points, two residual degrees of freedom) gives a conditional 95% joint normal-regression ellipse scale 798, Case E range approximately -3.199 to +3.582 V. This is conditional on linear model, multivariate Gaussian independent residuals, fixed normalization, and fixed other material parameters; not a physical confidence guarantee. Three-point covariance singular; no statistical region inferred.
+
+Secondary pyroelectric coefficient from nominal mixed data -59.33 microC/m2/K; Eklund et al. main article reports +72, but SI Table S3 not directly accessible. [UNVERIFIED] SI decomposition and independent matching room-temperature alpha data. Zgonik uncertainties verified in Table II; full material uncertainty propagation and compatible temperature-dependent coefficient set remain pending. No new claims, references, or manuscript edits at this checkpoint. Figure generated and rendered; final visual QA pending.
+
+STOP: sign sensitivity undermines a robust polarity claim. Request author approval to recast as conditional confinement-and-material sensitivity; original nominal result is not contradicted. WP4 not complete. WP5–7 not started.
