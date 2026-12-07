@@ -1,7 +1,7 @@
 # Q1 upgrade changelog
 
-## WP0 — baseline freeze
-Base 226cc57; all five scripts passed, logs and CSV archived. Main untouched.
+WP0: freeze baseline, logs and CSVs.
 
-## WP1 — code hygiene
-Classical clamp default, true zero-temperature checks, removed unused arguments. Twelve tests pass; all 108 voltage rows exactly match baseline. Historical figure output directories archived under _to_delete; generators target canonical figures. Fig8 source/PDF provenance documented, visual regeneration pending.
+WP1: explicit safe clamp, true zero-temperature regression, 12 checks; 108 voltages unchanged; archived figure output copies.
+
+WP2: consistent local restraint condensation, generalized plane strain, independent finite-width Hex8 FE, 50 checks, archived CSVs and confinement figure; no free-width polarity reversal in sampled cases. Manuscript untouched.

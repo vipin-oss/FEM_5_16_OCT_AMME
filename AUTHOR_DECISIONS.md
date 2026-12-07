@@ -1,0 +1,5 @@
+# Author decisions — unchanged pending author approval
+- Current main has Mina Kumari in authorship; prior Drive IJHMT version has Arun Kumar Yadav instead. Confirm final author list, affiliations and corresponding author.
+- Confirm journal choice (FINEL filename vs IJES macro/cover letter), funding, declarations and cover-letter wording.
+- Approve final FEM_4 overlap disclosure wording; do not modify authorship or disclosure without authorization.
+- WP2: confinement is distinct from free-width geometry; do not generalize planar reversal to unrestrained 3D cantilevers. Material consistency WP4 pending.
