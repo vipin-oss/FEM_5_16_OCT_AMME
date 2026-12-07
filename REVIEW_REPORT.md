@@ -8,3 +8,5 @@ WP4 checkpoint: same-source five-point fit reverses nominal Case E sign; sensiti
 WP2 extension: 3D nominal Case E positive at W/h 50 and 100 (both meshes), omitted-y negative; Case A stays negative. Finite-span gap decreases with L/h. See WP2_EXTENSION.md.
 
 WP4: diagnostic complete as scoped; local 300 K coefficient not identifiable from available sparse points, independent compatible dataset not found, Eklund SI pending. WP4_HIGH_RISK.md.
+
+WP3 gap: published thermal-only piezoelectric comparison attempted with Lv et al. (2021), but discrepancy large and exact setup unresolved; NOT VALIDATED. See WP3_THERMAL_BENCHMARK_STOP.md. MMS rate explanation pending under stop condition.

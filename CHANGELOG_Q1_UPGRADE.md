@@ -13,3 +13,5 @@ WP4 checkpoint: verified lattice-fit window sensitivity; pause for author decisi
 WP2 extension: nested graded meshes W/h 50 and 100, confinement span test and appendix derivation; approved conditional framing.
 
 WP4 high-risk diagnostic: adjacent lattice secant and quadratic 300 K sensitivity; independent compatible data not found; Eklund SI unresolved.
+
+WP3 thermal gap: source-backed Lv et al. trial, comparison failed; stop for author decision. No manuscript edits.

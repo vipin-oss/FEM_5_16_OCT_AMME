@@ -5,3 +5,5 @@
 - WP2: confinement is distinct from free-width geometry; do not generalize planar reversal to unrestrained 3D cantilevers. Material consistency WP4 pending.
 
 - WP4 STOP: approve conditional confinement/material sensitivity framing rather than robust universal reversal. Supply Eklund supplementary Table S3; independent matching near-300 K alpha evidence not verified.
+
+- Author approved conditional polarity framing; old WP4 stop cleared. Eklund SI still pending. WP3 new stop: thermal benchmark comparison mismatch, reproduce only after clarification/author approval. WP5 skipped; WP6 awaiting separate approval.
