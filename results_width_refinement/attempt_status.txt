@@ -1,0 +1,8 @@
+Full symmetric width 50/100 at fully nested level 3 (nx=60 nz=6 lateral=3): scipy SuperLU MemoryError under 3300000 KiB address-space limit.
+Half-width width 50/100 with same fully nested level 3: SuperLU MemoryError under same limit.
+Half-width width 50, nx=60 nz=6 lateral=2: completed, see width_50_level_3_half_lateral2.csv.
+Half-width width 100, nx=60 nz=6 lateral=2: SuperLU MemoryError under same limit.
+Half-width width 100, nx=48 nz=6 lateral=2: completed, see width_100_level_3_half_lateral2.csv.
+No results were generated for failed attempts. See environment.txt for library versions. No extrapolation performed.
+Half-width W/h=50 fully nested level 3: diagonally scaled MINRES on symmetric indefinite coupled system reached 3000 iterations, true scaled relative residual 0.02240697; not converged and no voltage accepted. See iterative_level3.log. CG is not suitable without an SPD reformulation. No AMG/ILU attempted.
+MINRES validation: W/h=30 level 1 reached true scaled relative residual 9.32e-11 after 4166 iterations, matching direct voltage within 6e-12 V; see iterative_small_check.csv and iterative_regression.log.

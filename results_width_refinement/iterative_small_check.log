@@ -1,0 +1,45 @@
+MINRES start 30.0 dofs 3418 nnz 202259
+MINRES iterations 100 true_relative_residual 0.05360842528681306
+MINRES iterations 200 true_relative_residual 0.04214367702007787
+MINRES iterations 300 true_relative_residual 0.03280436786830157
+MINRES iterations 400 true_relative_residual 0.01867474417656495
+MINRES iterations 500 true_relative_residual 0.011166666041820475
+MINRES iterations 600 true_relative_residual 0.006854751403452591
+MINRES iterations 700 true_relative_residual 0.0049928585703394954
+MINRES iterations 800 true_relative_residual 0.0034068747935621087
+MINRES iterations 900 true_relative_residual 0.0028101504787882902
+MINRES iterations 1000 true_relative_residual 0.002023134351153658
+MINRES iterations 1100 true_relative_residual 0.001700866431093767
+MINRES iterations 1200 true_relative_residual 0.0016013575247150803
+MINRES iterations 1300 true_relative_residual 0.0015268011617323633
+MINRES iterations 1400 true_relative_residual 0.0014861279980271428
+MINRES iterations 1500 true_relative_residual 0.0014747951329649584
+MINRES iterations 1600 true_relative_residual 0.0014299499869612345
+MINRES iterations 1700 true_relative_residual 0.0013905457601936734
+MINRES iterations 1800 true_relative_residual 0.0013543150607808173
+MINRES iterations 1900 true_relative_residual 0.0013156124202179738
+MINRES iterations 2000 true_relative_residual 0.0012822450946623897
+MINRES iterations 2100 true_relative_residual 0.0012427051168910962
+MINRES iterations 2200 true_relative_residual 0.001148617516895787
+MINRES iterations 2300 true_relative_residual 0.000968028472368755
+MINRES iterations 2400 true_relative_residual 0.0009013963377308323
+MINRES iterations 2500 true_relative_residual 0.0008679501246068214
+MINRES iterations 2600 true_relative_residual 0.0008494505184768589
+MINRES iterations 2700 true_relative_residual 0.0008259375370262951
+MINRES iterations 2800 true_relative_residual 0.0007972990632386502
+MINRES iterations 2900 true_relative_residual 0.0006843637604584644
+MINRES iterations 3000 true_relative_residual 0.0005504364346183521
+MINRES iterations 3100 true_relative_residual 0.0004516937499497931
+MINRES iterations 3200 true_relative_residual 0.0002959624437571024
+MINRES iterations 3300 true_relative_residual 0.00017561118145581063
+MINRES iterations 3400 true_relative_residual 5.4287375860386086e-05
+MINRES iterations 3500 true_relative_residual 1.544189705719694e-05
+MINRES iterations 3600 true_relative_residual 6.771315574826606e-06
+MINRES iterations 3700 true_relative_residual 1.7763588842520454e-06
+MINRES iterations 3800 true_relative_residual 4.6848729042470105e-07
+MINRES iterations 3900 true_relative_residual 1.0540355025443813e-07
+MINRES iterations 4000 true_relative_residual 6.73775927151518e-09
+MINRES iterations 4100 true_relative_residual 6.356753982669882e-10
+MINRES end info 0 iterations 4166 true_relative_residual 9.318185180600303e-11
+[30.0, 1, 20, 16, 2, np.float64(0.2499999999999993), np.float64(4.000000000000001), 'E', 'full', np.float64(-0.047804613991848), 3418, np.float64(9.318256938008261e-11)]
+process exit code=0

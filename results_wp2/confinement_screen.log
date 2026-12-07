@@ -1,0 +1,25 @@
+PASS independent 3-D constitutive reconstruction, beta and 4x4 interior tests; seed 20261207
+strain full A 16x8 -1.497315274360 interior -1.476516897542
+strain full A 32x16 -1.497755123394 interior -1.476516897542
+strain full A 80x40 -1.497978813925 interior -1.476516897542
+strain full E 16x8 +0.193585081542 interior +0.197535315799
+strain full E 32x16 +0.193501541046 interior +0.197535315799
+strain full E 80x40 +0.193459055513 interior +0.197535315799
+strain omit_y_counterfactual A 16x8 -1.906497018155 interior -1.890402597628
+strain omit_y_counterfactual A 32x16 -1.906837386799 interior -1.890402597628
+strain omit_y_counterfactual A 80x40 -1.907010485377 interior -1.890402597628
+strain omit_y_counterfactual E 16x8 -0.215596662253 interior -0.216350384287
+strain omit_y_counterfactual E 32x16 -0.215580722359 interior -0.216350384287
+strain omit_y_counterfactual E 80x40 -0.215572615939 interior -0.216350384287
+stress full A 16x8 -1.725211074441 interior -1.707153205786
+stress full A 32x16 -1.725590502988 interior -1.707153205786
+stress full A 80x40 -1.725785938189 interior -1.707153205786
+stress full E 16x8 -0.253299871156 interior -0.253004770313
+stress full E 32x16 -0.253306071759 interior -0.253004770313
+stress full E 80x40 -0.253309265550 interior -0.253004770313
+stress omit_y_counterfactual A 16x8 -1.659341968980 interior -1.642078997207
+stress omit_y_counterfactual A 32x16 -1.659704695303 interior -1.642078997207
+stress omit_y_counterfactual A 80x40 -1.659891527560 interior -1.642078997207
+stress omit_y_counterfactual E 16x8 -0.187430765696 interior -0.187930561734
+stress omit_y_counterfactual E 32x16 -0.187420264074 interior -0.187930561734
+stress omit_y_counterfactual E 80x40 -0.187414854921 interior -0.187930561734

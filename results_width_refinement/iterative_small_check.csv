@@ -1,0 +1,2 @@
+width_h,level,nx,ny,nz,min_dy_h,max_dy_h,case,reduction,V,ndof,scaled_relative_residual,lateral_level,half_symmetry
+30.0,1,20,16,2,0.2499999999999993,4.000000000000001,E,full,-0.047804613991848,3418,9.318256938008261e-11,1,False

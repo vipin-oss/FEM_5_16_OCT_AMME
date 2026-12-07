@@ -1,0 +1,7 @@
+PASS classical D: -3.4386472481393 V
+PASS classical A: -1.49797881392475 V
+PASS classical E: +0.193459055513249 V
+PASS all D: -3.4386472481393 V
+PASS all A: -1.49959799768497 V
+PASS all E: +0.193211761037157 V
+PASS default clamp, zero-temperature and zero-alpha regression checks
