@@ -1,0 +1,19 @@
+Integration verification — merge d34cefda0994c62c90f9b05bed495b39dc1dc548
+Fresh scratch source copies; raw Git blob SHA matched remotely for all nine inputs.
+unit_tests.py: EXIT_CODE=0; 12 checks PASS (linear-field energy, load kernel, potential energy, symmetry, zero-alpha, zero-p, exact 1D, p3 linearity, quadrature, BFS/Q9 zero temperature, default clamp).
+test_confinement.py: EXIT_CODE=0; stress/electric condensation and spring equilibrium checks PASS; Hex8 affine energy and symmetry PASS.
+test_graded_width.py: EXIT_CODE=0; positive symmetric nested lateral meshes and affine 3D electroelastic element patch PASS.
+test_wp1.py: EXIT_CODE=0; actual classical D=-3.4386472481393 V, A=-1.49797881392458 V, E=+0.193459055513588 V.
+Historical all-derivative D=-3.4386472481393 V, A=-1.49959799768515 V, E=+0.193211761036807 V.
+PASS default clamp, zero-temperature and zero-alpha regression checks.
+No new third-level lateral solve or external benchmark attempted. No existing result overwritten.
+Input blob SHA inventory:
+56ae7308846700b77227af738c147cf408a88c0a  program/verification/tpfem.py
+6eb1040a2f41b257b18975b38674d83b1ddc698e  program/verification/unit_tests.py
+e3b495593379fa4653250340d84c3070179935d7  program/verification/test_confinement.py
+97f43490e822c5736cf2c7bd66c5c28c3f950373  program/verification/confinement.py
+06f0b0b7abdfbe0d725029a84a21c692c390ced2  program/verification/width3d.py
+8a47d123d5d35c5a0a841296c646d438a0972e42  program/verification/test_graded_width.py
+16feeb598e06ae2ed603c89f68594c30779a0b8d  program/verification/width3d_graded_check.py
+d3ab39e925fb504f3d97f389678b7837e60d345f  program/verification/test_wp1.py
+6f97d2c1c820479bcb1ed7e5a62b50a56aa0120f  results_baseline/voltages_all.csv
