@@ -30,8 +30,8 @@ An historical all-derivative simulation is also accessible through `tpfem.solve_
 - `../figures/Fig8_polarity_boundary.tex`: two-panel, CSV-backed polarity diagnostic. Panel (a) shows all nine simulated points and the model's zero-voltage line; panel (b) shows the three solved points at nominal alpha1 and the linear-response zero crossing. Dashed curves beyond the sampled parameter interval are algebraic extensions, not FE runs. No covariance ellipse or joint confidence region is claimed.
 - `figure_code/make_fig1.py`: Fig. 1 generator.
 - `figure_code/make_figures.py`: Figs. 2, 3, 4, 5, 6 and 9 generators from the checked-in CSVs and numeric scripts.
-- `figures/*.pdf`: figure assets matching the root manuscript.
-- `figures_new/*.pdf`: baseline output copies in the location used by the figure-generator script.
+- `../figures/*.pdf`: canonical assets used by the manuscript.
+- Historical output copies preserved in `../_to_delete/program/`; no bytes discarded.
 
 ## Requirements and commands
 
@@ -52,7 +52,7 @@ python3 figure_code/make_figures.py
 
 The programs perform actual coupled solves, which can be computationally expensive on an 80 x 40 mesh. Run all programs sequentially. Do not claim new regression passes without executing the commands. The figure generation reads the new `run_checks.log` produced by the command above; it is **not** generated from a placeholder file. Check the newly generated images against the checked-in figures before replacing the manuscript assets.
 
-**IMPORTANT:** `figure_code/make_fig1.py` writes `figures/Fig1_model_schematic.pdf` while `figure_code/make_figures.py` writes other PDFs to `figures_new/`. This is the source scripts' existing behavior; the outputs are not automatically installed into the manuscript's root `figures/` folder.
+**IMPORTANT:** Both generators now target the canonical root `figures/` when run from `program/`. The historical Fig1 PDF differs from the manuscript PDF; regenerate only after reviewing the visual output. Existing root figure assets are unchanged.
 
 The production inputs are defined directly in `verification/tpfem.py` (BaTiO3 4mm, `L=10e-6`, `H=1e-6`, `DT=10`, `alpha1=21.8e-6`, `alpha3=-4.3e-6`, `p3=-3.41e-4`; other coefficients there). This repository is the numerical source for the revised FINEL manuscript. It reports internal mathematical/code verification, **not** experimental or 3-D validation.
 
@@ -69,5 +69,5 @@ No equations or numerical outcomes have been changed in order to populate this f
 The 48x24 classical-clamp sample values come from the stored 3x3 alpha grid. An affine fit gives `V_E = 0.01529186*alpha1 + 0.03253166*alpha3` V (alpha quantities in units of 1e-6 K^-1); the largest fit residual is approximately 2.3e-14 V. The model's zero-voltage line is `alpha3 = -0.4700607985*alpha1`. The zero crossing at nominal `alpha1 = 21.8` occurs near `alpha3 = -10.2473` (in the same scaled units), outside the original 3-point alpha3 grid. This is an exact affine fixed-mesh model consequence, NOT an independently performed FE run. No 3D alpha surface or joint uncertainty ellipse is included. The compiler must be started at repository root to resolve figure CSV paths. This presentation follows a separate independent-referee assessment that rejected using a fixed figure count as a scientific target.
 
 
-## Q1 upgrade baseline (WP0)
-Frozen source commit: `226cc57bf8e2eb67271803b0b6e173fca8419d49`. The five original scripts were executed unmodified in an isolated workspace on 2026-12-07. Logs, environment and CSVs are in `verification/results_baseline/`. The 80x40 classical clamp D/A/E results match the stated reference at relative tolerance 1e-9. No scientific claim has been revised in WP0.
+## WP0/WP1 reproducibility
+Baseline source commit 226cc57bf8e2eb67271803b0b6e173fca8419d49. Original logs and CSVs: verification/results_baseline/. WP1 reruns: verification/results_wp1/. All nine original and three additional checks passed; 108 voltage rows exactly matched the baseline. `solve_bfs` now defaults to `classical`; pass `clamp='all'` explicitly for historical results. Both solvers accept delta_t=0.0 for a true zero-temperature test. Unused return_fields and Q9 clamp parameters removed. Current figure 8 manuscript includes a PDF; its companion PGFPlots source is figures/Fig8_polarity_boundary.tex and reads the alpha_grid CSV. Prior PDF build method is unverified; do not claim byte-identical reproduction. To recompile the source, include it inside a document with pgfplots from repository root; extract the two panels without caption for a standalone PDF and compare visually before replacing existing PDF. Figure regeneration/compile not executed in WP1.

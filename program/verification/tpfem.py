@@ -69,7 +69,9 @@ def bfs_element(a, b, m, ng=4):
             Fp += w*Bp.T; Fp_z += w*Bp.T*sz*b
     return Kuu, Kup, Kpp, Fb, Fb_z, Fp, Fp_z
 
-def solve_bfs(nx, nz, mat=MAT, bmode='full', clamp='all', pyro=True, piezo=True, alpha_scale=1.0, return_fields=False):
+def solve_bfs(nx, nz, mat=MAT, bmode='full', clamp='classical', pyro=True, piezo=True, alpha_scale=1.0, delta_t=None):
+    """Classical clamp is the production default; use clamp='all' for historical runs."""
+    dt = DT if delta_t is None else float(delta_t)
     m = dict(mat); 
     if not pyro: m['p3'] = 0.0
     if not piezo: m['e15'] = m['e31'] = m['e33'] = 0.0
@@ -89,7 +91,7 @@ def solve_bfs(nx, nz, mat=MAT, bmode='full', clamp='all', pyro=True, piezo=True,
             dofs = np.concatenate([dm, pm])
             A = np.zeros((36, 36))
             A[:32, :32] = Kuu; A[:32, 32:] = Kup; A[32:, :32] = Kup.T; A[32:, 32:] = -Kpp
-            th0 = DT*(ez*b)/H; th1 = DT/H
+            th0 = dt*(ez*b)/H; th1 = dt/H
             fu = (Fb@bet)*th0 + (Fbz@bet)*th1
             fpv = (Fp@pv)*th0 + (Fpz@pv)*th1
             R, Cc = np.meshgrid(dofs, dofs, indexing='ij')
@@ -125,7 +127,9 @@ def q9_shape(xi, et):
     N = np.outer(lx, lz).ravel(); Nxi = np.outer(dlx, lz).ravel(); Net = np.outer(lx, dlz).ravel()
     return N, Nxi, Net   # index = 3*i + j : i along x, j along z
 
-def solve_q9(nx, nz, mat=MAT, bmode='full', pyro=True, piezo=True, alpha_scale=1.0, clamp='disp'):
+def solve_q9(nx, nz, mat=MAT, bmode='full', pyro=True, piezo=True, alpha_scale=1.0, delta_t=None):
+    """Q9 uses the classical displacement clamp."""
+    dt = DT if delta_t is None else float(delta_t)
     m = dict(mat)
     if not pyro: m['p3'] = 0.0
     if not piezo: m['e15'] = m['e31'] = m['e33'] = 0.0
@@ -145,7 +149,7 @@ def solve_q9(nx, nz, mat=MAT, bmode='full', pyro=True, piezo=True, alpha_scale=1
                 for et, wz in zip(xg, wg):
                     N, Nxi, Net = q9_shape(xi, et)
                     Nx = Nxi*2/a; Nz = Net*2/b; w = wx*wz*a*b/4
-                    z = ez*b + (et+1)*b/2; th = DT*z/H
+                    z = ez*b + (et+1)*b/2; th = dt*z/H
                     B = np.zeros((3, 18)); B[0, :9] = Nx; B[1, 9:] = Nz; B[2, :9] = Nz; B[2, 9:] = Nx
                     Bp = np.array([Nx, Nz])
                     Ae[:18, :18] += w*B.T@C@B; Ae[:18, 18:] += w*B.T@e.T@Bp

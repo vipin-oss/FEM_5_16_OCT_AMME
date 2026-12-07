@@ -1,0 +1,34 @@
+== 1. Analytical mid-span (long-beam) benchmark, full coupled problem
+  full       case D: V_1D = -3.43864725 V   (eps_xx/theta=2.5900e-05, eps_zz/theta=8.7115e-06)
+  full       case A: V_1D = -1.47651690 V   (eps_xx/theta=1.4069e-05, eps_zz/theta=3.0511e-05)
+  full       case E: V_1D = +0.19753532 V   (eps_xx/theta=2.7482e-05, eps_zz/theta=5.7950e-06)
+  simplified case D: V_1D = -3.43864725 V   (eps_xx/theta=2.1800e-05, eps_zz/theta=-4.3000e-06)
+  simplified case A: V_1D = -1.89040260 V   (eps_xx/theta=6.6525e-06, eps_zz/theta=2.3611e-05)
+  simplified case E: V_1D = -0.21635038 V   (eps_xx/theta=2.0066e-05, eps_zz/theta=-1.1057e-06)
+   FEM (BFS, classical clamp, fixed 0.125 um x-element, nz=16) vs analytic as span grows; Case E and A
+  L=   10 um nx=80: V_A=-1.497915  V_E=+0.193471
+  L=   20 um nx=160: V_A=-1.487161  V_E=+0.195514
+  L=   50 um nx=400: V_A=-1.480761  V_E=+0.196729
+  L=  100 um nx=800: V_A=-1.478637  V_E=+0.197133
+  analytic: V_A=-1.476517  V_E=+0.197535
+== 2. Root constraint: all-derivative vs classical clamp (80x40, Case E and A)
+  case E all       V=+0.1932118  root eps_xx[top]=+0.000e+00 [bot]=+0.000e+00  root w_x(mean)=+0.000e+00  tip w(mid)=-13.7166 nm  tip u(top)=+2.7461 nm
+  case E classical V=+0.1934591  root eps_xx[top]=+1.857e-04 [bot]=-3.341e-05  root w_x(mean)=+2.318e-06  tip w(mid)=-13.7564 nm  tip u(top)=+2.7501 nm
+  case A all       V=-1.4995980  root eps_xx[top]=+0.000e+00 [bot]=+0.000e+00  root w_x(mean)=+0.000e+00  tip w(mid)=-7.0897 nm  tip u(top)=+1.4141 nm
+  case A classical V=-1.4979788  root eps_xx[top]=-3.290e-04 [bot]=-1.757e-04  root w_x(mean)=+1.218e-05  tip w(mid)=-7.1173 nm  tip u(top)=+1.4171 nm
+== 3. Electrodes and charge balance (BFS classical, 32x16, Case A)
+  top phi: max-min = 0.000e+00 V ; bottom phi max|.| = 0.000e+00 V
+  net charge on floating electrode (sum of full-system residuals on top phi dofs) = -3.684e-22  (scale: sum|r| over grounded dofs = 2.684e-10)
+  reduced-system residual ||Kr q - fr||/||fr|| = 1.399e-11
+  asymmetry of reduced matrix ||Kr-Kr^T||_F/||Kr||_F = 2.439e-17
+== 4. Conditioning (BFS classical 16x8, dense)
+  cond(K) raw = 1.292e+31   cond(S K S) = 4.746e+06
+== 5. Thermal-expansion sensitivity of Case E (linear in alpha; BFS classical 32x16)
+  V_E = +0.01529 V per 1e-6 of alpha1 + +0.03253 V per 1e-6 of alpha3 ;  sign change on alpha3/alpha1 = -0.4701
+  nominal          alpha=( 21.80, -4.30)e-6 : V_E = +0.19350 V (ratio a3/a1=-0.197)
+  a1+1sd           alpha=( 23.45, -4.30)e-6 : V_E = +0.21874 V (ratio a3/a1=-0.183)
+  a1-1sd           alpha=( 20.15, -4.30)e-6 : V_E = +0.16827 V (ratio a3/a1=-0.213)
+  a3+1sd           alpha=( 21.80, -1.04)e-6 : V_E = +0.29956 V (ratio a3/a1=-0.048)
+  a3-1sd           alpha=( 21.80, -7.56)e-6 : V_E = +0.08744 V (ratio a3/a1=-0.347)
+  a1-1sd,a3+1sd    alpha=( 20.15, -1.04)e-6 : V_E = +0.27433 V (ratio a3/a1=-0.052)
+  a1+1sd,a3-1sd    alpha=( 23.45, -7.56)e-6 : V_E = +0.11268 V (ratio a3/a1=-0.322)

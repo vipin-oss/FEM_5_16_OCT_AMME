@@ -1,0 +1,13 @@
+PASS  linear-field recovery (elastic energy rel. error): -1.070e-15 (tol 1e-12)
+PASS  partition of unity / load kernel (eps.beta*area): 8.726e-16 (tol 1e-12)
+PASS  linear potential energy: 2.044e-16 (tol 1e-12)
+PASS  reduced-matrix symmetry: 2.405e-17 (tol 1e-12)
+PASS  zero-alpha null, Case E (V): 0.000e+00 (tol 1e-12)
+PASS  zero-p: Case A == Case E: 0.000e+00 (tol 1e-10)
+PASS  Case D vs exact 1D (rel.): -1.516e-13 (tol 1e-10)
+PASS  p3 linearity max residual (V): 4.219e-15 (tol 1e-09)
+slope per unit p3 scale: -1.6909003559025584
+PASS  4x4 vs 6x6 Gauss Kuu (rel.): 3.733e-16 (tol 1e-12)
+PASS  solve_bfs zero temperature: all fields: 0.000e+00 (tol 1e-12)
+PASS  solve_q9 zero temperature: all fields: 0.000e+00 (tol 1e-12)
+PASS  BFS default is classical: 0.000e+00 (tol 1e-12)

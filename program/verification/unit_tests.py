@@ -37,4 +37,9 @@ print("slope per unit p3 scale:",np.polyfit(sc,vs,1)[0])
 # Gauss: 4x4 vs 6x6 element matrices
 import numpy.polynomial.legendre as L
 Kb=t.bfs_element(a,b,t.MAT,ng=6)[0]; chk("4x4 vs 6x6 Gauss Kuu (rel.)",np.linalg.norm(Kb-Kuu)/np.linalg.norm(Kuu),1e-12)
+# WP1: actual zero thermal load, with all couplings active.
+for solver in (t.solve_bfs,t.solve_q9):
+    result=solver(8,4,delta_t=0.0)
+    chk(solver.__name__+" zero temperature: all fields", np.max(np.abs(result["q"])), 1e-12)
+chk("BFS default is classical", t.solve_bfs(8,4)["V"]-t.solve_bfs(8,4,clamp="classical")["V"],1e-12)
 sys.exit(0 if ok else 1)

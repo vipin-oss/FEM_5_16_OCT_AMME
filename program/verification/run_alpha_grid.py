@@ -24,4 +24,5 @@ csv.writer(open('results/alpha_grid.csv','w',newline='')).writerows([('s1','s3',
 for bm in ('simplified','full'):
     print(bm,'48x24 classical: V_A=%+.5f V_E=%+.5f'%(t.solve_bfs(48,24,clamp='classical',bmode=bm)['V'],t.solve_bfs(48,24,clamp='classical',bmode=bm,pyro=False)['V']))
 print('16x8 classical V_D+V_E-V_A:',-3.438647248+t.solve_bfs(16,8,clamp='classical',pyro=False)['V']-t.solve_bfs(16,8,clamp='classical')['V'], ' V_A16=',t.solve_bfs(16,8,clamp='classical')['V'])
-print('zero-T null:', t.solve_bfs(16,8,clamp='classical',alpha_scale=0.0,pyro=False)['V'])
+print('zero-alpha, pyro off null:', t.solve_bfs(16,8,clamp='classical',alpha_scale=0.0,pyro=False)['V'])
+print('zero-T null, both couplings active:', t.solve_bfs(16,8,delta_t=0.0)['V'])

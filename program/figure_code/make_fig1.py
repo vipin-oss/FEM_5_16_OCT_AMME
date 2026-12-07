@@ -1,4 +1,4 @@
-"""Redrawn Fig. 1 (schematic). Content identical to the original: geometry, constraints, two routes to V_oc. Run from repo root."""
+"""Redrawn Fig. 1 (schematic). Content identical to the original: geometry, constraints, two routes to V_oc. Run from program/."""
 import matplotlib; matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from matplotlib.patches import Rectangle, FancyArrowPatch, FancyBboxPatch
@@ -36,4 +36,4 @@ box(6.0,5.2,3.8,2.75,'direct pyroelectric\n'+r'charge $p_3\,\theta$',fc='#FBF3E3
 box(0.3,1.9,9.4,1.0,'open-circuit top electrode:\n'+r'$\phi_{top}$ tied, net charge $Q=0$')
 box(0.3,0.55,9.4,0.85,r'$V_{oc}=\phi_{top}-\phi_{bottom}$: Cases D, A and E')
 arr(3.0,8.6,2.8,7.95); arr(8.0,8.6,7.9,7.95); arr(2.8,6.9,2.8,6.25); arr(2.8,5.2,2.8,4.55); arr(2.8,3.5,2.8,2.9); arr(7.9,5.2,7.9,2.9); arr(5.0,1.9,5.0,1.4)
-fig.savefig('figures/Fig1_model_schematic.pdf'); print('ok')
+fig.savefig('../figures/Fig1_model_schematic.pdf'); print('ok')
