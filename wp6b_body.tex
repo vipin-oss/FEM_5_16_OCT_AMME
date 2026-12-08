@@ -1,3 +1,6 @@
+\makeatletter
+\newcommand{\appref}[1]{\@ifclassloaded{elsarticle}{\ref{#1}}{Appendix~\ref{#1}}}
+\makeatother
 \section{Introduction}
 \label{sec:introduction}
 Pyroelectric materials are used in thermal sensing and have been considered
@@ -32,8 +35,11 @@ titanate crystal have been measured as a function of temperature
 ceramic has also been measured~\cite{Lang1969}; the composition is reported
 by Eklund and Karttunen~\cite{EklundKarttunen2023}.
 
-The effect of transverse confinement and thermal expansion on the polarity
-of the voltage in a barium titanate microcantilever is examined here. The full
+The effect of piezoelectric coupling, transverse confinement and thermal
+expansion on the open-circuit voltage of a barium titanate microcantilever is
+examined here. The voltage is separated into a part driven by the primary
+pyroelectric coefficient, which is screened by the piezoelectric coupling, and
+a thermal-expansion part, whose polarity depends on confinement. The full
 three-dimensional thermal contraction is retained before the plane-strain
 reduction in the present study. Plane-strain and plane-stress reductions are
 compared with finite-width calculations under idealized thermal and electrode
@@ -104,6 +110,14 @@ full thermal contraction. Case E is a diagnostic counterfactual, not the
 total pyroelectric response. Case D suppresses the piezoelectric coupling
 while retaining the primary pyroelectric coefficient. Case voltages are not
 assumed to add because coupling changes the response of the electric field.
+Figure~\ref{fig:schematic} shows the geometry, the boundary conditions and the
+coupling paths that contribute to the open-circuit voltage.
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/Fig1_model_schematic}
+\caption{Cantilever model. (a) Geometry and boundary conditions of the plane-strain reference configuration; the finite-width calculations use the same mechanical and electrical conditions. (b) Contributions to the open-circuit voltage.}
+\label{fig:schematic}
+\end{figure}
 
 \subsection{Transverse constraint and reduction}
 Let $\bm s=(\varepsilon_{xx},\varepsilon_{zz},\gamma_{xz})^T$ and
@@ -119,7 +133,7 @@ q=\frac{\beta_y\theta+\bm g^T\bm E-\bm c^T\bm s}{C_{11}+K},\qquad
 \end{equation}
 For $K=0$ the transverse stress vanishes locally; the limit $K\to\infty$
 imposes $q=0$. The reduced stiffness, piezoelectric, dielectric,
-thermal-stress and pyroelectric blocks are given in \ref{app:condense}.
+thermal-stress and pyroelectric blocks are given in \appref{app:condense}.
 The local parameter $\lambda$ is an idealized restraint parameter and is not
 identified with $W/h$. A generalized-plane-strain model instead treats $q$
 as a spatially uniform global unknown whose transverse resultant is
@@ -147,59 +161,220 @@ displacements and bilinear potential, with a biquadratic potential used in
 manufactured-solution comparisons. The finite-width model uses trilinear
 hexahedral displacement and potential fields. Element matrices, floating
 potential constraint and mesh definitions are summarized in
-\ref{app:finite}. The prescribed geometry and nominal material
-inputs are listed in \ref{app:material}. The reported results do not
+\appref{app:finite}. The prescribed geometry and nominal material
+inputs are listed in \appref{app:material}. The reported results do not
 include flexoelectricity.
 
 \section{Solution verification}
 \label{sec:verification}
+Three cases are computed on the $10\,\mu\mathrm{m}\times1\,\mu\mathrm{m}$ specimen
+under the prescribed $10$~K through-thickness temperature difference. Case~D
+retains the pyroelectric coupling only, Case~A retains both the piezoelectric
+and pyroelectric couplings, and Case~E retains the piezoelectric coupling with
+the primary pyroelectric coefficient set to zero. The numerical solution is
+checked against analytical limits, mesh refinement and algebraic identities.
+
+\subsection{Analytical result for Case D}
+\label{sec:caseD}
+When the piezoelectric coupling is suppressed, the electrical problem reduces
+to one dimension in $z$. For no free charge and no variation along $x$, the
+open-circuit condition gives $D_z=\kappa_{33}E_z+p_3\theta=0$, so that
+$E_z=-p_3\theta/\kappa_{33}$. Integration through the thickness with
+$\theta(z)=\Delta T\,z/h$ yields
+\begin{equation}
+V^{\mathrm{1D}}_{\mathrm{pyro}}=-\int_0^h E_z\,\mathrm{d}z=\frac{p_3\bar\theta h}{\kappa_{33}},
+\qquad \bar\theta=\frac{\Delta T}{2}.
+\label{eq:Vpyro}
+\end{equation}
+With $p_3=-3.41\times10^{-4}\,\mathrm{C\,m^{-2}K^{-1}}$, $\bar\theta=5$~K,
+$h=1.0\times10^{-6}$~m and $\kappa_{33}=56\,\varepsilon_0=4.95834517752\times10^{-10}$~F\,m$^{-1}$,
+Eq.~\eqref{eq:Vpyro} gives $V^{\mathrm{1D}}_{\mathrm{pyro}}=-3.438647248$~V. The
+finite-element Case~D voltage agrees with this value to a relative difference of
+$1.5\times10^{-13}$ (Table~\ref{tab:verify}). The closed-form result does not
+involve the displacement field, so the Case~D voltage does not depend on the
+mechanical mesh.
+
+\subsection{Analytical stress-free interior solution}
+\label{sec:interior}
 The exact one-dimensional pyroelectric limit (Case D) and an analytical
 stress-free interior solution are used for verification. The interior system
-is derived from the condensed blocks in \ref{app:condense}; it does
-not resolve the finite clamped-root region. At the nominal material point the
-interior Case E voltage changes sign near $\lambda=0.4736$. The local
-finite-element solution gives a nearby crossing, with a difference that is
-reduced in the examined longer-span calculations.
+is derived from the condensed blocks in \appref{app:condense}; it does
+not resolve the finite clamped-root region. Solving Eq.~\eqref{eq:interior_check}
+with the material inputs of \appref{app:material} gives $V_E=+0.19754$~V
+for Case~E and $V_A=-1.47652$~V for Case~A; with the $y$-axis thermal
+expansion omitted before the contraction (the counterfactual of
+Section~\ref{sec:formulation}), Case~E gives $-0.21635$~V. At the nominal material
+point the interior Case~E voltage changes sign near $\lambda=0.4736$. As the span is
+increased from $10$ to $100\,\mu$m with the classical clamp, the finite-element
+Case~E voltage increases from $+0.19347$ to $+0.19713$~V and approaches the
+interior value (Fig.~\ref{fig:rootspan}a); the finite-length difference is
+consistent with an end effect that decreases with span. The interior solution
+involves no discretization and does not replace the finite-element calculation
+for the short cantilever.
+\begin{equation}
+\begin{bmatrix}C_{11}&C_{13}&-e_{31}\\ C_{13}&C_{33}&-e_{33}\\ e_{31}&e_{33}&\kappa_{33}\end{bmatrix}
+\begin{Bmatrix}\varepsilon_{xx}\\ \varepsilon_{zz}\\ E_z\end{Bmatrix}\Big/\theta
+=\begin{Bmatrix}\beta_{xx}\\ \beta_{zz}\\ -p_3\end{Bmatrix}.
+\label{eq:interior_check}
+\end{equation}
 
-A uniform-temperature thermoelastic check with piezoelectric coupling
-suppressed and all displacements constrained compares the element face
-reactions with the analytic thermal stresses. The maximum relative face-force
-difference is approximately $2.1\times10^{-16}$; this fully constrained block
-is not a root-only cantilever benchmark. A separate piezo-only one-dimensional thickness-stretch closed-form check
+\subsection{Mesh convergence}
+\label{sec:mesh}
+\begin{table}[t]
+\centering
+\caption{Open-circuit voltages (V) for BFS and Q9 discretizations on six meshes with
+the classical root clamp. Case~D equals $-3.43865$~V on every mesh.}
+\label{tab:mesh}
+\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+ & \multicolumn{3}{c}{BFS} & \multicolumn{3}{c}{Q9}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Mesh & ndof & Case A & Case E & ndof & Case A & Case E \\
+\midrule
+$8\times4$ & 368 & $-1.49816$ & $+0.19343$ & 408 & $-1.50522$ & $+0.19208$ \\
+$16\times8$ & 1{,}308 & $-1.49732$ & $+0.19359$ & 1{,}584 & $-1.50049$ & $+0.19298$ \\
+$32\times16$ & 4{,}916 & $-1.49776$ & $+0.19350$ & 6{,}240 & $-1.49899$ & $+0.19327$ \\
+$48\times24$ & 10{,}828 & $-1.49789$ & $+0.19348$ & 13{,}968 & $-1.49859$ & $+0.19334$ \\
+$64\times32$ & 19{,}044 & $-1.49795$ & $+0.19347$ & 24{,}768 & $-1.49842$ & $+0.19337$ \\
+$80\times40$ & 29{,}564 & $-1.49798$ & $+0.19346$ & 38{,}640 & $-1.49833$ & $+0.19339$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+Table~\ref{tab:mesh} lists the voltages of the plane-strain model. For the BFS
+discretization with the classical clamp, the Case~A and Case~E voltages on the
+$80\times40$ mesh differ from those on the $8\times4$ mesh by $0.012\%$ and
+$0.016\%$, respectively. For Case~A, the successive relative changes are
+$-0.056$, $+0.029$, $+0.009$, $+0.004$ and $+0.002\%$; the convergence is not
+monotone on the coarsest meshes. The observed order
+\begin{equation}
+p_{\mathrm{obs}}=\log_2\left|\frac{V(4h)-V(2h)}{V(2h)-V(h)}\right|
+\label{eq:pobs}
+\end{equation}
+is approximately $0.9$--$1.2$ for the classical-clamp BFS results, so
+Aitken extrapolations are treated as indicative only. On the $80\times40$ mesh,
+the Q9 results differ from the BFS results by $0.023\%$ (Case~A) and $0.036\%$
+(Case~E). Figure~\ref{fig:mesh} compares the BFS discretization with the classical clamp,
+the BFS discretization with all root derivatives fixed, and the Q9 discretization.
+The convergence with the all-derivative root constraint is slower, and the
+two finest meshes still differ by $0.03$--$0.05\%$. The additional root
+restrictions appear to produce a local boundary-layer error.
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/Fig2_mesh_convergence}
+\caption{Mesh convergence of the plane-strain model for Cases~A and~E. (a,b) Voltage versus degrees of freedom; (c,d) relative change between successive meshes.}
+\label{fig:mesh}
+\end{figure}
+
+\subsection{Numerical consistency checks}
+\label{sec:checks}
+\begin{table}[t]
+\centering
+\caption{Numerical consistency checks for BFS with the classical clamp. The first four residuals are relative quantities; the remaining three include units.}
+\label{tab:verify}
+\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}Xrr@{}}
+\toprule
+Verification quantity & Residual & Tolerance \\
+\midrule
+Linear displacement-field energy consistency & $3.6\times10^{-15}$ & $<10^{-12}$ \\
+Reduced coupled-matrix symmetry & $2.4\times10^{-17}$ & $<10^{-12}$ \\
+$4\times4$ versus $6\times6$ Gauss quadrature ($K_{uu}$) & $3.7\times10^{-16}$ & $<10^{-12}$ \\
+Case~D versus analytical pyroelectric voltage & $1.5\times10^{-13}$ & $<10^{-10}$ \\
+Zero thermal expansion, Case~E (V) & $0$ & $<10^{-12}$ \\
+Floating-electrode net charge (C\,m$^{-1}$) & $1.9\times10^{-22}$ & $<10^{-18}$ \\
+Top-electrode potential variation (V) & $0$ & $<10^{-12}$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+Table~\ref{tab:verify} lists the consistency checks. On the $16\times8$ mesh,
+diagonal scaling reduces the condition number of the global matrix from
+$2.5\times10^{31}$ to $4.7\times10^{6}$. A uniform-temperature thermoelastic
+check with piezoelectric coupling suppressed and all displacements constrained
+compares the element face reactions with the analytic thermal stresses. The
+maximum relative face-force difference is approximately $2.1\times10^{-16}$;
+this fully constrained block is not a root-only cantilever benchmark.
+A separate piezo-only one-dimensional thickness-stretch closed-form check
 uses the analytical open-circuit results of
 Pouladkhan~\cite{Pouladkhan2021}. The maximum discrepancy from the rounded
-published values is approximately 0.295\%. That comparison contains no thermal
+published values is approximately $0.295\%$. That comparison contains no thermal
 loading and does not verify a thermopiezoelectric device.
 
-% WP6g figure insertion begin
-The plane-strain mesh comparisons are shown in Figure~\ref{fig:wp6g-mesh}.
-\begin{figure}[htbp]
+\subsection{Root constraint and independent discretization}
+\label{sec:rootbc}
+The classical model involves first derivatives of the displacement only, and its
+root condition is $u=w=0$ at $x=0$. In the Hermite discretization, fixing all
+eight root degrees of freedom additionally imposes $\varepsilon_{xx}=0$ and zero
+rotation there. Table~\ref{tab:rootbc} compares these conditions on the
+$80\times40$ mesh with Q9 elements, which use displacement degrees of freedom
+and the classical clamp.
+\begin{table}[t]
 \centering
-\includegraphics[width=0.95\linewidth]{figures/Fig2_mesh_convergence.pdf}
-\caption{Plane-strain voltage and successive-mesh changes for the indicated element and root constraints. Case E is a diagnostic counterfactual; Case A remains negative for the plotted cases.}
-\label{fig:wp6g-mesh}
+\small
+\caption{Effect of the root constraint on voltages, root strain and tip deflection ($80\times40$ mesh, full contraction).}
+\label{tab:rootbc}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Root condition & $V_A$ (V) & $V_E$ (V) & $\varepsilon_{xx}^{\mathrm{root}}$ (Case~E) & $w_{\mathrm{tip}}$ (nm), Case~E\\
+\midrule
+BFS, all derivatives fixed & $-1.49960$ & $+0.19321$ & $0$ (imposed) & $-13.717$ \\
+BFS, classical clamp & $-1.49798$ & $+0.19346$ & $+1.9\times10^{-4}$ & $-13.756$ \\
+Q9, classical clamp & $-1.49833$ & $+0.19339$ & --- & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+The all-derivative constraint changes the voltage by $0.11\%$ in Case~A and
+$0.13\%$ in Case~E, and the Case~E tip deflection by $0.3\%$. Because its
+convergence is slower (Fig.~\ref{fig:mesh}), it is not used for the main
+results. Figure~\ref{fig:rootspan}(b) compares the full contraction with the
+counterfactual in which the $y$-axis thermal expansion is omitted. The two give
+$+0.1932$ and $-0.2155$~V with all derivatives fixed, $+0.1935$ and $-0.2156$~V
+with the classical clamp, and $+0.1934$ and $-0.2156$~V with Q9 elements,
+respectively; the sign of each diagnostic result is unchanged by the root treatment.
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/Fig9_root_constraint_and_span}
+\caption{Case~E voltage: (a) dependence on the span and analytical interior limit; (b) full thermal contraction and the counterfactual with omitted transverse expansion under three root treatments ($80\times40$ mesh). Case~E is a diagnostic.}
+\label{fig:rootspan}
 \end{figure}
-% WP6g figure insertion end
 
+\subsection{Linearity in the pyroelectric coefficient}
+\label{sec:p3lin}
+For Case~A on the $16\times8$ mesh, the voltage was recomputed with $p_3$
+multiplied by $0$, $0.5$, $1$, $1.5$ and $2$, all other inputs, including the
+stiffness matrix, being unchanged. The factor $p_3$ enters only the load
+vector, so the solution depends affinely on the scale factor. The computed
+voltages follow a straight line to within $4.9\times10^{-15}$~V, with a slope of
+$-1.6909$~V per unit scale factor (Fig.~\ref{fig:p3}). The value at zero scale
+factor equals the Case~E voltage on this mesh. At the nominal coefficient the
+term proportional to $p_3$ is $-1.69$~V, about half of the Case~D value of
+$-3.44$~V obtained without piezoelectric coupling, consistent with the
+change of the electrical response by the converse piezoelectric coupling. The
+affine dependence need not hold if the varied parameter also changes the
+stiffness matrix.
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/Fig3_p3_linearity}
+\caption{Case~A voltage versus the $p_3$ scale factor ($16\times8$ mesh). (a) Computed values and linear fit; (b) deviation from the line.}
+\label{fig:p3}
+\end{figure}
+
+\subsection{Manufactured solution and independent checks}
+\label{sec:mms}
 For a smooth manufactured coupled problem, refinement from 16 to 32 elements
 per side gives potential $L^2/H^1$ rates of approximately 2.019/1.001 with
 bilinear potential and 2.976/2.008 with biquadratic potential. The associated
 displacement $L^2/H^1$ rates are 2.156/1.968 and 2.979/1.962, respectively.
 With the coupling matrix $\mathbf e$ set to zero, the displacement rates are
-approximately 3.956/2.974 for both potential orders. The manufactured problem
-is an internal discretization check; these rates are not used to assert a
-general convergence theorem.
-
-% WP6g figure insertion begin
-The manufactured-solution error norms are shown in Figure~\ref{fig:wp6g-mms}.
-\begin{figure}[htbp]
+approximately 3.956/2.974 for both potential orders (Fig.~\ref{fig:mms}). The
+manufactured problem is an internal discretization check; these rates are not
+used to assert a general convergence theorem.
+\begin{figure}[t]
 \centering
-\includegraphics[width=0.95\linewidth]{figures/Fig11_mms.pdf}
-\caption{Internal manufactured-solution verification: displacement and potential error norms for the indicated discretizations.}
-\label{fig:wp6g-mms}
+\includegraphics[width=\linewidth]{figures/Fig11_mms}
+\caption{Error norms of the manufactured coupled problem for bilinear (Q1) and biquadratic (Q2) potential interpolation with BFS displacement elements.}
+\label{fig:mms}
 \end{figure}
-% WP6g figure insertion end
-
 Classical and all-derivative root constraints were also compared, as were
 independent element formulations and two mesh levels for selected finite
 widths. The additional $x/z$ refinements at the wider widths retain the
@@ -219,41 +394,116 @@ plane-stress Case E results are negative with both full contraction and the
 counterfactual. This comparison does not establish a polarity change in the
 total response or in a real device.
 
-% WP6g figure insertion begin
-The dependence on the primary-coefficient scale is shown in Figure~\ref{fig:wp6g-pyro}.
-\begin{figure}[htbp]
+Figure~\ref{fig:cases}(a) shows the three voltages; the zero-temperature
+calculation gives zero voltage. On the same $16\times8$ mesh, the sum of the
+separately computed Case~D and Case~E voltages is $-3.2451$~V, whereas the
+coupled Case~A voltage is $-1.4973$~V (Fig.~\ref{fig:cases}b). The difference
+of about $1.75$~V shows that the voltages of the separate cases do not add:
+the field generated by the pyroelectric term also induces converse
+piezoelectric deformation and charge in the coupled problem.
+\begin{figure}[t]
 \centering
-\includegraphics[width=0.95\linewidth]{figures/Fig3_p3_linearity.pdf}
-\caption{Voltage response to primary-coefficient scaling and deviation from a fitted line. The zero-primary endpoint corresponds to diagnostic Case E, not the total Case A response.}
-\label{fig:wp6g-pyro}
+\includegraphics[width=\linewidth]{figures/Fig4_voltages_decomposition}
+\caption{Open-circuit voltages. (a) Cases~D, A and E on the $80\times40$ mesh and the zero-temperature result. (b) Sum of the separately computed Cases~D and~E compared with the coupled Case~A ($16\times8$ mesh).}
+\label{fig:cases}
 \end{figure}
-% WP6g figure insertion end
 
-% WP6g figure insertion begin
-The case-voltage comparison is shown in Figure~\ref{fig:wp6g-voltage}.
-\begin{figure}[htbp]
+Figure~\ref{fig:fields} depicts the Case~A fields over the specimen. The
+potential is zero on the grounded bottom face and reaches about $-1.5$~V on the
+top face, where the nodal potentials agree to round-off, as required by the
+floating equipotential electrode. The displacement magnitude increases from
+zero at the clamp to a few nanometres at the free end, and the strain field
+contains a localized layer near the clamped root. The tip deflection of
+Case~A is approximately $-7.1$~nm (Table~\ref{tab:rootbc} lists the Case~E
+values). The nodal strain at the root corner depends on the mesh and is not a
+converged result.
+\begin{figure}[t]
 \centering
-\includegraphics[width=0.95\linewidth]{figures/Fig4_voltages_decomposition.pdf}
-\caption{Plane-strain case voltages and the comparison of their sum with the fully coupled response. Case E is a diagnostic counterfactual; Case A is negative.}
-\label{fig:wp6g-voltage}
+\includegraphics[width=\linewidth]{figures/Fig5_solved_fields}
+\caption{Case~A fields on the $80\times40$ mesh: (a) potential; (b) $E_z$; (c) $\varepsilon_{xx}$; (d) displacement magnitude. The vertical scale is exaggerated and $E_z$ is element-averaged.}
+\label{fig:fields}
 \end{figure}
-% WP6g figure insertion end
-
-% WP6g figure insertion begin
-The span and root-condition comparisons are shown in Figure~\ref{fig:wp6g-root}.
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.95\linewidth]{figures/Fig9_root_constraint_and_span.pdf}
-\caption{Diagnostic Case E comparison of span and interior solution, and of root and element choices with full contraction and omitted transverse expansion (counterfactual). These comparisons do not certify a finite-width crossing.}
-\label{fig:wp6g-root}
-\end{figure}
-% WP6g figure insertion end
 
 For the analytical interior, Case E is approximately $-0.2530$ V at the
 plane-stress endpoint and $+0.1975$ V at the plane-strain endpoint. The
 change with local restraint belongs to the idealized local model; the
 finite-width solution has different kinematics and is not assigned a value
 of $\lambda$.
+
+\subsection{Screening of the primary pyroelectric voltage}
+\label{sec:screening}
+For fixed geometry and material inputs, the voltage is affine in the primary coefficient
+$p_3$, because $p_3$ enters only the load vector (Section~\ref{sec:p3lin}). The coupled voltage can
+therefore be written exactly as $V_A=V_E+(V_A-V_E)$, where $V_E$ is the voltage
+with $p_3=0$ and $V_A-V_E$ is the part driven by $p_3$ in the presence of the
+piezoelectric coupling. In the stress-free interior, Eq.~(\ref{eq:interior_check}) is solved in
+closed form,
+\begin{equation}
+V^{\mathrm{int}}=\frac{\Delta T\,h}{2}\,\frac{p_3+\hat p_s}{\kappa_{33}+\kappa_c},
+\qquad
+\kappa_c=\mathbf e_z\mathbf C_n^{-1}\mathbf e_z^{T},
+\quad
+\hat p_s=\mathbf e_z\mathbf C_n^{-1}\boldsymbol\beta_n,
+\label{eq:screening}
+\end{equation}
+with $\mathbf e_z=(e_{31},e_{33})$, the in-plane block $\mathbf C_n$ of the
+stiffness and the thermal-stress components $\boldsymbol\beta_n=(\beta_{xx},\beta_{zz})$. The
+term $\kappa_c$ is the piezoelectric stiffening of the dielectric constant, and
+$\hat p_s$ is the plane-strain thermal-expansion coefficient of this interior;
+it is not the stress-free three-dimensional expression used in
+Section~\ref{sec:secondary}. For the nominal inputs,
+$\kappa_c=5.2265\times10^{-10}$~F\,m$^{-1}$ ($1.054\,\kappa_{33}$) and
+$\hat p_s=+40.24\,\mu\mathrm{C\,m^{-2}K^{-1}}$. The part driven by $p_3$ is the
+pyroelectric-only voltage $V_D$ multiplied by the screening ratio
+$\kappa_{33}/(\kappa_{33}+\kappa_c)=0.4868$, which reproduces the interior values
+$V_A-V_E=-1.67405$~V, $V_E=+0.19754$~V and $V_A=-1.47652$~V.
+
+Table~\ref{tab:screening} gives the decomposition for the interior solution, the
+plane-strain finite-element model and three finite widths. The screening ratio is
+$(V_A-V_E)/V_D$ with $V_D=-3.43865$~V. In plane strain it is $0.4919$ on the
+$80\times40$ mesh. With the classical clamp and a fixed thickness, it is
+$0.4970$, $0.4919$, $0.4893$, $0.4878$ and $0.4873$ for $L/h=5$, 10, 20, 50 and 100,
+approaching the interior value as the span increases. For the local restraint
+parameter $\lambda$ of Section~\ref{sec:formulation}, it increases from $0.4282$ at
+$\lambda=0$ to $0.4919$ at $\lambda=1$. For finite widths it increases from
+$0.4579$ at $W/h=30$ to $0.4815$ at $W/h=100$. Over the nine piezoelectric
+sensitivity points of Table~\ref{tab:piezo_sensitivity} it lies between $0.4492$
+and $0.5373$ in plane strain and between $0.4206$ and $0.5143$ at $W/h=40$;
+the interior formula, Eq.~(\ref{eq:screening}), gives $0.4442$ to $0.5323$ for the
+same nine $(e_{31},e_{33})$ pairs. For a fixed ratio $L/h$ the voltages scale
+linearly with $h$: the Case~A voltages are $-0.74892$, $-1.49784$ and
+$-2.99567$~V for $h=0.5$, 1 and $2\,\mu$m on a $40\times20$ mesh.
+\begin{table}[t]
+\centering
+\caption{Decomposition of the open-circuit voltage (V) at nominal material inputs. $V_E$ is the voltage with $p_3=0$; the screening ratio is $(V_A-V_E)/V_D$ with $V_D=-3.43865$~V. The interior values are analytical; plane strain uses the $80\times40$ classical-root mesh and finite widths use level-2 meshes.}
+\label{tab:screening}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Model & $V_A-V_E$ & $V_E$ & $V_A$ & ratio \\
+\midrule
+Interior (analytical) & $-1.67405$ & $+0.19754$ & $-1.47652$ & 0.4868 \\
+Plane strain & $-1.69144$ & $+0.19346$ & $-1.49798$ & 0.4919 \\
+$W/h=30$ & $-1.57456$ & $-0.05011$ & $-1.62468$ & 0.4579 \\
+$W/h=40$ & $-1.60116$ & $+0.00372$ & $-1.59744$ & 0.4656 \\
+$W/h=100$ & $-1.65584$ & $+0.11438$ & $-1.54147$ & 0.4815 \\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{results_wp7/screening_decomposition.pdf}
+\caption{Decomposition of the open-circuit voltage at nominal inputs. (a) Plane-strain $V_D$, the part driven by $p_3$ with piezoelectric coupling, the part with $p_3=0$ and the total $V_A$. (b) Screening ratio $(V_A-V_E)/V_D$ at finite widths (level-2 meshes). (c) The three voltages versus width; lines connect solved widths for display.}
+\label{fig:screening}
+\end{figure}
+The sampled variations therefore change the screening ratio by between about
+$-15\%$ and $+10\%$ of its nominal plane-strain value, whereas the
+thermal-expansion part changes sign. In the cases of this section and of
+Table~\ref{tab:e31phase}, $|V_E|$ does not exceed $0.32$~V, while the part
+driven by $p_3$ lies between $-1.45$ and $-1.85$~V, so the total voltage remains
+negative. These results use the mixed-source inputs of
+Appendix~\ref{app:material}; they do not establish the sign or size of the
+thermal-expansion part for a real specimen.
 
 \subsection{Finite-width calculations}
 Table~\ref{tab:width} reports the full-contraction finite-width results at
@@ -394,6 +644,7 @@ $T$ (K) & $a$ (\AA) & $c$ (\AA)\\\midrule
 \end{table}
 
 \subsection{Secondary-pyroelectric consistency diagnostic}
+\label{sec:secondary}
 The Supporting Information values reported for 300 K by Eklund and
 Karttunen~\cite{EklundKarttunen2023} are primary $-341$, secondary $+72$
 and total $-269$ in $\mu\mathrm C\,\mathrm m^{-2}\mathrm K^{-1}$. For the
@@ -479,7 +730,13 @@ outside the present scope.
 \item The thermal contraction in all three material directions is retained
 before applying the plane-strain or plane-stress reduction. The
 omitted-expansion comparator is a counterfactual.
-\item Diagnostic Case E polarity depends on restraint, thermal-expansion
+\item The voltage is affine in the primary pyroelectric coefficient. The part
+driven by it is reduced by the piezoelectric coupling to a fraction of
+the pyroelectric-only voltage: $0.4919$ in plane strain, $0.4868$ in the
+stress-free interior, which equals $\kappa_{33}/(\kappa_{33}+\kappa_c)$, and
+between $0.42$ and $0.54$ over the sampled restraint, width, span and
+$(e_{31},e_{33})$ variations.
+\item The thermal-expansion (Case E) part is smaller and its polarity depends on restraint, thermal-expansion
 coefficients and $e_{31}$; the reported Table II accuracy for $e_{31}$ is
 $\pm0.6\,\mathrm{C/m^2}$. Total Case A remained negative for the sampled nominal cases; no
 universal device-polarity conclusion is established.

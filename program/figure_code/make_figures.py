@@ -37,7 +37,7 @@ simp={'BFS all-derivative root, simpl. beta':'BFS, all-deriv.','BFS classical cl
 full={'BFS all-derivative root, full beta':'BFS, all-deriv.','BFS classical clamp, full beta':'BFS, classical','Q9 classical clamp, full beta':'Q9, classical'}
 x=np.arange(3); w=0.36
 sv=[ser(k,'E')[1][-1] for k in simp]; fv=[ser(k,'E')[1][-1] for k in full]
-ax[1].bar(x-w/2,sv,w,color=OI['orange'],label='omitted transverse expansion\n(counterfactual)'); ax[1].bar(x+w/2,fv,w,color=OI['blue'],label='full contraction')
+ax[1].bar(x-w/2,sv,w,color=OI['orange'],label='omitted transverse expansion'); ax[1].bar(x+w/2,fv,w,color=OI['blue'],label='full contraction')
 ax[1].axhline(0,color='k',lw=0.6); ax[1].set_xticks(x); ax[1].set_xticklabels(list(full.values()),fontsize=7.5); ax[1].set_ylabel(r'Case E, $V_{\mathrm{oc}}$ (V)'); ax[1].set_ylim(-0.3,0.4); ax[1].legend(frameon=False,fontsize=7.5,loc='upper center',ncol=1)
 for a_,t_ in zip(ax,'ab'): a_.annotate(f'({t_})',(-0.02,1.03),xycoords='axes fraction',fontsize=9,fontweight='bold',ha='right')
 fig.savefig('../figures/Fig9_root_constraint_and_span.pdf')

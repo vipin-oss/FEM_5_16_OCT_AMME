@@ -25,6 +25,5 @@
 - [ ] External thermopiezoelectric benchmark and experimental validation remain
   **NOT DONE**; keep verification and validation distinct.
 
-- [ ] WP6g: verify the full Fig5 field arrays against an independent archived
-  dataset before restoring that figure; six figures were restored, nine total.
-- [ ] Compilation remains **NOT DONE**; compile both variants in Overleaf.
+- WP6g: 10 figures restored; preview PDF (plain article class, 18 pages) builds with no undefined references. Journal-class (elsarticle) compile still NOT DONE: do in Overleaf.
+- WP7: title/abstract/highlights re-framed (screening ratio). Cover letter still uses an older title: update at the final stage. Authors/template deferred.

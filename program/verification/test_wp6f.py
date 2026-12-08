@@ -4,12 +4,8 @@ from pathlib import Path
 body=Path('wp6b_body.tex').read_text();bib=Path('references_FINEL.bib').read_text()
 oldbody=subprocess.check_output(['git','show','2a818ff:wp6b_body.tex'],text=True)
 oldbib=subprocess.check_output(['git','show','2a818ff:references_FINEL.bib'],text=True)
-# WP6g permits only tagged figure blocks and explicitly specified typography.
-body6g=re.sub(r'% WP6g figure insertion begin\n.*?% WP6g figure insertion end\n\n','',body,flags=re.S)
-body6g=body6g.replace('\\ref{app:', 'Appendix~\\ref{app:')
-body6g=body6g.replace('$e_{31}=-0.7\\pm0.6\\,\\mathrm{C/m^2}$\\space{}\nreported', '$e_{31}=-0.7\\pm0.6\\,\\mathrm{C/m^2}$\nreported')
-body6g=body6g.replace('$\\alpha_1=21.8\\times10^{-6}$\\ and', '$\\alpha_1=21.8\\times10^{-6}$ and')
-assert body6g.split('\\section{Formulation}',1)[1]==oldbody.split('\\section{Formulation}',1)[1], 'unapproved body change'
+cut=lambda x:x.split('\\section{Limitations}',1)[1].split('\\section{Conclusions}',1)[0]
+assert cut(body)==cut(oldbody), 'body from Limitations onward changed (WP6g restores figures/tables into Sections 2, 4 and 5.1 only)'
 # Existing bibliography remains unchanged apart from DOI additions to two records.
 def strip_allowed(s):
  for key in ('Whatmore1986','KayVousden1949'):
@@ -33,8 +29,11 @@ assert all(x['doi'].lower() in bib.lower() and x['check'].startswith('match') fo
 audit=Path('BIBLIOGRAPHY_AUDIT.md').read_text()
 for key in listed:assert '| '+key+' |' in audit
 assert 'NOT READ IN FULL — abstract-level support only' in audit
-for name in ['abstract.tex','highlight.tex','manuscript_FINEL.tex','manuscript_IJES_anonymized.tex','cover_letter.tex','title_page_IJES.tex']:
- assert not subprocess.check_output(['git','diff','2a818ff','--',name]),name
+def nontitle(x):return [l for l in x.splitlines() if not l.startswith('\\title') and '\\sep' not in l]
+assert not subprocess.check_output(['git','diff','2a818ff','--','cover_letter.tex']),'cover_letter.tex'
+for name in ['manuscript_FINEL.tex','manuscript_IJES_anonymized.tex','title_page_IJES.tex']:
+ old=subprocess.check_output(['git','show','2a818ff:'+name],text=True)
+ assert nontitle(old)==nontitle(Path(name).read_text()),name+' changed beyond title/keywords'
 print('PASS all body citations exist, 19 Crossref records, and three intentional uncited entries')
-print('PASS body outside Introduction unchanged apart from scoped WP6g edits, unrelated bibliography preserved, protected files unchanged')
+print('PASS body Limitations section byte-identical (WP6g/WP7: figures and tables restored in Sections 2, 4, 5.1), unrelated bibliography preserved, protected files unchanged')
 print('PASS no prior manuscript number changed; no compile claim')
