@@ -769,6 +769,41 @@ denotes a solved point, not a certified phase boundary.}
 \label{fig:wp8-e33}
 \end{figure}
 
+\subsection{Influence of the prescribed temperature profile}
+\label{sec:wp8-loading}
+The voltage response to the prescribed through-thickness temperature field is
+examined using the linear profile, a quadratic profile and a uniform offset
+superposed on the linear profile. With $\zeta=z/h$, these fields are
+\begin{equation}
+\theta_L=\Delta T\zeta,\qquad\theta_Q=\Delta T\zeta^2,\qquad
+\theta_M=\Delta T(\tfrac12+\zeta).
+\label{eq:wp8-profiles}
+\end{equation}
+Each has the same top-to-bottom temperature difference; the third profile
+also has a nonzero temperature increment at the bottom surface. An auxiliary
+uniform field $\theta_U=\Delta T$ is used to verify superposition; it does
+not have the same top-to-bottom difference. Because temperature appears only
+in the load vector at fixed material coefficients, the discrete voltage obeys
+\begin{equation}
+V[\theta_M]=V[\theta_L]+\tfrac12 V[\theta_U].
+\label{eq:wp8-load-affine}
+\end{equation}
+Figure~\ref{fig:wp8-profiles} compares the three equal-difference profiles for
+Cases A, E and D. On the $32\times16$ mesh the Case~A voltages for the linear,
+quadratic and offset profiles are $-1.49776$, $-0.99714$ and $-2.99551$~V,
+respectively. Case~A remains negative at the sampled profiles; Case~E remains
+a diagnostic counterfactual. The auxiliary uniform profile is used only for
+the load-linearity check. These prescribed fields are not solutions of a
+heat-transfer problem.
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{results_wp8/loading_profiles.pdf}
+\caption{Open-circuit voltages for three prescribed profiles with equal
+through-thickness temperature differences, evaluated on the $32\times16$
+classical-clamp plane-strain mesh. Case~E is diagnostic.}
+\label{fig:wp8-profiles}
+\end{figure}
+
 \subsection{Finite-width calculations}
 Table~\ref{tab:width} reports the full-contraction finite-width results at
 selected widths. It is observed that Case E is negative for the sampled

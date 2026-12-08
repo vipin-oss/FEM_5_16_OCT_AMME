@@ -32,7 +32,8 @@ allr=[float(r['screening_ratio']) for path in (
  'results_wp7/piezo_screening.csv','results_wp7/lambda_sweep.csv',
  'results_wp7/span_sweep.csv','results_wp7/width3d_decomposition.csv',
  'results_wp7/decomposition_nominal.csv','results_wp8/restraint_e31_preflight.csv',
- 'results_wp8/restraint_e31_80x40.csv','results_wp8/restraint_e33_80x40.csv') for r in rd(path)]
+ 'results_wp8/restraint_e31_80x40.csv','results_wp8/restraint_e33_80x40.csv',
+ 'results_wp8/loading_profiles.csv') for r in rd(path)]
 allr += [float(i['ratio_interior'])] + [float(r['interior_formula_ratio']) for r in pz if r['interior_formula_ratio']]
 allr += [(float(r['V_A'])-float(r['V_E']))/float(r['V_D']) for r in rd('results_wp7/thickness_scaling.csv')]
 lo,hi=f(min(allr),4),f(max(allr),4)

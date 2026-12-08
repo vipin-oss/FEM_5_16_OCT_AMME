@@ -192,3 +192,11 @@ screening range is 0.3992–0.5373, including the 16x8 preflight and prior
 WP7 cases; it is not a general bound. Abstract, highlights and conclusions
 were updated and tests now derive the range from archived data. Additional
 WP8 studies remain NOT DONE. Compilation remains NOT DONE.
+
+## WP8c — prescribed loading profiles
+
+Added an independently integrated linear/quadratic/offset temperature-profile
+study with archived cases on two meshes, a CSV-based figure and a load
+superposition test. Case A is negative in all computed profiles. Existing
+screening-range tests include these values; the extrema are unchanged.
+Other requested WP8 packages remain incomplete. Compilation NOT DONE.

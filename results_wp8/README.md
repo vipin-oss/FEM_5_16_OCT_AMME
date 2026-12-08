@@ -38,3 +38,11 @@ are negative. Across the archived screening datasets (including the coarse
 preflight) the observed range rounds to 0.3992–0.5373, not a general bound.
 Tests: `test_wp8_restraint_piezo.py`, `test_wp7.py`. The remaining WP8c
 studies and WP8d/e are not yet complete. Compilation remains NOT DONE.
+
+The loading-profile study uses independent four-point element quadrature in
+`wp8_loading_profiles.py`; `loading_profiles.csv` contains every voltage and
+screening ratio for both mesh levels. Profiles with equal face-to-face
+increments are linear, quadratic and offset-plus-gradient; a uniform field is
+an auxiliary affine-load check, not an equal-difference case. Case A remains
+negative. `test_wp8_loading_profiles.py` checks the Case D integrals,
+superposition and displayed values. No heat equation is solved.
