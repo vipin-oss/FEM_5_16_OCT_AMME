@@ -232,3 +232,11 @@ independent checks of discrete mechanical and electrical stationarity and
 tied-electrode charge. The thermal-expansion constant is retained in elastic
 mismatch energy; signed coupling and thermal work are not claimed as positive
 parts of a total. Fixed-temperature energy checks do not validate the model.
+
+### WP8 root field-decay diagnostic
+Archived 40x20 and 80x40 Case A electric fields for the classical and
+all-derivative root clamps, and a cell-centred 5% profile-difference criterion
+relative to the cell near x/h=8. The table and figure show mesh and clamp
+dependence; first-cell normalization changes with mesh, so these values are
+not a certified or converged physical boundary-layer thickness. Re-solve,
+previous archive comparison and independent width tests passed.

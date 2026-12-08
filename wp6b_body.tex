@@ -1101,6 +1101,61 @@ factor.}
 \label{fig:wp8-oat}
 \end{figure}
 
+\subsection{Root field decay and clamp sensitivity}
+A reproducible measure of the root-affected region is constructed from the
+through-thickness profile of the cell-centred electric field $E_z$ in Case~A.
+For each axial cell centre $x_i$, the root-normalized difference from a
+reference cell near $x/h=8$ is
+\begin{equation}
+r_i=\frac{\left[\frac{1}{n_z}\sum_j
+(E_{z,ij}-E_{z,\mathrm{ref},j})^2\right]^{1/2}}
+{\left[\frac{1}{n_z}\sum_j
+(E_{z,0j}-E_{z,\mathrm{ref},j})^2\right]^{1/2}} .
+\label{eq:wp8-root-decay}
+\end{equation}
+The width is the first cell centre after the last value above five percent,
+considering only the cells between the root and the reference cell. This
+last-exceedance definition permits non-monotone profiles before decay. The
+reference is the cell centre nearest $x/h=8$, and the numerator and denominator
+use identical thickness sample locations for each mesh. The field rather than
+a local top-to-bottom electrode voltage is used: equipotential electrodes
+make the latter voltage identical at every axial location. This is a
+field-based operational width, not an intrinsic material length.
+
+\begin{table}[t]
+\centering
+\caption{Five-percent electric-field profile decay width for Case~A. The
+reference cell is the centre nearest $x/h=8$; widths are cell-centre values.}
+\label{tab:wp8-root}
+\begin{tabular}{lrrr}
+\hline
+Clamp & Mesh & Reference $x/h$ & Width $x/h$ \\
+\hline
+Classical & $40\times20$ & 7.8750 & 2.8750 \\
+All derivative & $40\times20$ & 7.8750 & 3.6250 \\
+Classical & $80\times40$ & 7.9375 & 2.4375 \\
+All derivative & $80\times40$ & 7.9375 & 2.6875 \\
+\hline
+\end{tabular}
+\end{table}
+\begin{figure}[t]
+\centering
+\includegraphics[width=.76\linewidth]{results_wp8/root_layer.pdf}
+\caption{Root-normalized thickness-profile difference in $E_z$, with the
+five-percent criterion indicated. Curves stop at the chosen reference cell.}
+\label{fig:wp8-root}
+\end{figure}
+It is observed in Table~\ref{tab:wp8-root} that the width changes with mesh
+and clamp treatment for the selected normalization. The first-cell reference
+amplitude is itself mesh-dependent, and the reference cell is not exactly the
+same physical location on the two grids. These widths are therefore reported
+as a threshold diagnostic rather than a converged decay constant or a
+certified boundary-layer thickness. The all-derivative clamp constrains
+additional root derivatives and is not the same boundary condition as the
+classical displacement clamp. The finer classical electric field is checked
+against the independently archived field map; the other fields are archived
+alongside the profile data.
+
 \subsection{Charge balance and energetic contributions}
 The plane-strain Case~A, D and E solutions were also examined through their
 assembled energy contributions per unit out-of-plane width. Let $\bm u$ and

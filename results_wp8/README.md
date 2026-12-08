@@ -64,3 +64,11 @@ per unit width. `wp8_energy.py` regenerates the archive and figure;
 `test_wp8_energy.py` re-solves, checks the balances and Case D voltage and
 checks the printed table. These are stationary-model energy terms, not a
 heat-transfer or thermodynamic-cycle calculation.
+
+`root_layer_fields.csv` archives Case A cell-centred Ez for 40x20 and 80x40
+and both root clamps; `root_layer_width.csv` and `root_layer.pdf` quantify
+profile decay relative to the cell centre nearest x/h=8. The last-exceedance
+5% criterion is normalized by the first-cell difference and is mesh-dependent,
+not a certified boundary-layer length. `test_wp8_root_layer.py` re-solves all
+four fields and independently recomputes widths; the 80x40 classical field is
+also compared with the previous field archive.
