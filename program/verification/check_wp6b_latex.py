@@ -43,8 +43,9 @@ for name in ['manuscript_FINEL.tex','manuscript_IJES_anonymized.tex']:
  print('PASS',name,'balanced braces/environments, input and figure paths, labels/refs, citations, protected metadata; cited keys:',','.join(cites))
 for name in ('abstract.tex','highlight.tex'):
  s=clean((ROOT/name).read_text());balanced(s);print('PASS',name,'braces')
-for p in ('cover_letter.tex','title_page_IJES.tex'):
- assert not subprocess.check_output(['git','diff','HEAD','--',p]),f'{p} changed'
-print('PASS cover letter and title-page unchanged')
+assert not subprocess.check_output(['git','diff','HEAD','--','cover_letter.tex']),'cover_letter.tex changed'
+def nontitle(x):return [l for l in x.splitlines() if not l.startswith('\\title') and '\\sep' not in l]
+assert nontitle(open('title_page_IJES.tex').read())==nontitle(subprocess.check_output(['git','show','a4eb320:title_page_IJES.tex'],text=True)),'title page changed beyond the title'
+print('PASS cover letter unchanged; title page unchanged apart from the title line')
 print('Introduction reference placeholder removed; abstract-level references require full-text review before stronger claims')
 print('STATIC CHECK ONLY: does not replace pdflatex/BibTeX or editorial review')

@@ -4,7 +4,8 @@ from pathlib import Path
 body=Path('wp6b_body.tex').read_text();bib=Path('references_FINEL.bib').read_text()
 oldbody=subprocess.check_output(['git','show','2a818ff:wp6b_body.tex'],text=True)
 oldbib=subprocess.check_output(['git','show','2a818ff:references_FINEL.bib'],text=True)
-assert body.split('\\section{Limitations}',1)[1]==oldbody.split('\\section{Limitations}',1)[1], 'body from Limitations onward changed (WP6g restores figures/tables into Sections 2, 4 and 5.1 only)'
+cut=lambda x:x.split('\\section{Limitations}',1)[1].split('\\section{Conclusions}',1)[0]
+assert cut(body)==cut(oldbody), 'body from Limitations onward changed (WP6g restores figures/tables into Sections 2, 4 and 5.1 only)'
 # Existing bibliography remains unchanged apart from DOI additions to two records.
 def strip_allowed(s):
  for key in ('Whatmore1986','KayVousden1949'):
@@ -28,8 +29,11 @@ assert all(x['doi'].lower() in bib.lower() and x['check'].startswith('match') fo
 audit=Path('BIBLIOGRAPHY_AUDIT.md').read_text()
 for key in listed:assert '| '+key+' |' in audit
 assert 'NOT READ IN FULL — abstract-level support only' in audit
-for name in ['abstract.tex','highlight.tex','manuscript_FINEL.tex','manuscript_IJES_anonymized.tex','cover_letter.tex','title_page_IJES.tex']:
- assert not subprocess.check_output(['git','diff','2a818ff','--',name]),name
+def nontitle(x):return [l for l in x.splitlines() if not l.startswith('\\title') and '\\sep' not in l]
+assert not subprocess.check_output(['git','diff','2a818ff','--','cover_letter.tex']),'cover_letter.tex'
+for name in ['manuscript_FINEL.tex','manuscript_IJES_anonymized.tex','title_page_IJES.tex']:
+ old=subprocess.check_output(['git','show','2a818ff:'+name],text=True)
+ assert nontitle(old)==nontitle(Path(name).read_text()),name+' changed beyond title/keywords'
 print('PASS all body citations exist, 19 Crossref records, and three intentional uncited entries')
-print('PASS body from Limitations onward byte-identical (WP6g: figures and tables restored in Sections 2, 4, 5.1), unrelated bibliography preserved, protected files unchanged')
+print('PASS body Limitations section byte-identical (WP6g/WP7: figures and tables restored in Sections 2, 4, 5.1), unrelated bibliography preserved, protected files unchanged')
 print('PASS no prior manuscript number changed; no compile claim')

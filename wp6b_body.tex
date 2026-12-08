@@ -35,8 +35,11 @@ titanate crystal have been measured as a function of temperature
 ceramic has also been measured~\cite{Lang1969}; the composition is reported
 by Eklund and Karttunen~\cite{EklundKarttunen2023}.
 
-The effect of transverse confinement and thermal expansion on the polarity
-of the voltage in a barium titanate microcantilever is examined here. The full
+The effect of piezoelectric coupling, transverse confinement and thermal
+expansion on the open-circuit voltage of a barium titanate microcantilever is
+examined here. The voltage is separated into a part driven by the primary
+pyroelectric coefficient, which is screened by the piezoelectric coupling, and
+a thermal-expansion part, whose polarity depends on confinement. The full
 three-dimensional thermal contraction is retained before the plane-strain
 reduction in the present study. Plane-strain and plane-stress reductions are
 compared with finite-width calculations under idealized thermal and electrode
@@ -417,6 +420,81 @@ change with local restraint belongs to the idealized local model; the
 finite-width solution has different kinematics and is not assigned a value
 of $\lambda$.
 
+\subsection{Screening of the primary pyroelectric voltage}
+\label{sec:screening}
+For fixed geometry and material inputs, the voltage is affine in the primary coefficient
+$p_3$, because $p_3$ enters only the load vector (Section~\ref{sec:p3lin}). The coupled voltage can
+therefore be written exactly as $V_A=V_E+(V_A-V_E)$, where $V_E$ is the voltage
+with $p_3=0$ and $V_A-V_E$ is the part driven by $p_3$ in the presence of the
+piezoelectric coupling. In the stress-free interior, Eq.~(\ref{eq:interior_check}) is solved in
+closed form,
+\begin{equation}
+V^{\mathrm{int}}=\frac{\Delta T\,h}{2}\,\frac{p_3+\hat p_s}{\kappa_{33}+\kappa_c},
+\qquad
+\kappa_c=\mathbf e_z\mathbf C_n^{-1}\mathbf e_z^{T},
+\quad
+\hat p_s=\mathbf e_z\mathbf C_n^{-1}\boldsymbol\beta_n,
+\label{eq:screening}
+\end{equation}
+with $\mathbf e_z=(e_{31},e_{33})$, the in-plane block $\mathbf C_n$ of the
+stiffness and the thermal-stress components $\boldsymbol\beta_n=(\beta_{xx},\beta_{zz})$. The
+term $\kappa_c$ is the piezoelectric stiffening of the dielectric constant, and
+$\hat p_s$ is the plane-strain thermal-expansion coefficient of this interior;
+it is not the stress-free three-dimensional expression used in
+Section~\ref{sec:secondary}. For the nominal inputs,
+$\kappa_c=5.2265\times10^{-10}$~F\,m$^{-1}$ ($1.054\,\kappa_{33}$) and
+$\hat p_s=+40.24\,\mu\mathrm{C\,m^{-2}K^{-1}}$. The part driven by $p_3$ is the
+pyroelectric-only voltage $V_D$ multiplied by the screening ratio
+$\kappa_{33}/(\kappa_{33}+\kappa_c)=0.4868$, which reproduces the interior values
+$V_A-V_E=-1.67405$~V, $V_E=+0.19754$~V and $V_A=-1.47652$~V.
+
+Table~\ref{tab:screening} gives the decomposition for the interior solution, the
+plane-strain finite-element model and three finite widths. The screening ratio is
+$(V_A-V_E)/V_D$ with $V_D=-3.43865$~V. In plane strain it is $0.4919$ on the
+$80\times40$ mesh. With the classical clamp and a fixed thickness, it is
+$0.4970$, $0.4919$, $0.4893$, $0.4878$ and $0.4873$ for $L/h=5$, 10, 20, 50 and 100,
+approaching the interior value as the span increases. For the local restraint
+parameter $\lambda$ of Section~\ref{sec:formulation}, it increases from $0.4282$ at
+$\lambda=0$ to $0.4919$ at $\lambda=1$. For finite widths it increases from
+$0.4579$ at $W/h=30$ to $0.4815$ at $W/h=100$. Over the nine piezoelectric
+sensitivity points of Table~\ref{tab:piezo_sensitivity} it lies between $0.4492$
+and $0.5373$ in plane strain and between $0.4206$ and $0.5143$ at $W/h=40$;
+the interior formula, Eq.~(\ref{eq:screening}), gives $0.4442$ to $0.5323$ for the
+same nine $(e_{31},e_{33})$ pairs. For a fixed ratio $L/h$ the voltages scale
+linearly with $h$: the Case~A voltages are $-0.74892$, $-1.49784$ and
+$-2.99567$~V for $h=0.5$, 1 and $2\,\mu$m on a $40\times20$ mesh.
+\begin{table}[t]
+\centering
+\caption{Decomposition of the open-circuit voltage (V) at nominal material inputs. $V_E$ is the voltage with $p_3=0$; the screening ratio is $(V_A-V_E)/V_D$ with $V_D=-3.43865$~V. The interior values are analytical; plane strain uses the $80\times40$ classical-root mesh and finite widths use level-2 meshes.}
+\label{tab:screening}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Model & $V_A-V_E$ & $V_E$ & $V_A$ & ratio \\
+\midrule
+Interior (analytical) & $-1.67405$ & $+0.19754$ & $-1.47652$ & 0.4868 \\
+Plane strain & $-1.69144$ & $+0.19346$ & $-1.49798$ & 0.4919 \\
+$W/h=30$ & $-1.57456$ & $-0.05011$ & $-1.62468$ & 0.4579 \\
+$W/h=40$ & $-1.60116$ & $+0.00372$ & $-1.59744$ & 0.4656 \\
+$W/h=100$ & $-1.65584$ & $+0.11438$ & $-1.54147$ & 0.4815 \\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{results_wp7/screening_decomposition.pdf}
+\caption{Decomposition of the open-circuit voltage at nominal inputs. (a) Plane-strain $V_D$, the part driven by $p_3$ with piezoelectric coupling, the part with $p_3=0$ and the total $V_A$. (b) Screening ratio $(V_A-V_E)/V_D$ at finite widths (level-2 meshes). (c) The three voltages versus width; lines connect solved widths for display.}
+\label{fig:screening}
+\end{figure}
+The sampled variations therefore change the screening ratio by between about
+$-15\%$ and $+10\%$ of its nominal plane-strain value, whereas the
+thermal-expansion part changes sign. In the cases of this section and of
+Table~\ref{tab:e31phase}, $|V_E|$ does not exceed $0.32$~V, while the part
+driven by $p_3$ lies between $-1.45$ and $-1.85$~V, so the total voltage remains
+negative. These results use the mixed-source inputs of
+Appendix~\ref{app:material}; they do not establish the sign or size of the
+thermal-expansion part for a real specimen.
+
 \subsection{Finite-width calculations}
 Table~\ref{tab:width} reports the full-contraction finite-width results at
 selected widths. It is observed that Case E is negative for the sampled
@@ -556,6 +634,7 @@ $T$ (K) & $a$ (\AA) & $c$ (\AA)\\\midrule
 \end{table}
 
 \subsection{Secondary-pyroelectric consistency diagnostic}
+\label{sec:secondary}
 The Supporting Information values reported for 300 K by Eklund and
 Karttunen~\cite{EklundKarttunen2023} are primary $-341$, secondary $+72$
 and total $-269$ in $\mu\mathrm C\,\mathrm m^{-2}\mathrm K^{-1}$. For the
@@ -641,7 +720,13 @@ outside the present scope.
 \item The thermal contraction in all three material directions is retained
 before applying the plane-strain or plane-stress reduction. The
 omitted-expansion comparator is a counterfactual.
-\item Diagnostic Case E polarity depends on restraint, thermal-expansion
+\item The voltage is affine in the primary pyroelectric coefficient. The part
+driven by it is reduced by the piezoelectric coupling to a fraction of
+the pyroelectric-only voltage: $0.4919$ in plane strain, $0.4868$ in the
+stress-free interior, which equals $\kappa_{33}/(\kappa_{33}+\kappa_c)$, and
+between $0.42$ and $0.54$ over the sampled restraint, width, span and
+$(e_{31},e_{33})$ variations.
+\item The thermal-expansion (Case E) part is smaller and its polarity depends on restraint, thermal-expansion
 coefficients and $e_{31}$; the reported Table II accuracy for $e_{31}$ is
 $\pm0.6\,\mathrm{C/m^2}$. Total Case A remained negative for the sampled nominal cases; no
 universal device-polarity conclusion is established.

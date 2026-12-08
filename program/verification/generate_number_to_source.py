@@ -23,6 +23,7 @@ anchors=[
 ('\\subsection{Plane-strain reference and restraint}', 'Plane strain: `results_wp1/test_wp1.log`, `results_wp2/confinement_screen.csv`; interior: `results_wp6a/interior_lambda.csv`.'),
 ('Figure~\\ref{fig:cases}(a) shows the three voltages', 'Case voltages and the 16x8 sum/coupled comparison: `results_baseline/run_checks.log`, `results_wp1/voltages_all.csv`, `program/figure_code/make_figures.py`.'),
 ('For the analytical interior, Case E is approximately', 'Interior endpoints: `results_wp6a/interior_lambda.csv`.'),
+('\\subsection{Screening of the primary pyroelectric voltage}', 'WP7: `results_wp7/*.csv`, `program/verification/wp7_screening.py`, `wp7_postprocess.py`, `test_wp7.py`; e31/e33 sweep from `results_wp6c/piezo_sensitivity.csv`, 3D widths from `results_width_refinement/width_*_level_2.csv`; interior formula verified identically.'),
 ('\\subsection{Finite-width calculations}', 'Nominal width values: `results_width_refinement/width_{30,39,40,50,100}_level_2.csv`; interpolated alpha sensitivity: `crossing_sensitivity.csv`, `sensitivity_summary.md`.'),
 ('\\subsection{Polarity map and mesh sensitivity}', 'WP6a basis and residual: `results_wp6a/phase_coefficients.csv`, `mesh_sensitivity.csv`, `phase_case_E.pdf`; interpolated visualization.'),
 ('\\subsection{Thermal-expansion sensitivity}', 'Lattice fits: `results_width_refinement/alpha_window_check.csv`, `program/verification/results_wp4/local_alpha_diagnostic.csv`, `material_windows.csv`; transition values Nakatani2016 and EklundKarttunen2023.'),

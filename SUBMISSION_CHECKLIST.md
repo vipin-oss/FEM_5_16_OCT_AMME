@@ -26,3 +26,4 @@
   **NOT DONE**; keep verification and validation distinct.
 
 - WP6g: 10 figures restored; preview PDF (plain article class, 18 pages) builds with no undefined references. Journal-class (elsarticle) compile still NOT DONE: do in Overleaf.
+- WP7: title/abstract/highlights re-framed (screening ratio). Cover letter still uses an older title: update at the final stage. Authors/template deferred.
