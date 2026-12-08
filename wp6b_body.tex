@@ -325,6 +325,52 @@ in Eq.~\eqref{eq:screening}. These formulas describe a stress-free interior;
 the clamped root and finite-width fields are resolved by the finite-element
 models and are not represented by this local approximation.
 
+\section{Material inputs and thermal-expansion estimates}
+\label{sec:wp8-material}
+The numerical calculations use a mixed-source input set rather than a
+jointly measured set for one specimen. Table~\ref{tab:wp8-material}
+collects the nominal constants already specified in \appref{app:material}.
+The elastic, piezoelectric and dielectric entries follow the single-crystal
+input transcription of Zgonik et al.~\cite{Zgonik1994}. The transverse shear
+constant is required by the three-dimensional model, although it does not
+enter the two-dimensional normal-strain block. The pyroelectric input is the
+fixed-strain contribution taken from Eklund and Karttunen~\cite{EklundKarttunen2023};
+their density-functional calculation is not an experimental characterization
+of the mixed-source tensor set used here.
+
+\begin{table}[htbp]
+\centering
+\caption{Nominal material constants and provenance used in the conditional calculations.}
+\label{tab:wp8-material}
+\begin{tabular}{@{}lll@{}}\toprule
+Quantity & Nominal value & Source or construction \\\midrule
+$C_{11},C_{12},C_{13}$ & $222,108,111$ GPa & Zgonik et al. \\
+$C_{33},C_{44},C_{66}$ & $151,61,134$ GPa & Zgonik et al. \\
+$e_{15},e_{31},e_{33}$ & $34.2,-0.7,6.7$ C/m$^2$ & Zgonik et al. \\
+$\kappa_{11},\kappa_{33}$ & $2200,56$ $\varepsilon_0$ & Zgonik et al. \\
+$\alpha_1,\alpha_3$ & $21.8,-4.3$ $10^{-6}$ K$^{-1}$ & Lattice fit \\
+$p_3$ & $-3.41\times10^{-4}$ C m$^{-2}$ K$^{-1}$ & Eklund and Karttunen \\
+\bottomrule\end{tabular}
+\end{table}
+
+For a lattice parameter $l_i(T)$, the directional linear thermal-expansion
+coefficient is evaluated from the temperature derivative as
+\begin{equation}
+\alpha_i(T)=\frac{1}{l_i(T)}\frac{\mathrm d l_i}{\mathrm d T}.
+\label{eq:wp8-alpha-fit}
+\end{equation}
+The nominal thermal coefficients follow a linear fit to the reported lattice
+parameters of Nakatani et al.~\cite{Nakatani2016}. The lattice data and the
+window comparison are given in Section~\ref{sec:thermal-sensitivity}. A
+quadratic fit gives a different local derivative for the axial parameter.
+The resulting sensitivity to the fit form and temperature window is retained
+as a limitation: the sign of $\alpha_3$ at the reference temperature is not
+established by this fitting exercise. The fitted slope uncertainty does not
+remove the dependence on the assumed fit form. The thermal and primary
+pyroelectric coefficients are combined with elastic and piezoelectric inputs
+from a different source, and the resulting voltage predictions remain
+conditional on that combination.
+
 \section{Solution verification}
 \label{sec:verification}
 Three cases are computed on the $10\,\mu\mathrm{m}\times1\,\mu\mathrm{m}$ specimen
@@ -521,6 +567,24 @@ stiffness matrix.
 
 \subsection{Manufactured solution and independent checks}
 \label{sec:mms}
+Let $\bm u$ and $\phi$ denote the manufactured fields and let their
+finite-element approximations be denoted by $\bm u_h$ and $\phi_h$. The
+reported error measures are the domain-integrated norms
+\begin{equation}
+\|\bm u-\bm u_h\|_{L^2}=\left(\int_\Omega|\bm u-\bm u_h|^2\,\mathrm d\Omega\right)^{1/2},\quad
+|\bm u-\bm u_h|_{H^1}=\left(\int_\Omega|\nabla(\bm u-\bm u_h)|^2\,\mathrm d\Omega\right)^{1/2},
+\label{eq:wp8-displacement-norm}
+\end{equation}
+with analogous scalar norms for the potential. For two consecutive element
+sizes $h_c>h_f$, the observed rate of an error measure $E$ is calculated as
+\begin{equation}
+r=\frac{\log(E_c/E_f)}{\log(h_c/h_f)}.
+\label{eq:wp8-mms-rate}
+\end{equation}
+These are discretization verification measures for the prescribed smooth
+manufactured solution; they are not measurements of model accuracy for an
+experimental device.
+
 For a smooth manufactured coupled problem, refinement from 16 to 32 elements
 per side gives potential $L^2/H^1$ rates of approximately 2.019/1.001 with
 bilinear potential and 2.976/2.008 with biquadratic potential. The associated
@@ -713,6 +777,7 @@ physical uncertainty of $\alpha_3(300\,\mathrm K)$.}
 \end{figure}
 
 \subsection{Thermal-expansion sensitivity}
+\label{sec:thermal-sensitivity}
 The lattice data and reported standard uncertainties used in the fitting
 exercise are given in Table~\ref{tab:lattice}. For windows extending from
 298 K to successively higher temperatures, linear fits give $\alpha_3$

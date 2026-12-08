@@ -160,3 +160,10 @@ stationarity and electrode condition, element interpolation and block system,
 and a condensed interior derivation. `test_wp8a.py` checks these against the
 existing implementations. Further WP8 packages remain outstanding; manuscript
 compilation remains NOT DONE.
+
+## WP8b — material and verification expansion (partial)
+
+Added a source-qualified nominal material table, thermal-expansion definition
+and fit-window limitations, plus manufactured error-norm and rate definitions.
+Values are unchanged from the archived inputs. WP8c–e and additional WP8a
+formulation detail remain outstanding. Compilation NOT DONE.

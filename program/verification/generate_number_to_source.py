@@ -9,6 +9,7 @@ anchors=[
 ('\\section{Introduction}', 'Introduction citations and exact abstract-level scope: `BIBLIOGRAPHY_AUDIT.md`, `results_wp6f/reference_checks.csv`; Nakatani lattice values: `program/verification/lattice_source.csv`.'),
 ('\\section{Formulation}', 'Model definition and algebra, not measurements: `program/verification/tpfem.py`, `confinement.py`, `WP2_DERIVATION.md`.'),
 ('\\section{Numerical method}', 'FE formulation/element description: `program/verification/tpfem.py`, `width3d.py`.'),
+('\\section{Material inputs and thermal-expansion estimates}', 'Nominal material constants: `program/verification/tpfem.py`, `results_wp6c/zgonik_table_II_inputs.csv`, `results_wp6a/secondary_diagnostic.csv`; fits: `results_width_refinement/alpha_window_check.csv`. Mixed-source conditional model.'),
 ('\\section{Solution verification}', 'Verification overview; interior analytical crossing: `results_wp6a/interior_lambda.csv`, `program/verification/confinement.py`.'),
 ('\\subsection{Analytical result for Case D}', 'Closed-form Case D and FE agreement: `results_baseline/run_checks.log`, `results_baseline/unit_tests.log`, `results_wp1/voltages_all.csv`.'),
 ('\\subsection{Analytical stress-free interior solution}', 'Interior solution and span study: `results_baseline/run_checks.log` (sections 1), `results_wp6a/interior_lambda.csv`; classical-clamp FE span values from the same log.'),
