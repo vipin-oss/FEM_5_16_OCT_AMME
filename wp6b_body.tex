@@ -632,6 +632,8 @@ piezoelectric deformation and charge in the coupled problem.
 \label{fig:cases}
 \end{figure}
 
+\subsection{Plane-strain field maps}
+\label{sec:wp8-fields}
 Figure~\ref{fig:fields} depicts the Case~A fields over the specimen. The
 potential is zero on the grounded bottom face and reaches about $-1.5$~V on the
 top face, where the nodal potentials agree to round-off, as required by the
@@ -640,10 +642,11 @@ zero at the clamp to a few nanometres at the free end, and the strain field
 contains a localized layer near the clamped root. The tip deflection of
 Case~A is approximately $-7.1$~nm (Table~\ref{tab:rootbc} lists the Case~E
 values). The nodal strain at the root corner depends on the mesh and is not a
-converged result.
+converged result. The nodal field arrays and element-averaged electric field
+used to generate the figure are archived with the computation.
 \begin{figure}[t]
 \centering
-\includegraphics[width=\linewidth]{figures/Fig5_solved_fields}
+\includegraphics[width=\linewidth]{results_wp8/field_maps.pdf}
 \caption{Case~A fields on the $80\times40$ mesh: (a) potential; (b) $E_z$; (c) $\varepsilon_{xx}$; (d) displacement magnitude. The vertical scale is exaggerated and $E_z$ is element-averaged.}
 \label{fig:fields}
 \end{figure}

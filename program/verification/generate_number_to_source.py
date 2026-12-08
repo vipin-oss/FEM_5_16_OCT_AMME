@@ -23,6 +23,7 @@ anchors=[
 ('Classical and all-derivative root constraints', 'Mesh status: `results_width_refinement/README.md`, `attempt_status.txt`; third lateral level not done.'),
 ('\\subsection{Plane-strain reference and restraint}', 'Plane strain: `results_wp1/test_wp1.log`, `results_wp2/confinement_screen.csv`; interior: `results_wp6a/interior_lambda.csv`.'),
 ('Figure~\\ref{fig:cases}(a) shows the three voltages', 'Case voltages and the 16x8 sum/coupled comparison: `results_baseline/run_checks.log`, `results_wp1/voltages_all.csv`, `program/figure_code/make_figures.py`.'),
+('\\subsection{Plane-strain field maps}', 'Case A field arrays and CSV-based plot: `results_wp8/field_nodes.csv`, `field_cells.csv`, `program/verification/wp8_fields.py`; 80x40 classical BFS, mixed-source inputs.'),
 ('For the analytical interior, Case E is approximately', 'Interior endpoints: `results_wp6a/interior_lambda.csv`.'),
 ('\\subsection{Screening of the primary pyroelectric voltage}', 'WP7: `results_wp7/*.csv`, `program/verification/wp7_screening.py`, `wp7_postprocess.py`, `test_wp7.py`; e31/e33 sweep from `results_wp6c/piezo_sensitivity.csv`, 3D widths from `results_width_refinement/width_*_level_2.csv`; interior formula verified identically.'),
 ('\\subsection{Finite-width calculations}', 'Nominal width values: `results_width_refinement/width_{30,39,40,50,100}_level_2.csv`; interpolated alpha sensitivity: `crossing_sensitivity.csv`, `sensitivity_summary.md`.'),

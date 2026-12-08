@@ -167,3 +167,18 @@ Added a source-qualified nominal material table, thermal-expansion definition
 and fit-window limitations, plus manufactured error-norm and rate definitions.
 Values are unchanged from the archived inputs. WP8c–e and additional WP8a
 formulation detail remain outstanding. Compilation NOT DONE.
+
+## WP8c — field-map archive (study 1 only)
+
+Archived the regenerated Case A nodal potential, axial strain and displacement
+and element-averaged electric field; the displayed figure is generated from
+these CSVs. `test_wp8_fields.py` recomputes every archived value against the
+solver and checks the existing voltage and tip-deflection statements. The
+prior figure and regenerated figure differ in automatic axis tick layout, not
+in the field data; the new plot is used so its data provenance is explicit.
+Other WP8c studies and WP8d/e remain NOT DONE. Compilation NOT DONE.
+
+A preliminary combined lambda/e31 sweep was also archived without inserting
+its results into the manuscript. Its minimum screening ratio is below the
+prior sampled range; see `results_wp8/README.md`. Mesh refinement and the
+remaining studies are NOT DONE pending user review.
