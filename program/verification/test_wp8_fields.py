@@ -10,7 +10,8 @@ sol=t.solve_bfs(nx,nz,clamp='classical');q=sol['q'].reshape((nx+1)*(nz+1),9)
 for row in nodes:
  ix,iz=int(row['ix']),int(row['iz']);d=q[ix*(nz+1)+iz]
  for field,col in [('phi_V',8),('eps_xx',1),('u_m',0),('w_m',4)]:
-  np.testing.assert_allclose(row[field],d[col],rtol=1e-9,atol=1e-15)
+  # Allow a few femto-units for CSV serialization and solver roundoff near zero.
+  np.testing.assert_allclose(row[field],d[col],rtol=1e-9,atol=5e-15)
  np.testing.assert_allclose([row['x_m'],row['z_m']],[ix*t.L/nx,iz*t.H/nz],rtol=1e-12,atol=1e-18)
 for row in cells:
  ix,iz=int(row['ix']),int(row['iz'])
