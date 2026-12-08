@@ -150,3 +150,13 @@ Restored Figs. 1, 2, 3, 4, 5, 9 and 11 from `figures/` and the older verificatio
 
 ## WP7 — screening decomposition and re-framing (done by Claude)
 New section 5.2 "Screening of the primary pyroelectric voltage". Because V is affine in p3, V_A = V_E + (V_A - V_E). In the stress-free interior the p3-driven part equals V_D * kappa33/(kappa33 + kappa_c) = 0.4868 (kappa_c = e_z C_n^-1 e_z^T = 5.2265e-10 F/m); verified identically against `confinement.interior`. New solves (`program/verification/wp7_screening.py`, results in `results_wp7/`): plane-strain nominal decomposition, local-restraint sweep (lambda 0 to 1: ratio 0.4282 to 0.4919), span sweep (L/h 5 to 100: 0.4970 to 0.4873, element 0.25 um x h/16), thickness scaling (V proportional to h, residual below 1e-9). Archived data reused (`wp7_postprocess.py`): 3D widths (ratio 0.4579 at W/h=30 to 0.4815 at 100) and the nine WP6c (e31, e33) points (0.4492-0.5373 plane strain; 0.4206-0.5143 at W/h=40). Title, abstract, highlights, keywords, Introduction last paragraph and Conclusions re-framed around the screening result; the polarity result is retained as the thermal-expansion (Case E) part. Title changed in both manuscripts and `title_page_IJES.tex`; authors, affiliations, journal lines and cover letter are unchanged (cover letter still carries an older title: sync at the final stage). New test `test_wp7.py`; `test_wp6f.py` and `check_wp6b_latex.py` now allow the intended title/abstract/highlight changes. Fig. 11 x-axis tick overlap fixed. Journal-class compile NOT DONE.
+
+## WP8a — formulation expansion (partial)
+
+Reconciled WP6g/WP7 merge to the WP7 source manuscript, removing the duplicate
+schematic introduced by automatic merge and dropping incompatible local WP6g
+checks and audit. Added tetragonal Voigt tensors, full thermal contraction,
+stationarity and electrode condition, element interpolation and block system,
+and a condensed interior derivation. `test_wp8a.py` checks these against the
+existing implementations. Further WP8 packages remain outstanding; manuscript
+compilation remains NOT DONE.

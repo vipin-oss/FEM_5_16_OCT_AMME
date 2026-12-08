@@ -74,6 +74,59 @@ are
 \beta_{zz}=2C_{13}\alpha_1+C_{33}\alpha_3 .
 \label{eq:beta}
 \end{equation}
+
+\subsection{Kinematics and tetragonal material matrices}
+For the small-displacement approximation, the strain and electric field are
+obtained from the displacement and potential gradients. The engineering shear
+components are used in the work-conjugate Voigt vectors
+\begin{equation}
+\bm\varepsilon=(\varepsilon_{xx},\varepsilon_{yy},\varepsilon_{zz},
+\gamma_{yz},\gamma_{xz},\gamma_{xy})^T,\quad
+\gamma_{ij}=u_{i,j}+u_{j,i},\quad \bm E=-\nabla\phi .
+\label{eq:wp8-kinematics}
+\end{equation}
+The poling direction is taken along $z$. For tetragonal $4mm$ symmetry, the
+constitutive matrices used in the finite-width model are
+\begin{equation}
+\mathbf C=\begin{bmatrix}
+C_{11}&C_{12}&C_{13}&0&0&0\\
+C_{12}&C_{11}&C_{13}&0&0&0\\
+C_{13}&C_{13}&C_{33}&0&0&0\\
+0&0&0&C_{44}&0&0\\0&0&0&0&C_{44}&0\\
+0&0&0&0&0&C_{66}
+\end{bmatrix},\quad
+\mathbf e=\begin{bmatrix}
+0&0&0&0&e_{15}&0\\0&0&0&e_{15}&0&0\\
+e_{31}&e_{31}&e_{33}&0&0&0
+\end{bmatrix}.
+\label{eq:wp8-ce}
+\end{equation}
+The dielectric, thermal-expansion and primary pyroelectric inputs are
+\begin{equation}
+\bm\kappa=\operatorname{diag}(\kappa_{11},\kappa_{11},\kappa_{33}),\quad
+\bm\alpha=(\alpha_1,\alpha_1,\alpha_3,0,0,0)^T,\quad
+\bm p=(0,0,p_3)^T .
+\label{eq:wp8-kap}
+\end{equation}
+Their contraction is formed in three dimensions before imposing a reduction:
+\begin{equation}
+\bm\beta=\begin{bmatrix}
+(C_{11}+C_{12})\alpha_1+C_{13}\alpha_3\\
+(C_{11}+C_{12})\alpha_1+C_{13}\alpha_3\\
+2C_{13}\alpha_1+C_{33}\alpha_3\\0\\0\\0
+\end{bmatrix}.
+\label{eq:wp8-beta3d}
+\end{equation}
+In the plane-strain reference problem, the in-plane displacement components
+and potential depend on $x,z$ and the total transverse strain is zero.
+The local plane-stress limit is obtained by eliminating transverse strain
+under zero transverse stress, rather than by merely deleting a row of the
+three-dimensional tensors. A generalized-plane-strain approximation uses a
+single spatially uniform transverse strain with an integrated force condition.
+The finite-width calculation instead resolves the displacement and potential
+in three dimensions with traction-free lateral faces. The generalized strain
+condition does not reproduce the fully clamped root of that finite-width body.
+
 The comparison in which the $y$-axis thermal expansion is set to zero before
 this contraction is a counterfactual, not a material law for a free edge.
 
@@ -92,16 +145,6 @@ electrode is grounded and the top electrode is equipotential with zero net
 free charge. Lateral surfaces of the finite-width model are mechanically free
 and electrically insulating. The signed voltage is the top potential relative
 to the bottom potential.
-
-% WP6g figure insertion begin
-The model geometry and coupling pathways are shown in Figure~\ref{fig:wp6g-model}.
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.95\linewidth]{figures/Fig1_model_schematic.pdf}
-\caption{Schematic of the plane-strain cantilever, electrode conditions and coupling pathways; Case E is a diagnostic counterfactual.}
-\label{fig:wp6g-model}
-\end{figure}
-% WP6g figure insertion end
 
 Case A retains the nominal fixed-strain primary coefficient and all
 piezoelectric couplings. Case E sets the three-dimensional primary coefficient
@@ -156,6 +199,92 @@ its equation imposes zero net electrode charge. These equations are obtained
 from Eq.~\eqref{eq:enthalpy}, with $\theta$ prescribed and not solved as a
 heat-transfer field.
 
+
+\subsection{Stationarity and electrode constraint}
+The first variation of the electric enthalpy has the form
+\begin{equation}
+\delta\Pi=\int_\Omega\left[
+\bm\sigma^T\bm\varepsilon(\bm v)+\bm D^T\nabla\psi\right]
+\mathrm d\Omega-\delta W_{\mathrm{ext}} .
+\label{eq:wp8-variation}
+\end{equation}
+Here $\delta\bm E=-\nabla\psi$ and $\bm D=-\partial\mathcal H/\partial\bm E$.
+The electrode potential variation is constant on the floating conductor.
+After integration by parts, its independent variation imposes the prescribed
+resultant free charge, which is zero for the open-circuit condition. The
+potential is prescribed on the grounded electrode, and the voltage is
+\begin{equation}
+Q_{\mathrm{top}}=\int_{\Gamma_{\mathrm{top}}}\bm D\cdot\bm n\,\mathrm d\Gamma=0,
+\qquad V_{\mathrm{oc}}=\phi_{\mathrm{top}}-\phi_{\mathrm{bottom}} .
+\label{eq:wp8-charge}
+\end{equation}
+The sign of $Q$ is immaterial for its zero value; the signed voltage uses the
+specified top-minus-bottom convention. The temperature distribution is a
+prescribed loading field, not a thermal unknown in this stationary problem.
+
+\subsection{Finite-element interpolation and coupled blocks}
+On a rectangular two-dimensional element, a displacement component is
+interpolated by tensor products of one-dimensional cubic Hermite functions.
+For a coordinate $s\in[0,1]$ and physical element length $a$, the value and
+physical-derivative functions are
+\begin{equation}
+\bm H(s;a)=\left(1-3s^2+2s^3,\ a(s-2s^2+s^3),\
+3s^2-2s^3,\ a(-s^2+s^3)\right).
+\label{eq:wp8-hermite}
+\end{equation}
+At each corner the degrees of freedom for each displacement component are its
+value, the two first derivatives and the mixed derivative. The potential in
+the reference BFS formulation is bilinear. Writing the interpolation as
+\begin{equation}
+\bm u_h=\mathbf N_u\bm d_e,\quad \phi_h=\mathbf N_\phi\bm\varphi_e,
+\quad \bm\varepsilon_h=\mathbf B\bm d_e,\quad
+\nabla\phi_h=\mathbf G\bm\varphi_e,
+\label{eq:wp8-interpolation}
+\end{equation}
+the element equation and its load terms are
+\begin{equation}
+\begin{bmatrix}\mathbf K_{uu}&\mathbf K_{u\phi}\\
+\mathbf K_{u\phi}^T&-\mathbf K_{\phi\phi}\end{bmatrix}
+\begin{bmatrix}\bm d_e\\\bm\varphi_e\end{bmatrix}
+=\begin{bmatrix}\bm f_T\\-\bm f_p\end{bmatrix}.
+\label{eq:wp8-element}
+\end{equation}
+The individual blocks follow directly from the stress-charge convention:
+\begin{align}
+\mathbf K_{uu}&=\int_{\Omega_e}\mathbf B^T\mathbf C\mathbf B\,\mathrm d\Omega,
+&\mathbf K_{u\phi}&=\int_{\Omega_e}\mathbf B^T\mathbf e^T\mathbf G\,\mathrm d\Omega,\\
+\mathbf K_{\phi\phi}&=\int_{\Omega_e}\mathbf G^T\bm\kappa\mathbf G\,\mathrm d\Omega,
+&\bm f_T&=\int_{\Omega_e}\mathbf B^T\bm\beta\theta\,\mathrm d\Omega,\\
+\bm f_p&=\int_{\Omega_e}\mathbf G^T\bm p\theta\,\mathrm d\Omega.
+\label{eq:wp8-blocks}
+\end{align}
+The positive electric block is shown separately; it enters the assembled
+saddle-point matrix with a negative sign. For a locally condensed model all
+constitutive and load blocks in these integrals are replaced by the
+corresponding starred quantities in \appref{app:condense}. The BFS integration
+uses a tensor-product four-point Gauss rule in each element direction; the
+independent biquadratic Q9 implementation uses a three-point rule. Trilinear
+Hex8 elements use a two-point rule in each spatial direction. These choices
+refer to the implemented quadrature, not to a claim of experimental accuracy.
+
+The assembled full unknown vector is written as $\bm q=\mathbf T\bm q_r$,
+where fixed degrees of freedom are removed and all top-electrode potential
+degrees of freedom share one reduced variable. The reduced system is
+\begin{equation}
+\mathbf T^T\mathbf K\mathbf T\bm q_r=\mathbf T^T\bm f,\qquad
+\bm q_r=\mathbf S\left(\mathbf S\mathbf T^T\mathbf K\mathbf T\mathbf S\right)^{-1}
+\mathbf S\mathbf T^T\bm f .
+\label{eq:wp8-assembly}
+\end{equation}
+The diagonal scaling uses the reciprocal square root of the absolute diagonal
+of the reduced matrix. It is a change of algebraic variables and does not
+alter the prescribed boundary conditions. In the classical BFS clamp, the
+root displacement values and tangential derivatives are fixed; the additional
+normal and mixed derivatives are fixed in the all-derivative comparison.
+The Q9 and Hex8 root displacement values are fixed in their respective
+implementations. The tied-electrode equation is retained in the reduced
+system and enforces the zero resultant charge.
+
 The two-dimensional implementation uses bicubic Bogner--Fox--Schmit (BFS)
 displacements and bilinear potential, with a biquadratic potential used in
 manufactured-solution comparisons. The finite-width model uses trilinear
@@ -164,6 +293,37 @@ potential constraint and mesh definitions are summarized in
 \appref{app:finite}. The prescribed geometry and nominal material
 inputs are listed in \appref{app:material}. The reported results do not
 include flexoelectricity.
+
+\subsection{Stress-free interior voltage and screening}
+For the local reduced model, let the subscript $n$ select the axial and
+thickness normal strains and the $z$ electric component. In the interior
+approximation the normal stresses and electric displacement vanish. The
+mechanical equation may be solved for the strain and substituted into the
+electric equation to obtain
+\begin{equation}
+\bm\varepsilon_n=\mathbf C_{nn}^{*-1}
+(\bm\beta_n^*\theta+\bm e_n^{*T}E_z),\qquad
+0=(\kappa_{zz}^*+\bm e_n^*\mathbf C_{nn}^{*-1}\bm e_n^{*T})E_z
++(p_z^*+\bm e_n^*\mathbf C_{nn}^{*-1}\bm\beta_n^*)\theta .
+\label{eq:wp8-interior-derivation}
+\end{equation}
+With a linear temperature profile, integration gives the voltage expression
+\begin{equation}
+V_{\mathrm{int}}=h\bar\theta\,
+\frac{p_z^*+\bm e_n^*\mathbf C_{nn}^{*-1}\bm\beta_n^*}
+{\kappa_{zz}^*+\bm e_n^*\mathbf C_{nn}^{*-1}\bm e_n^{*T}},\qquad
+\bar\theta=\frac{\Delta T}{2}.
+\label{eq:wp8-interior-voltage}
+\end{equation}
+For Case E the original three-dimensional primary coefficient is set to zero
+before condensation. The reduced $p_z^*$ in the expression may nevertheless
+contain the induced thermal term arising from the eliminated strain; it is
+not discarded. In the plane-strain limit, $p_z^*=p_3$ and the difference
+between Cases A and E gives the primary-driven contribution. Dividing that
+contribution by the uncoupled Case D voltage gives the screening expression
+in Eq.~\eqref{eq:screening}. These formulas describe a stress-free interior;
+the clamped root and finite-width fields are resolved by the finite-element
+models and are not represented by this local approximation.
 
 \section{Solution verification}
 \label{sec:verification}
@@ -570,7 +730,7 @@ near 413 K in their crystal, whereas Eklund and Karttunen~\cite{EklundKarttunen2
 quote a Curie temperature of 396 K for BaTiO$_3$.
 
 
-For the Table II value $e_{31}=-0.7\pm0.6\,\mathrm{C/m^2}$\space{}
+For the Table II value $e_{31}=-0.7\pm0.6\,\mathrm{C/m^2}$
 reported by Zgonik et al.~\cite{Zgonik1994}, the sampled values in
 Table~\ref{tab:e31phase} show the combined sensitivity to $e_{31}$ and
 thermal expansion. At nominal expansion, the level-2 Case E sign-change
@@ -817,7 +977,7 @@ $C_{13}=1.11\times10^{11}$, $C_{33}=1.51\times10^{11}$,
 $C_{44}=6.10\times10^{10}$ and $C_{66}=1.34\times10^{11}$ Pa;
 $e_{15}=34.2$, $e_{31}=-0.7$ and $e_{33}=6.7$ C/m$^2$;
 $\kappa_{11}=2200\varepsilon_0$ and $\kappa_{33}=56\varepsilon_0$;
-$\alpha_1=21.8\times10^{-6}$\ and $\alpha_3=-4.3\times10^{-6}$ K$^{-1}$;
+$\alpha_1=21.8\times10^{-6}$ and $\alpha_3=-4.3\times10^{-6}$ K$^{-1}$;
 and $p_3=-3.41\times10^{-4}$ C m$^{-2}$ K$^{-1}$. The elastic,
 piezoelectric and dielectric constants follow the nominal single-crystal
 inputs \cite{Zgonik1994}, while the thermal and primary pyroelectric inputs

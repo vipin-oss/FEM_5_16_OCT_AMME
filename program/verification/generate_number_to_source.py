@@ -8,7 +8,6 @@ body=Path('wp6b_body.tex').read_text();lines=body.splitlines()
 anchors=[
 ('\\section{Introduction}', 'Introduction citations and exact abstract-level scope: `BIBLIOGRAPHY_AUDIT.md`, `results_wp6f/reference_checks.csv`; Nakatani lattice values: `program/verification/lattice_source.csv`.'),
 ('\\section{Formulation}', 'Model definition and algebra, not measurements: `program/verification/tpfem.py`, `confinement.py`, `WP2_DERIVATION.md`.'),
-('The model geometry and coupling pathways', 'Figure: `figures/Fig1_model_schematic.pdf`; geometry and conditions: `program/figure_code/make_fig1.py`, model inputs in `program/verification/tpfem.py`.'),
 ('\\section{Numerical method}', 'FE formulation/element description: `program/verification/tpfem.py`, `width3d.py`.'),
 ('\\section{Solution verification}', 'Verification overview; interior analytical crossing: `results_wp6a/interior_lambda.csv`, `program/verification/confinement.py`.'),
 ('\\subsection{Analytical result for Case D}', 'Closed-form Case D and FE agreement: `results_baseline/run_checks.log`, `results_baseline/unit_tests.log`, `results_wp1/voltages_all.csv`.'),
@@ -20,7 +19,6 @@ anchors=[
 ('\\subsection{Linearity in the pyroelectric coefficient}', 'p3 linearity: `results_baseline/unit_tests.log` (slope and residual); figure from `program/figure_code/make_figures.py`.'),
 ('\\subsection{Manufactured solution and independent checks}', 'MMS rates: `program/verification/results_wp3/mms.csv`, `results_width_refinement/mms_e0.csv`.'),
 ('For a smooth manufactured coupled problem', 'MMS rates: `program/verification/results_wp3/mms.csv`, `results_width_refinement/mms_e0.csv`.'),
-('The manufactured-solution error norms', 'MMS figure: `program/verification/plot_mms.py` and `program/verification/results_wp3/mms.csv`.'),
 ('Classical and all-derivative root constraints', 'Mesh status: `results_width_refinement/README.md`, `attempt_status.txt`; third lateral level not done.'),
 ('\\subsection{Plane-strain reference and restraint}', 'Plane strain: `results_wp1/test_wp1.log`, `results_wp2/confinement_screen.csv`; interior: `results_wp6a/interior_lambda.csv`.'),
 ('Figure~\\ref{fig:cases}(a) shows the three voltages', 'Case voltages and the 16x8 sum/coupled comparison: `results_baseline/run_checks.log`, `results_wp1/voltages_all.csv`, `program/figure_code/make_figures.py`.'),
