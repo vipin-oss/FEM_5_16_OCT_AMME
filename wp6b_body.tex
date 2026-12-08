@@ -535,6 +535,79 @@ potential constraint and mesh definitions are summarized in
 inputs are listed in \appref{app:material}. The reported results do not
 include flexoelectricity.
 
+\subsection{Hexahedral mapping and constraint implementation}
+For a rectangular Hex8 element with side lengths $(a,b,c)$, the map from
+natural coordinates is affine and has the Jacobian
+\begin{equation}
+\mathbf J=\operatorname{diag}(a/2,b/2,c/2),\qquad
+\nabla_{x,y,z}N_i=\mathbf J^{-T}\nabla_{\xi,\eta,\zeta}N_i,\qquad
+\det\mathbf J=abc/8 .
+\label{eq:wp8-hex-jacobian}
+\end{equation}
+The element matrix uses the two Gauss points $\pm1/\sqrt3$ in each natural
+coordinate with unit weights. With $\mathbf B_3$ assembled from
+Eq.~\eqref{eq:wp8-hex-b} and $\mathbf G_3$ from the physical potential
+shape gradients, the quadrature approximation is
+\begin{equation}
+\mathbf K_e=\sum_{g=1}^{8} (\det\mathbf J)_g
+\begin{bmatrix}
+\mathbf B_3^T\mathbf C\mathbf B_3 & \mathbf B_3^T\mathbf e^T\mathbf G_3\\
+\mathbf G_3^T\mathbf e\mathbf B_3 & -\mathbf G_3^T\bm\kappa\mathbf G_3
+\end{bmatrix}_g .
+\label{eq:wp8-hex-quadrature}
+\end{equation}
+The nodal mechanical vector has three displacement components per node,
+and the potential vector has one potential per node. The mechanical and
+potential vectors are grouped separately in the element matrix; their global
+indices are assembled into the interleaved nodal ordering. An element
+contributes to every global row and column associated with its local degrees
+of freedom. The geometry and coefficients are constant within each element,
+while the prescribed temperature is evaluated at the integration points.
+
+For an element starting at $z_e$ with thickness $c$, the prescribed thermal
+profile can be expressed using the zeroth and first thickness moments of its
+load integrand:
+\begin{equation}
+\bm f_e=\frac{\Delta T}{h}\left(z_e\bm f_{e,0}+\bm f_{e,1}\right),
+\quad
+\bm f_{e,0}=\int_{\Omega_e}\!\bm l\,\mathrm d\Omega,\quad
+\bm f_{e,1}=\int_{\Omega_e}\!(z-z_e)\bm l\,\mathrm d\Omega,
+\label{eq:wp8-hex-load-moments}
+\end{equation}
+where $\bm l=(\mathbf B_3^T\bm\beta,-\mathbf G_3^T\bm p)^T$.
+The two moments are integrated with the same rule as the element matrix.
+This expression also makes clear that $\theta$ is a prescribed load rather
+than an additional degree of freedom in the coupled system.
+
+For the boundary constraints, let $\bm q$ contain all assembled degrees of
+freedom and let $\bm q_r$ contain only independent variables. Every
+unconstrained degree is mapped to its own entry in $\bm q_r$; fixed entries
+have a zero row in $\mathbf T$. Every top-electrode potential row instead
+maps to the same independent electrode entry. For homogeneous prescribed
+conditions this gives the reduced equation
+\begin{equation}
+\bm q=\mathbf T\bm q_r,\qquad
+\mathbf T^T(\mathbf K\mathbf T\bm q_r-\bm f)=\bm0 .
+\label{eq:wp8-constraint-residual}
+\end{equation}
+The common electrode row of $\mathbf T^T$ sums the electrical residuals
+from all top-electrode nodes. The bottom potential is fixed to zero, which
+removes the additive potential gauge; the top variable is the signed
+voltage relative to that ground. Root displacement values are fixed for
+Hex8, but the lateral-face displacement values are not fixed away from the
+root. Reactions at fixed mechanical and grounded electrical degrees of
+freedom are not incorrectly set to zero by the reduced equilibrium equation.
+
+For a rectangular element, the scalar shape functions satisfy
+\begin{equation}
+\sum_i N_i^{H8}=1,\qquad \sum_i\nabla N_i^{H8}=\bm0 .
+\label{eq:wp8-hex-partition}
+\end{equation}
+Consequently, a constant potential and a rigid translation produce zero
+field and strain within an unconstrained element. These identities and
+symmetry of the assembled element blocks provide implementation checks;
+they are not a substitute for mesh convergence or experimental validation.
+
 \subsection{Primary-only limit and load superposition}
 When the piezoelectric tensor is suppressed, charge balance and the
 open-circuit condition for a through-thickness field give

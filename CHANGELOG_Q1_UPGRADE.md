@@ -253,3 +253,10 @@ Re-solved Cases A and E on two full-width uniform Hex8 levels, archived
 voltages and screening, added a table/CSV-derived figure, and verified against
 prior WP2 archives. All Case A values are negative; the sampled screening
 extrema are unchanged. Two levels do not establish an asymptotic rate.
+
+### WP8 Hex8 and constraint detail
+Added rectangular isoparametric mapping, two-point tensor quadrature,
+thermal-load moments, element-to-global ordering and transformation-based
+boundary and electrode constraints. Added tests for Hex8 partition of unity,
+tangent symmetry, rigid translations and constant-potential element modes.
+These implementation checks are not experimental validation.
