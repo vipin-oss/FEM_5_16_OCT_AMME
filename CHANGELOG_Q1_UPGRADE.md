@@ -213,3 +213,15 @@ extrema and their source rows in `screening_range.csv`. The displayed range
 highlights and conclusions are tested against the generated inventory. The
 new tornado plot is CSV-based. Remaining WP8 tasks are NOT DONE; compilation
 is NOT DONE.
+
+### WP8 formulation continuation
+Expanded work-conjugacy, plane-strain blocks, coupled local condensation,
+force-resultant generalized plane strain, strong/weak balance and electrode
+constraint, BFS/Q9/Hex8 interpolation, element residuals, assembly and the
+primary-only and affine-primary limits. Added `test_wp8_formulation.py` for
+plane-block extraction, Schur-complement substitution and interpolation
+properties. Existing WP8a, WP7, WP6f, selected-number audit, static LaTeX
+checks and number-map regeneration passed. Compilation and experimental
+validation remain NOT DONE. The scripted inventory now reports approximately
+7,145 prose words, 60 numbered display rows, 15 figures, nine tables and ten
+results subsections; word and figure targets and additional studies remain.

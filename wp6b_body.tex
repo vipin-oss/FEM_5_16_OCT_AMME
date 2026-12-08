@@ -183,6 +183,97 @@ as a spatially uniform global unknown whose transverse resultant is
 prescribed. It is distinct from both local condensation and a finite-width
 body with a fully fixed three-dimensional root.
 
+\subsection{Work-conjugate quantities and the reduced equations}
+For the engineering-shear convention, the stress vector is ordered as
+\begin{equation}
+\bm\sigma=(\sigma_{xx},\sigma_{yy},\sigma_{zz},\sigma_{yz},
+\sigma_{xz},\sigma_{xy})^T .
+\label{eq:wp8-stress-order}
+\end{equation}
+The scalar product $\bm\sigma^T\delta\bm\varepsilon$ is the mechanical
+virtual work density, including the shear terms without an additional factor.
+The electrical work-conjugate quantity is obtained from the electric enthalpy
+at prescribed temperature:
+\begin{equation}
+\bm\sigma=\left.\frac{\partial\mathcal H}{\partial\bm\varepsilon}\right|_{\bm E,\theta},
+\qquad
+\bm D=-\left.\frac{\partial\mathcal H}{\partial\bm E}\right|_{\bm\varepsilon,\theta}.
+\label{eq:wp8-conjugacy}
+\end{equation}
+In particular, differentiating the thermal terms gives $-\bm\beta\theta$
+in the stress and $\bm p\theta$ in the electric displacement. The
+spatially constant material coefficients used in the present computations
+are not differentiated with respect to temperature. The thermal field changes
+the loads but not the tangent matrix of a particular case.
+
+For the two-dimensional $x$--$z$ setting, the kinematic and electrical
+vectors used by the reference solver are
+\begin{equation}
+\bm s=(u_{,x},w_{,z},u_{,z}+w_{,x})^T,
+\qquad \bm E_s=(-\phi_{,x},-\phi_{,z})^T .
+\label{eq:wp8-plane-kinematics}
+\end{equation}
+When the total transverse strain is fixed to zero, the in-plane constitutive
+blocks are
+\begin{equation}
+\mathbf C_s=\begin{bmatrix}C_{11}&C_{13}&0\\C_{13}&C_{33}&0\\0&0&C_{44}\end{bmatrix},
+\quad
+\mathbf e_s=\begin{bmatrix}0&0&e_{15}\\e_{31}&e_{33}&0\end{bmatrix},
+\quad
+\bm\kappa_s=\begin{bmatrix}\kappa_{11}&0\\0&\kappa_{33}\end{bmatrix}.
+\label{eq:wp8-plane-blocks}
+\end{equation}
+The reduced equations retain the thermal contraction formed in the full
+space:
+\begin{equation}
+\bm\sigma_s=\mathbf C_s\bm s-\mathbf e_s^T\bm E_s-\bm\beta_s\theta,
+\qquad
+\bm D_s=\mathbf e_s\bm s+\bm\kappa_s\bm E_s+\bm p_s\theta .
+\label{eq:wp8-plane-stress-charge}
+\end{equation}
+The transverse stress need not vanish under this constraint. The two
+conditions $q=0$ and $\sigma_{yy}=0$ must not be interchanged: in the local
+restraint model the latter is approached only as the added restraint stiffness
+vanishes.
+
+Before eliminating $q$, the transverse stress is
+\begin{equation}
+\sigma_{yy}=\bm c^T\bm s+C_{11}q-\bm g^T\bm E_s-\beta_y\theta .
+\label{eq:wp8-transverse-stress}
+\end{equation}
+For the local energetic restraint, stationarity requires
+$\sigma_{yy}+Kq=0$. The inverse transverse stiffness is written as
+\begin{equation}
+f=\frac{1}{C_{11}+K}=\frac{1-\lambda}{C_{11}} .
+\label{eq:wp8-condensation-factor}
+\end{equation}
+Substitution of Eq.~\eqref{eq:restraint} into the in-plane stress and electric
+displacement yields the coupled Schur-complement blocks
+\begin{align}
+\mathbf C^*&=\mathbf C_s-f\bm c\bm c^T,
+&\mathbf e^*&=\mathbf e_s-f\bm g\bm c^T,\\
+\bm\kappa^*&=\bm\kappa_s+f\bm g\bm g^T,
+&\bm\beta^*&=\bm\beta_s-f\bm c\beta_y,\\
+\bm p^*&=\bm p_s+f\bm g\beta_y .
+\label{eq:wp8-schur-blocks}
+\end{align}
+The same elimination is applied to mechanical, piezoelectric, dielectric and
+load blocks. In particular, setting the original $\bm p$ to zero in Case~E
+does not remove the thermal term induced in $\bm p^*$. The constitutive
+limits are recovered by taking $f=1/C_{11}$ and $f=0$, respectively, for
+local transverse stress release and plane strain.
+
+In a generalized-plane-strain approximation the transverse strain is a
+single unknown rather than a pointwise condensed field. For a prescribed
+transverse resultant $N_y$, its additional variational equation is
+\begin{equation}
+\int_{\Omega_s}\sigma_{yy}\,\mathrm d\Omega=N_y .
+\label{eq:wp8-gps-resultant}
+\end{equation}
+The force-free version sets the right-hand side to zero. This generalized
+constraint uses a spatially uniform transverse strain and does not enforce
+all the kinematics of the three-dimensional clamped-root problem.
+
 \section{Numerical method}
 \label{sec:numerical}
 The mechanical and charge-balance weak forms are, for admissible test fields
@@ -221,6 +312,34 @@ Q_{\mathrm{top}}=\int_{\Gamma_{\mathrm{top}}}\bm D\cdot\bm n\,\mathrm d\Gamma=0,
 The sign of $Q$ is immaterial for its zero value; the signed voltage uses the
 specified top-minus-bottom convention. The temperature distribution is a
 prescribed loading field, not a thermal unknown in this stationary problem.
+
+\subsection{Balance equations and admissible variations}
+In the absence of body forces and free volume charge, the strong balance
+relations in the body are
+\begin{equation}
+\sigma_{ij,j}=0,\qquad D_{i,i}=0 .
+\label{eq:wp8-strong-balance}
+\end{equation}
+The prescribed root displacement and bottom-electrode potential are imposed
+on the trial fields. The corresponding virtual displacement and potential
+vanish on those Dirichlet boundaries, while the virtual potential is constant,
+not zero in general, on the floating electrode. Integration of the balance
+relations gives the boundary-work form
+\begin{equation}
+\int_\Omega\bm\varepsilon(\bm v)^T\bm\sigma\,\mathrm d\Omega
+=\int_{\Gamma_t}\bm v\cdot\bar{\bm t}\,\mathrm d\Gamma,
+\qquad
+\int_\Omega\nabla\psi\cdot\bm D\,\mathrm d\Omega
+=\int_{\partial\Omega}\psi\,\bm D\cdot\bm n\,\mathrm d\Gamma .
+\label{eq:wp8-weak-boundary}
+\end{equation}
+The free mechanical surfaces carry zero applied traction and the unelectroded
+surfaces are electrically insulating. For a floating conductor the constant
+virtual potential factors out of the boundary integral; the resulting scalar
+equation is the zero-resultant-charge condition in Eq.~\eqref{eq:wp8-charge}.
+The boundary condition is imposed on the integrated electrode charge, not on
+each point of the electrode separately. This distinction permits a local
+normal electric displacement while retaining zero net free charge.
 
 \subsection{Finite-element interpolation and coupled blocks}
 On a rectangular two-dimensional element, a displacement component is
@@ -285,6 +404,128 @@ The Q9 and Hex8 root displacement values are fixed in their respective
 implementations. The tied-electrode equation is retained in the reduced
 system and enforces the zero resultant charge.
 
+\subsection{Interpolation operators and element residuals}
+For a rectangular BFS element with local coordinates $(s,t)$ and side
+lengths $(a,b)$, the tensor-product functions associated with value and
+physical derivative degrees of freedom can be written as
+\begin{equation}
+N_{ij}^{rs}(s,t)=H_{i}^{r}(s;a)H_{j}^{s}(t;b),
+\qquad i,j,r,s\in\{0,1\},
+\label{eq:wp8-bfs-tensor}
+\end{equation}
+where the value and derivative functions $H_i^r$ are the entries of
+Eq.~\eqref{eq:wp8-hermite} associated with endpoint $i$. A displacement
+component has the nodal vector
+\begin{equation}
+\bm d_i=(u_i,u_{i,x},u_{i,z},u_{i,xz})^T .
+\label{eq:wp8-bfs-dofs}
+\end{equation}
+The analogous vector is used for the thickness displacement. The length
+factors in the derivative functions ensure that these degrees of freedom are
+physical derivatives, not derivatives with respect to a dimensionless element
+coordinate. A bilinear potential uses a single value at each element corner;
+the scalar corner functions on $(\xi,\eta)\in[-1,1]^2$ are
+\begin{equation}
+N_i^{\phi}=\tfrac14(1+\xi_i\xi)(1+\eta_i\eta),\qquad
+\xi_i,\eta_i\in\{-1,1\} .
+\label{eq:wp8-q1-shape}
+\end{equation}
+Writing the scalar displacement shape-function row as $\mathbf N$, the
+strain and potential-gradient operators in the plane model have the forms
+\begin{equation}
+\mathbf B=\begin{bmatrix}\mathbf N_{,x}&\mathbf0\\
+\mathbf0&\mathbf N_{,z}\\\mathbf N_{,z}&\mathbf N_{,x}\end{bmatrix},
+\qquad
+\mathbf G=\begin{bmatrix}\mathbf N^{\phi}_{,x}\\\mathbf N^{\phi}_{,z}\end{bmatrix}.
+\label{eq:wp8-bg-operators}
+\end{equation}
+These operators use engineering shear strain and the gradient of potential;
+the electric field is the negative of the latter. The signs in the off-diagonal
+and dielectric matrix blocks in Eq.~\eqref{eq:wp8-element} follow from this
+choice. The gradient operator is differentiated with respect to physical
+coordinates after the element mapping.
+
+For the independent Q9 comparison, the scalar one-dimensional quadratic
+Lagrange functions at coordinates $-1$, $0$ and $1$ are
+\begin{equation}
+L_1(r)=\tfrac12r(r-1),\quad L_2(r)=1-r^2,\quad
+L_3(r)=\tfrac12r(r+1).
+\label{eq:wp8-q9-functions}
+\end{equation}
+Their tensor products give the two-dimensional interpolation
+\begin{equation}
+N_{ij}^{Q9}(\xi,\eta)=L_i(\xi)L_j(\eta),\qquad i,j=1,2,3.
+\label{eq:wp8-q9-tensor}
+\end{equation}
+In that independent discretization the displacement and potential use
+biquadratic interpolation and only displacement values are prescribed at the
+root. In the manufactured-solution comparison the BFS displacement is also
+paired with a biquadratic potential. These two uses of a biquadratic scalar
+interpolation are distinguished from the bilinear-potential BFS reference.
+
+For a finite-width trilinear element the eight scalar functions are
+\begin{equation}
+N_i^{H8}=\tfrac18(1+\xi_i\xi)(1+\eta_i\eta)(1+\zeta_i\zeta),
+\qquad \xi_i,\eta_i,\zeta_i\in\{-1,1\}.
+\label{eq:wp8-hex-shape}
+\end{equation}
+Each node has three displacement values and one potential value. Their
+physical derivatives form a six-row engineering-strain operator and a
+three-row potential-gradient operator. For each node, the strain contribution
+is
+\begin{equation}
+\mathbf B_i^{H8}=\begin{bmatrix}
+N_{i,x}&0&0\\0&N_{i,y}&0\\0&0&N_{i,z}\\
+0&N_{i,z}&N_{i,y}\\N_{i,z}&0&N_{i,x}\\N_{i,y}&N_{i,x}&0
+\end{bmatrix}.
+\label{eq:wp8-hex-b}
+\end{equation}
+It is paired with $\mathbf G_i^{H8}=(N_{i,x},N_{i,y},N_{i,z})^T$.
+The same constitutive and load construction is used in the finite-width
+assembly, with the full three-dimensional tensors and thermal contraction.
+
+The element mechanical and electrical residuals corresponding to
+Eq.~\eqref{eq:wp8-element} are
+\begin{equation}
+\bm r_u^e=\mathbf K_{uu}^e\bm d_e+\mathbf K_{u\phi}^e\bm\varphi_e-\bm f_T^e,
+\qquad
+\bm r_\phi^e=\mathbf K_{u\phi}^{eT}\bm d_e-\mathbf K_{\phi\phi}^e\bm\varphi_e+\bm f_p^e.
+\label{eq:wp8-residuals}
+\end{equation}
+Their derivatives give the symmetric coupled element matrix
+\begin{equation}
+\frac{\partial(\bm r_u^e,\bm r_\phi^e)}
+{\partial(\bm d_e,\bm\varphi_e)}
+=\begin{bmatrix}\mathbf K_{uu}^e&\mathbf K_{u\phi}^e\\
+\mathbf K_{u\phi}^{eT}&-\mathbf K_{\phi\phi}^e\end{bmatrix}.
+\label{eq:wp8-tangent}
+\end{equation}
+This is a linear saddle-point system. It is symmetric but is not asserted to
+be positive definite because the potential block has negative sign in the
+enthalpy formulation. The manufactured and unit tests assess the assembled
+symmetry and selected limits rather than treating symmetry as physical
+validation.
+
+If $\mathbf A_e$ maps an element vector to global coordinates, assembly is
+expressed by
+\begin{equation}
+\mathbf K=\sum_e\mathbf A_e\mathbf K_e\mathbf A_e^T,
+\qquad \bm f=\sum_e\mathbf A_e\bm f_e .
+\label{eq:wp8-assembly-sum}
+\end{equation}
+The constraint transformation in Eq.~\eqref{eq:wp8-assembly} removes fixed
+unknowns and identifies the floating-electrode potential. The reduced
+residual and scaled diagonal are
+\begin{equation}
+\bm r_r=\mathbf T^T(\mathbf K\mathbf T\bm q_r-\bm f),\qquad
+S_{ii}=|K_{r,ii}|^{-1/2},\quad \mathbf K_r=\mathbf T^T\mathbf K\mathbf T.
+\label{eq:wp8-reduced-residual}
+\end{equation}
+The contribution of each tied potential degree of freedom to the common
+reduced equation is summed by $\mathbf T^T$. With the electrical natural data
+used here, this sum imposes zero net charge. The scaling changes the matrix
+conditioning and the numerical variables, not the underlying physical balance.
+
 The two-dimensional implementation uses bicubic Bogner--Fox--Schmit (BFS)
 displacements and bilinear potential, with a biquadratic potential used in
 manufactured-solution comparisons. The finite-width model uses trilinear
@@ -293,6 +534,30 @@ potential constraint and mesh definitions are summarized in
 \appref{app:finite}. The prescribed geometry and nominal material
 inputs are listed in \appref{app:material}. The reported results do not
 include flexoelectricity.
+
+\subsection{Primary-only limit and load superposition}
+When the piezoelectric tensor is suppressed, charge balance and the
+open-circuit condition for a through-thickness field give
+\begin{equation}
+E_z=-\frac{p_3\theta(z)}{\kappa_{33}},\qquad
+V_D=\frac{p_3}{\kappa_{33}}\int_0^h\theta(z)\,\mathrm dz .
+\label{eq:wp8-case-d-general}
+\end{equation}
+This expression is applicable to the one-dimensional electrical limit with
+no imposed free charge; it is not a formula for a finite-width piezoelectrically
+coupled solution. The linear profile gives the reference result in
+Eq.~\eqref{eq:Vpyro}. At fixed material matrices, geometry and temperature
+field, scaling the original primary coefficient by $s$ changes only its
+load contribution. Linearity of the assembled equations then gives
+\begin{equation}
+V(s)=V_E+s(V_A-V_E).
+\label{eq:wp8-p3-affine}
+\end{equation}
+Here $V_E$ is obtained by setting the original coefficient to zero before
+any constitutive condensation, and $V_A$ corresponds to its nominal value.
+The identity does not assert that $V_A$ equals the sum of the independent
+Case~D and Case~E voltages, because the constitutive matrix in Case~D has the
+piezoelectric terms suppressed.
 
 \subsection{Stress-free interior voltage and screening}
 For the local reduced model, let the subscript $n$ select the axial and
