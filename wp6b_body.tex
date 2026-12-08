@@ -1307,6 +1307,48 @@ $W/h$ & Case E (V) & Case A (V)\\\midrule
 \end{tabular}
 \end{table}
 
+\subsection{Screening at two finite widths}
+The finite-width Hex8 model was re-solved at $W/h=5$ and $20$ for Cases A
+and E, using the full thermal contraction and traction-free lateral faces.
+The primary-only reference $V_D$ is the uncoupled one-dimensional value
+for the same thickness, temperature profile and dielectric coefficient.
+The corresponding ratio is evaluated using the two coupled voltages, not
+by setting the total voltage equal to the sum of Cases D and E.
+
+\begin{table}[t]
+\centering
+\caption{Finite-width Case A and E voltages and screening ratios for two
+uniform Hex8 mesh levels. The meshes are listed as $n_x\times n_y\times n_z$.}
+\label{tab:wp8-width-5-20}
+\begin{tabular}{l l rrr}
+\hline
+$W/h$ & Mesh & $V_A$ (V) & $V_E$ (V) & Screening \\
+\hline
+5 & $20\times5\times2$ & $-1.7150$ & $-0.2216$ & 0.4343 \\
+5 & $40\times10\times4$ & $-1.7124$ & $-0.2231$ & 0.4331 \\
+20 & $20\times20\times2$ & $-1.6634$ & $-0.1197$ & 0.4489 \\
+20 & $40\times40\times4$ & $-1.6604$ & $-0.1208$ & 0.4477 \\
+\hline
+\end{tabular}
+\end{table}
+\begin{figure}[t]
+\centering
+\includegraphics[width=.7\linewidth]{results_wp8/width_5_20.pdf}
+\caption{Screening ratios at two finite widths on two uniform mesh levels.
+Lines connect the two sampled widths and do not certify the response between
+them.}
+\label{fig:wp8-width-5-20}
+\end{figure}
+It is observed in Table~\ref{tab:wp8-width-5-20} and
+Fig.~\ref{fig:wp8-width-5-20} that the level-two screening ratio is larger
+at $W/h=20$ than at $W/h=5$ for the specified inputs. Case~A remains
+negative and Case~E remains negative at both widths and mesh levels. These
+results reproduce the earlier archived uniform-mesh solutions. Two levels
+provide a mesh comparison but do not establish an asymptotic convergence
+rate. In particular, no third full lateral refinement is claimed; the
+previous larger-width third-level attempts exceeded available resources or
+failed to converge. This comparison does not identify a zero crossing.
+
 \subsection{Polarity map and mesh sensitivity}
 For fixed geometry and other coefficients, the linear Case E equations give
 $V_E=a\widehat\alpha_1+b\widehat\alpha_3$, where the hatted coefficients are

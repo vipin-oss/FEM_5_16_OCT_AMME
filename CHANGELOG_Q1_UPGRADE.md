@@ -247,3 +247,9 @@ used alpha3 and p3 load linearity to archive 65 grid points, and plotted the
 Case E zero contour. Independent off-basis A/E solves and the screening
 inventory passed; Case A stays negative on the sampled grid. Interpolation
 between e31 lines is visualization, not a certified phase boundary.
+
+### WP8 finite-width screening at W/h 5 and 20
+Re-solved Cases A and E on two full-width uniform Hex8 levels, archived
+voltages and screening, added a table/CSV-derived figure, and verified against
+prior WP2 archives. All Case A values are negative; the sampled screening
+extrema are unchanged. Two levels do not establish an asymptotic rate.

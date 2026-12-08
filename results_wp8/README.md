@@ -80,3 +80,10 @@ solves. The alpha3 and p3 load-affinity identities generate the 65 grid points;
 curve interpolates between e31 lines and is not a finite-width phase boundary.
 All sampled Case A voltages remain negative. The screening inventory includes
 the new phase grid and its extrema remain unchanged.
+
+`width_5_20.csv` contains independently rerun full-width Hex8 Case A/E
+solutions at W/h=5 and 20 on the two archived uniform mesh levels. The
+plot is generated from that CSV, and `test_wp8_width_5_20.py` checks the
+archived WP2 solutions, ratios, signs, solver residuals and table. A third
+full lateral mesh is not claimed; prior wider third-level attempts were
+limited by memory or iteration convergence.

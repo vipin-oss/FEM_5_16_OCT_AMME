@@ -33,6 +33,7 @@ anchors=[
 ('\\subsection{Root field decay and clamp sensitivity}', 'Root electric-field profiles and 5% threshold: `results_wp8/root_layer_fields.csv`, `root_layer_width.csv`, `program/verification/wp8_root_layer.py`; mesh- and criterion-dependent.'),
 ('\\subsection{Charge balance and energetic contributions}', 'Discrete energy decomposition and electrode residual: `results_wp8/energy_partition.csv`, `program/verification/wp8_energy.py`; plane strain per unit width.'),
 ('\\subsection{Finite-width calculations}', 'Nominal width values: `results_width_refinement/width_{30,39,40,50,100}_level_2.csv`; interpolated alpha sensitivity: `crossing_sensitivity.csv`, `sensitivity_summary.md`.'),
+('\\subsection{Screening at two finite widths}', '3D width 5 and 20 full-mesh solves: `results_wp8/width_5_20.csv`, `program/verification/wp8_width_5_20.py`; prior comparison `program/verification/results_wp2/width_3d.csv`.'),
 ('\\subsection{Polarity map and mesh sensitivity}', 'WP6a basis and residual: `results_wp6a/phase_coefficients.csv`, `mesh_sensitivity.csv`, `phase_case_E.pdf`; interpolated visualization.'),
 ('\\subsection{Thermal-expansion sensitivity}', 'Lattice fits: `results_width_refinement/alpha_window_check.csv`, `program/verification/results_wp4/local_alpha_diagnostic.csv`, `material_windows.csv`; transition values Nakatani2016 and EklundKarttunen2023.'),
 ('For the Table II value', 'WP6d brackets and residual: `results_wp6d/brackets.csv`, `coefficients.csv`; e31 accuracy: `results_wp6c/zgonik_table_II_inputs.csv` (user PDF transcription).'),
