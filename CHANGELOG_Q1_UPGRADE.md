@@ -260,3 +260,13 @@ thermal-load moments, element-to-global ordering and transformation-based
 boundary and electrode constraints. Added tests for Hex8 partition of unity,
 tangent symmetry, rigid translations and constant-potential element modes.
 These implementation checks are not experimental validation.
+
+### WP8e summary synchronization
+Updated the abstract, highlights, introduction and conclusions to describe
+the field-decay diagnostic, energy and charge checks, plane-strain phase map
+and finite-width comparisons while preserving the sampled screening range
+and validation limitations. Regenerated the number-to-source inventory and
+added `test_wp8e_sync.py`; protected-scope, WP7, source and static checks
+passed. The approximate body word count is still below 9,000 according to
+`count_manuscript.py`. No LaTeX compilation or experimental validation was
+performed.

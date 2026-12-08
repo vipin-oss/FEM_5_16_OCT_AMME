@@ -47,7 +47,12 @@ conditions. A diagnostic response with zero primary pyroelectric coefficient
 is distinguished from the total coupled response. The material inputs are
 assembled from different sources and do not represent a single independently
 characterized specimen. Numerical verification is reported; experimental
-validation has not been performed.
+validation has not been performed. The computations include an electric-field decay diagnostic for two root
+clamps, discrete charge and energy balances, and a plane-strain polarity map
+in $\alpha_3$ and $e_{31}$. The finite-width calculations resolve lateral
+traction-free faces rather than assigning an effective local restraint to a
+width. These studies separate mesh- and criterion-dependent numerical
+diagnostics from conclusions about the physical material.
 
 \section{Formulation}
 \label{sec:formulation}
@@ -1640,6 +1645,15 @@ The phase map interpolates between
 sampled widths and does not certify a continuum boundary.
 \item The sign of $\alpha_3$ near 300 K is undetermined by the examined
 linear and quadratic fitting windows.
+\item The plane-strain Case~E polarity map changes sign along a curve in
+$\alpha_3$ and $e_{31}$; between sampled $e_{31}$ lines the curve is
+interpolated. Case~A remains negative on the sampled phase grid.
+\item The electric-field root-decay width is sensitive to mesh, clamp and
+the chosen first-cell normalization. Charge and energy stationarity checks
+support the discrete implementation, not experimental validity.
+\item At $W/h=5$ and 20, two uniform Hex8 levels give negative Case~A and
+Case~E voltages for the nominal inputs. A third full lateral level is not
+established, and the two samples do not certify a width-dependent crossing.
 \item External thermopiezoelectric benchmark verification, full third-level
 lateral refinement and experimental validation remain incomplete.
 \end{itemize}
