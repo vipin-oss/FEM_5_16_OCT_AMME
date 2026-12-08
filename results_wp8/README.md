@@ -56,3 +56,11 @@ WP6c and finite-width A/E pairs, checks Case A and decomposition identities,
 and writes the range, source row and case to `screening_range.csv`. Run with
 `--check` to verify freshness. The sampled range is not a universal bound.
 The other WP8c/WP8d studies and further WP8a/WP8b/WP8e work remain incomplete.
+
+`energy_partition.csv` records 80x40 plane-strain Case A/D/E quadratic
+mechanical and dielectric energies, signed coupling and load work, thermal
+constant, elastic mismatch and discrete equilibrium/charge residuals, all
+per unit width. `wp8_energy.py` regenerates the archive and figure;
+`test_wp8_energy.py` re-solves, checks the balances and Case D voltage and
+checks the printed table. These are stationary-model energy terms, not a
+heat-transfer or thermodynamic-cycle calculation.

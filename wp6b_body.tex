@@ -1101,6 +1101,81 @@ factor.}
 \label{fig:wp8-oat}
 \end{figure}
 
+\subsection{Charge balance and energetic contributions}
+The plane-strain Case~A, D and E solutions were also examined through their
+assembled energy contributions per unit out-of-plane width. Let $\bm u$ and
+$\bm\phi$ denote the full displacement and potential coefficient vectors,
+with the constrained entries included. The nonnegative quadratic mechanical
+and dielectric contributions and the signed coupling contribution are
+\begin{equation}
+U_u=\tfrac12\bm u^T\mathbf K_{uu}\bm u,\quad
+U_d=\tfrac12\bm\phi^T\mathbf K_{\phi\phi}\bm\phi,\quad
+U_c=\bm u^T\mathbf K_{u\phi}\bm\phi .
+\label{eq:wp8-energies}
+\end{equation}
+The signed thermal-expansion and primary-electric load works are
+$W_T=\bm u^T\bm f_T$ and $W_p=\bm\phi^T\bm f_p$. The equilibrium equations
+give the two scalar checks
+\begin{equation}
+2U_u+U_c-W_T=0,\qquad U_c-2U_d+W_p=0 .
+\label{eq:wp8-energy-balances}
+\end{equation}
+These identities are discrete stationarity checks, rather than heat or
+thermodynamic cycle balances. They do not include an independently solved
+heat-transfer problem.
+
+The thermal-expansion contribution to the elastic mismatch energy includes
+the term independent of the displacement:
+\begin{equation}
+U_{\rm mis}=U_u-W_T+U_T,\qquad
+U_T=\tfrac12\int_\Omega\theta^2\bm\alpha^T\mathbf C\bm\alpha\,\mathrm d\Omega .
+\label{eq:wp8-mismatch-energy}
+\end{equation}
+The contraction in $U_T$ is evaluated with the full three-dimensional
+tensor, including the constrained transverse thermal strain. It is retained
+here even though it does not change the mechanical equilibrium at prescribed
+temperature. The plotted dielectric contribution is a positive quadratic
+field quantity; the electric enthalpy contains its negative. The coupling
+and thermal load work are signed and are not independent positive portions
+of a total energy.
+
+\begin{table}[t]
+\centering
+\caption{Plane-strain energy quantities per unit width for the 80 by 40
+classical-clamp solutions. The thermal constant is common to all cases.}
+\label{tab:wp8-energy}
+\begin{tabular}{lrrrr}
+\hline
+Case & $U_{\rm mis}$ & $U_d$ & $U_c$ & $W_T$ \\
+ & \multicolumn{4}{c}{($10^{-8}$ J m$^{-1}$)} \\
+\hline
+A & 1.8368 & 0.7421 & $-1.9143$ & 7.4016 \\
+D & 1.0745 & 3.9080 & 0 & 7.0120 \\
+E & 1.0876 & 0.0126 & 0.0251 & 6.9606 \\
+\hline
+\end{tabular}
+\end{table}
+\begin{figure}[t]
+\centering
+\includegraphics[width=.75\linewidth]{results_wp8/energy_partition.pdf}
+\caption{Elastic mismatch and dielectric quadratic energy for Cases A, D and E,
+per unit out-of-plane width. Signed coupling and thermal work are reported in
+Table~\ref{tab:wp8-energy}.}
+\label{fig:wp8-energy}
+\end{figure}
+It is observed in Table~\ref{tab:wp8-energy} and Fig.~\ref{fig:wp8-energy}
+that the dielectric contribution is largest in Case~D, in which the
+piezoelectric coupling is suppressed, while the elastic mismatch contribution
+is largest in Case~A. Case~E has no original primary coefficient and should
+not be interpreted as the total voltage response. The thermal constant is
+$4.5805\times10^{-8}$~J~m$^{-1}$ for each case. The largest absolute
+mechanical stationarity residual is below $3\times10^{-17}$~J~m$^{-1}$ and
+the largest electrical residual is below $9\times10^{-21}$~J~m$^{-1}$.
+Summing the discrete electrical residual over the tied top-electrode degrees
+of freedom gives a charge magnitude below $3\times10^{-21}$~C~m$^{-1}$ in
+each case. These are algebraic checks on the chosen meshes and inputs, not
+experimental validation or independent evidence of material accuracy.
+
 \subsection{Finite-width calculations}
 Table~\ref{tab:width} reports the full-contraction finite-width results at
 selected widths. It is observed that Case E is negative for the sampled

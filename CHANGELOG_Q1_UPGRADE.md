@@ -225,3 +225,10 @@ checks and number-map regeneration passed. Compilation and experimental
 validation remain NOT DONE. The scripted inventory now reports approximately
 7,145 prose words, 60 numbered display rows, 15 figures, nine tables and ten
 results subsections; word and figure targets and additional studies remain.
+
+### WP8 charge and energetic contributions
+Added 80x40 plane-strain Case A, D and E energy table, figure, CSV and
+independent checks of discrete mechanical and electrical stationarity and
+tied-electrode charge. The thermal-expansion constant is retained in elastic
+mismatch energy; signed coupling and thermal work are not claimed as positive
+parts of a total. Fixed-temperature energy checks do not validate the model.
