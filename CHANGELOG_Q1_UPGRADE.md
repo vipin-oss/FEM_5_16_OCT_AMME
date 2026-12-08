@@ -240,3 +240,10 @@ relative to the cell near x/h=8. The table and figure show mesh and clamp
 dependence; first-cell normalization changes with mesh, so these values are
 not a certified or converged physical boundary-layer thickness. Re-solve,
 previous archive comparison and independent width tests passed.
+
+### WP8 alpha3--e31 plane-strain phase diagram
+Combined three archived 80x40 bases with new solutions at two e31 values,
+used alpha3 and p3 load linearity to archive 65 grid points, and plotted the
+Case E zero contour. Independent off-basis A/E solves and the screening
+inventory passed; Case A stays negative on the sampled grid. Interpolation
+between e31 lines is visualization, not a certified phase boundary.

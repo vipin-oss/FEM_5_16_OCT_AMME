@@ -72,3 +72,11 @@ profile decay relative to the cell centre nearest x/h=8. The last-exceedance
 not a certified boundary-layer length. `test_wp8_root_layer.py` re-solves all
 four fields and independently recomputes widths; the 80x40 classical field is
 also compared with the previous field archive.
+
+`alpha_e31_basis.csv` and `alpha_e31_phase.csv` give five 80x40 plane-strain
+parameter lines, combining three archived bases and two new basis/nominal
+solves. The alpha3 and p3 load-affinity identities generate the 65 grid points;
+`test_wp8_alpha_e31.py` checks two additional direct A/E solutions. The zero
+curve interpolates between e31 lines and is not a finite-width phase boundary.
+All sampled Case A voltages remain negative. The screening inventory includes
+the new phase grid and its extrema remain unchanged.
