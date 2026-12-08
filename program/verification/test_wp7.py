@@ -27,20 +27,16 @@ pz=rd('results_wp7/piezo_screening.csv')
 for model,lo_hi in (('plane_strain',None),('3D_W_h_40',None)):
     v=[float(x['screening_ratio']) for x in pz if x['model']==model]; assert f(min(v),4) in body and f(max(v),4) in body,(model,min(v),max(v))
 v=[float(x['interior_formula_ratio']) for x in pz if x['model']=='plane_strain']; assert f(min(v),4) in body and f(max(v),4) in body
-# Scope the aggregate to all screening datasets, including both resolutions.
-allr=[float(r['screening_ratio']) for path in (
- 'results_wp7/piezo_screening.csv','results_wp7/lambda_sweep.csv',
- 'results_wp7/span_sweep.csv','results_wp7/width3d_decomposition.csv',
- 'results_wp7/decomposition_nominal.csv','results_wp8/restraint_e31_preflight.csv',
- 'results_wp8/restraint_e31_80x40.csv','results_wp8/restraint_e33_80x40.csv',
- 'results_wp8/loading_profiles.csv') for r in rd(path)]
-allr += [float(i['ratio_interior'])] + [float(r['interior_formula_ratio']) for r in pz if r['interior_formula_ratio']]
-allr += [(float(r['V_A'])-float(r['V_E']))/float(r['V_D']) for r in rd('results_wp7/thickness_scaling.csv')]
-lo,hi=f(min(allr),4),f(max(allr),4)
-assert (lo,hi)==('0.3992','0.5373'),(lo,hi)
-assert lo in body and hi in body
-for path in ('abstract.tex','highlight.tex'):
- text=Path(path).read_text();assert lo in text and hi in text,path
+# Every archived ratio and eligible A/E pair is rescanned, then checked
+# against all aggregate statements without hard-coded bounds.
+import subprocess
+subprocess.run(['python','program/verification/screening_range.py','--check'],check=True)
+rr=rd('results_wp8/screening_range.csv');lo=f(rr[0]['value'],4);hi=f(rr[1]['value'],4)
+abstract=Path('abstract.tex').read_text();highlights=Path('highlight.tex').read_text()
+assert re.search(r'ranges from '+re.escape(lo)+r' to\s+'+re.escape(hi),abstract)
+assert 'ratio '+lo+'--'+hi+' over sampled cases' in highlights
+assert 'ratio ranges from $'+lo+'$ to $'+hi+'$' in body
+assert 'from $'+lo+'$ to $'+hi+'$ over the sampled' in body
 
 part=[float(x['V_A_minus_V_E']) for x in pz]; assert -1.85<=min(part) and max(part)<=-1.44
 for r in rd('results_wp7/thickness_scaling.csv'): assert f(r['V_A']) in body

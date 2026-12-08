@@ -200,3 +200,16 @@ study with archived cases on two meshes, a CSV-based figure and a load
 superposition test. Case A is negative in all computed profiles. Existing
 screening-range tests include these values; the extrema are unchanged.
 Other requested WP8 packages remain incomplete. Compilation NOT DONE.
+
+## WP8d — screening-range inventory and one-at-a-time sensitivity
+
+All 20 one-at-a-time +/-10% perturbations were solved on the 80x40
+plane-strain mesh and archived in `results_wp8/oat_sensitivity_80x40.csv`.
+All sampled Case A voltages remain negative. The 80x40 e33-minus-10% ratio
+is 0.5414672789. `screening_range.py` scans archived screening ratios and
+compatible 3D and WP6c A/E pairs, checks the identities and sign, and records
+extrema and their source rows in `screening_range.csv`. The displayed range
+0.3992–0.5415 is restricted to sampled cases, not a general bound. Abstract,
+highlights and conclusions are tested against the generated inventory. The
+new tornado plot is CSV-based. Remaining WP8 tasks are NOT DONE; compilation
+is NOT DONE.

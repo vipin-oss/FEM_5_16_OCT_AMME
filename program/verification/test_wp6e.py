@@ -19,10 +19,14 @@ assert 'near 413 K' in body and '396 K' in body and '95 wt\\% BaTiO' in body and
 assert 'Adkins' not in body
 for path in ['manuscript_FINEL.tex','manuscript_IJES_anonymized.tex','cover_letter.tex','title_page_IJES.tex']:
  assert not subprocess.check_output(['git','diff','HEAD','--',path]),path
-# Only the specifically authorized screening-range sentences may change.
+# Permit only the specifically authorized aggregate range/description change.
+rr=list(csv.DictReader(open('results_wp8/screening_range.csv')))
+lo=f"{float(rr[0]['value']):.4f}";hi=f"{float(rr[1]['value']):.4f}"
 old=subprocess.check_output(['git','show','HEAD:abstract.tex'],text=True)
-old=old.replace('stiffening of the dielectric constant. The ratio remains between 0.42 and 0.54\nover the sampled restraint, finite-width, span and $e_{31}$, $e_{33}$ variations.', 'stiffening of the dielectric constant. Across the sampled restraint,\nfinite-width, span and piezoelectric variations, including the joint\nrestraint--piezoelectric sweeps, the screening ratio ranges from 0.3992 to\n0.5373; this range is not a general bound.')
+old=old.replace('finite-width, span and piezoelectric variations, including the joint', 'finite-width, span and material variations, including the joint')
+old=re.sub(r'(the screening ratio ranges from )\d+\.\d+( to\s+)\d+\.\d+',lambda m:m.group(1)+lo+m.group(2)+hi,old)
 assert Path('abstract.tex').read_text()==old
-old=subprocess.check_output(['git','show','HEAD:highlight.tex'],text=True).replace('ratio 0.42--0.54 over sampled cases','ratio 0.3992--0.5373 over sampled cases')
+old=subprocess.check_output(['git','show','HEAD:highlight.tex'],text=True)
+old=re.sub(r'(ratio )\d+\.\d+--\d+\.\d+( over sampled cases)',lambda m:m.group(1)+lo+'--'+hi+m.group(2),old)
 assert Path('highlight.tex').read_text()==old
 print('PASS source records, SI row transcriptions, measured/fitted distinctions, and protected files; no FE solve')

@@ -749,7 +749,7 @@ ratio is $0.3992$ on the preliminary $16\times8$ mesh and $0.3994$ on the
 $80\times40$ mesh. The two values are close for this particular point; this
 comparison is not a general discretization-error bound. Across all screening
 cases sampled in the earlier comparisons and the joint sweeps, including the
-preliminary mesh, the ratio ranges from $0.3992$ to $0.5373$. This range is
+preliminary mesh and the one-at-a-time material sweep, the ratio ranges from $0.3992$ to $0.5415$. This range is
 restricted to those cases and is not a general material or device bound.
 
 \begin{figure}[htbp]
@@ -802,6 +802,38 @@ heat-transfer problem.
 through-thickness temperature differences, evaluated on the $32\times16$
 classical-clamp plane-strain mesh. Case~E is diagnostic.}
 \label{fig:wp8-profiles}
+\end{figure}
+
+\subsection{One-at-a-time material sensitivity}
+\label{sec:wp8-oat}
+The material inputs are perturbed one at a time to distinguish the effect of
+individual constants from that of joint variations. Each elastic,
+piezoelectric, dielectric, thermal-expansion and primary-pyroelectric input
+listed in Figure~\ref{fig:wp8-oat} is multiplied separately by factors of
+$0.9$ and $1.1$, with all other inputs held at their nominal values. The
+screening ratio is evaluated using the Case~D voltage for the same perturbed
+material, so changes in permittivity and the primary coefficient are also
+represented in the denominator. These perturbations are a sensitivity
+exercise rather than probability intervals or a jointly characterized material set.
+
+Figure~\ref{fig:wp8-oat} shows the changes in $V_A$, diagnostic $V_E$ and
+screening ratio relative to the nominal plane-strain solution on the
+$80\times40$ classical-clamp mesh. Across these perturbations, Case~A is
+negative, ranging from $-1.68016$ to $-1.28552$~V. The screening ratio ranges
+from $0.4469$ to $0.5415$ within this one-at-a-time set; the upper value occurs
+for the reduced $e_{33}$ input. A change in thermal expansion modifies the
+thermal-expansion response, but does not change the primary-driven screening
+ratio in this linear fixed-stiffness model. The observed changes are conditional
+on the specified mesh and perturbation window.
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{results_wp8/oat_tornado.pdf}
+\caption{One-at-a-time material sensitivity of the total Case~A voltage,
+diagnostic Case~E voltage and screening ratio on the $80\times40$ plane-strain
+mesh. Each bar is a solved perturbation relative to the nominal response;
+$-10\%$ and $+10\%$ refer to the signed nominal input multiplied by the stated
+factor.}
+\label{fig:wp8-oat}
 \end{figure}
 
 \subsection{Finite-width calculations}
@@ -1034,7 +1066,7 @@ omitted-expansion comparator is a counterfactual.
 driven by it is reduced by the piezoelectric coupling to a fraction of
 the pyroelectric-only voltage: $0.4919$ in plane strain, $0.4868$ in the
 stress-free interior, which equals $\kappa_{33}/(\kappa_{33}+\kappa_c)$, and
-from $0.3992$ to $0.5373$ over the sampled restraint, width, span and
+from $0.3992$ to $0.5415$ over the sampled restraint, width, span and material
 $(e_{31},e_{33})$ variations, including the joint sweeps; this is not a
 general bound.
 \item The thermal-expansion (Case E) part is smaller and its polarity depends on restraint, thermal-expansion

@@ -46,3 +46,13 @@ increments are linear, quadratic and offset-plus-gradient; a uniform field is
 an auxiliary affine-load check, not an equal-difference case. Case A remains
 negative. `test_wp8_loading_profiles.py` checks the Case D integrals,
 superposition and displayed values. No heat equation is solved.
+
+The 80x40 one-at-a-time sweep is complete in `oat_sensitivity_80x40.csv`;
+`wp8_oat_sensitivity.py` generates the values and `wp8_plot_oat.py` generates
+`oat_tornado.pdf` from them. `test_wp8_oat.py` checks all 20 identities,
+values and signs and independently reruns the maximum screening-ratio case.
+`screening_range.py` scans archived screening ratios in WP7/WP8 and compatible
+WP6c and finite-width A/E pairs, checks Case A and decomposition identities,
+and writes the range, source row and case to `screening_range.csv`. Run with
+`--check` to verify freshness. The sampled range is not a universal bound.
+The other WP8c/WP8d studies and further WP8a/WP8b/WP8e work remain incomplete.
