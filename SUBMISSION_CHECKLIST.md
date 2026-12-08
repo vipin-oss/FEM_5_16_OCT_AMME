@@ -24,3 +24,5 @@
   author decisions include the Mina Kumari vs Arun Kumar Yadav discrepancy.
 - [ ] External thermopiezoelectric benchmark and experimental validation remain
   **NOT DONE**; keep verification and validation distinct.
+
+- WP6g: 10 figures restored; preview PDF (plain article class, 18 pages) builds with no undefined references. Journal-class (elsarticle) compile still NOT DONE: do in Overleaf.

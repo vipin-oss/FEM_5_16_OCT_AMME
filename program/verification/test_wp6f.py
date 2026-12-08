@@ -4,7 +4,7 @@ from pathlib import Path
 body=Path('wp6b_body.tex').read_text();bib=Path('references_FINEL.bib').read_text()
 oldbody=subprocess.check_output(['git','show','2a818ff:wp6b_body.tex'],text=True)
 oldbib=subprocess.check_output(['git','show','2a818ff:references_FINEL.bib'],text=True)
-assert body.split('\\section{Formulation}',1)[1]==oldbody.split('\\section{Formulation}',1)[1], 'body outside Introduction changed'
+assert body.split('\\section{Limitations}',1)[1]==oldbody.split('\\section{Limitations}',1)[1], 'body from Limitations onward changed (WP6g restores figures/tables into Sections 2, 4 and 5.1 only)'
 # Existing bibliography remains unchanged apart from DOI additions to two records.
 def strip_allowed(s):
  for key in ('Whatmore1986','KayVousden1949'):
@@ -31,5 +31,5 @@ assert 'NOT READ IN FULL — abstract-level support only' in audit
 for name in ['abstract.tex','highlight.tex','manuscript_FINEL.tex','manuscript_IJES_anonymized.tex','cover_letter.tex','title_page_IJES.tex']:
  assert not subprocess.check_output(['git','diff','2a818ff','--',name]),name
 print('PASS all body citations exist, 19 Crossref records, and three intentional uncited entries')
-print('PASS body outside Introduction byte-identical, unrelated bibliography preserved, protected files unchanged')
+print('PASS body from Limitations onward byte-identical (WP6g: figures and tables restored in Sections 2, 4, 5.1), unrelated bibliography preserved, protected files unchanged')
 print('PASS no prior manuscript number changed; no compile claim')
