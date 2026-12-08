@@ -24,3 +24,7 @@
   author decisions include the Mina Kumari vs Arun Kumar Yadav discrepancy.
 - [ ] External thermopiezoelectric benchmark and experimental validation remain
   **NOT DONE**; keep verification and validation distinct.
+
+- [ ] WP6g: verify the full Fig5 field arrays against an independent archived
+  dataset before restoring that figure; six figures were restored, nine total.
+- [ ] Compilation remains **NOT DONE**; compile both variants in Overleaf.

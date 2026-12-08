@@ -87,6 +87,16 @@ free charge. Lateral surfaces of the finite-width model are mechanically free
 and electrically insulating. The signed voltage is the top potential relative
 to the bottom potential.
 
+% WP6g figure insertion begin
+The model geometry and coupling pathways are shown in Figure~\ref{fig:wp6g-model}.
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\linewidth]{figures/Fig1_model_schematic.pdf}
+\caption{Schematic of the plane-strain cantilever, electrode conditions and coupling pathways; Case E is a diagnostic counterfactual.}
+\label{fig:wp6g-model}
+\end{figure}
+% WP6g figure insertion end
+
 Case A retains the nominal fixed-strain primary coefficient and all
 piezoelectric couplings. Case E sets the three-dimensional primary coefficient
 $p_3$ to zero before reduction and retains the piezoelectric coupling and the
@@ -109,7 +119,7 @@ q=\frac{\beta_y\theta+\bm g^T\bm E-\bm c^T\bm s}{C_{11}+K},\qquad
 \end{equation}
 For $K=0$ the transverse stress vanishes locally; the limit $K\to\infty$
 imposes $q=0$. The reduced stiffness, piezoelectric, dielectric,
-thermal-stress and pyroelectric blocks are given in Appendix~\ref{app:condense}.
+thermal-stress and pyroelectric blocks are given in \ref{app:condense}.
 The local parameter $\lambda$ is an idealized restraint parameter and is not
 identified with $W/h$. A generalized-plane-strain model instead treats $q$
 as a spatially uniform global unknown whose transverse resultant is
@@ -137,15 +147,15 @@ displacements and bilinear potential, with a biquadratic potential used in
 manufactured-solution comparisons. The finite-width model uses trilinear
 hexahedral displacement and potential fields. Element matrices, floating
 potential constraint and mesh definitions are summarized in
-Appendix~\ref{app:finite}. The prescribed geometry and nominal material
-inputs are listed in Appendix~\ref{app:material}. The reported results do not
+\ref{app:finite}. The prescribed geometry and nominal material
+inputs are listed in \ref{app:material}. The reported results do not
 include flexoelectricity.
 
 \section{Solution verification}
 \label{sec:verification}
 The exact one-dimensional pyroelectric limit (Case D) and an analytical
 stress-free interior solution are used for verification. The interior system
-is derived from the condensed blocks in Appendix~\ref{app:condense}; it does
+is derived from the condensed blocks in \ref{app:condense}; it does
 not resolve the finite clamped-root region. At the nominal material point the
 interior Case E voltage changes sign near $\lambda=0.4736$. The local
 finite-element solution gives a nearby crossing, with a difference that is
@@ -161,6 +171,16 @@ Pouladkhan~\cite{Pouladkhan2021}. The maximum discrepancy from the rounded
 published values is approximately 0.295\%. That comparison contains no thermal
 loading and does not verify a thermopiezoelectric device.
 
+% WP6g figure insertion begin
+The plane-strain mesh comparisons are shown in Figure~\ref{fig:wp6g-mesh}.
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\linewidth]{figures/Fig2_mesh_convergence.pdf}
+\caption{Plane-strain voltage and successive-mesh changes for the indicated element and root constraints. Case E is a diagnostic counterfactual; Case A remains negative for the plotted cases.}
+\label{fig:wp6g-mesh}
+\end{figure}
+% WP6g figure insertion end
+
 For a smooth manufactured coupled problem, refinement from 16 to 32 elements
 per side gives potential $L^2/H^1$ rates of approximately 2.019/1.001 with
 bilinear potential and 2.976/2.008 with biquadratic potential. The associated
@@ -169,6 +189,16 @@ With the coupling matrix $\mathbf e$ set to zero, the displacement rates are
 approximately 3.956/2.974 for both potential orders. The manufactured problem
 is an internal discretization check; these rates are not used to assert a
 general convergence theorem.
+
+% WP6g figure insertion begin
+The manufactured-solution error norms are shown in Figure~\ref{fig:wp6g-mms}.
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\linewidth]{figures/Fig11_mms.pdf}
+\caption{Internal manufactured-solution verification: displacement and potential error norms for the indicated discretizations.}
+\label{fig:wp6g-mms}
+\end{figure}
+% WP6g figure insertion end
 
 Classical and all-derivative root constraints were also compared, as were
 independent element formulations and two mesh levels for selected finite
@@ -188,6 +218,36 @@ Case A remains negative in both plane-strain calculations. The corresponding
 plane-stress Case E results are negative with both full contraction and the
 counterfactual. This comparison does not establish a polarity change in the
 total response or in a real device.
+
+% WP6g figure insertion begin
+The dependence on the primary-coefficient scale is shown in Figure~\ref{fig:wp6g-pyro}.
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\linewidth]{figures/Fig3_p3_linearity.pdf}
+\caption{Voltage response to primary-coefficient scaling and deviation from a fitted line. The zero-primary endpoint corresponds to diagnostic Case E, not the total Case A response.}
+\label{fig:wp6g-pyro}
+\end{figure}
+% WP6g figure insertion end
+
+% WP6g figure insertion begin
+The case-voltage comparison is shown in Figure~\ref{fig:wp6g-voltage}.
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\linewidth]{figures/Fig4_voltages_decomposition.pdf}
+\caption{Plane-strain case voltages and the comparison of their sum with the fully coupled response. Case E is a diagnostic counterfactual; Case A is negative.}
+\label{fig:wp6g-voltage}
+\end{figure}
+% WP6g figure insertion end
+
+% WP6g figure insertion begin
+The span and root-condition comparisons are shown in Figure~\ref{fig:wp6g-root}.
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\linewidth]{figures/Fig9_root_constraint_and_span.pdf}
+\caption{Diagnostic Case E comparison of span and interior solution, and of root and element choices with full contraction and omitted transverse expansion (counterfactual). These comparisons do not certify a finite-width crossing.}
+\label{fig:wp6g-root}
+\end{figure}
+% WP6g figure insertion end
 
 For the analytical interior, Case E is approximately $-0.2530$ V at the
 plane-stress endpoint and $+0.1975$ V at the plane-strain endpoint. The
@@ -260,7 +320,7 @@ near 413 K in their crystal, whereas Eklund and Karttunen~\cite{EklundKarttunen2
 quote a Curie temperature of 396 K for BaTiO$_3$.
 
 
-For the Table II value $e_{31}=-0.7\pm0.6\,\mathrm{C/m^2}$
+For the Table II value $e_{31}=-0.7\pm0.6\,\mathrm{C/m^2}$\space{}
 reported by Zgonik et al.~\cite{Zgonik1994}, the sampled values in
 Table~\ref{tab:e31phase} show the combined sensitivity to $e_{31}$ and
 thermal expansion. At nominal expansion, the level-2 Case E sign-change
@@ -500,7 +560,7 @@ $C_{13}=1.11\times10^{11}$, $C_{33}=1.51\times10^{11}$,
 $C_{44}=6.10\times10^{10}$ and $C_{66}=1.34\times10^{11}$ Pa;
 $e_{15}=34.2$, $e_{31}=-0.7$ and $e_{33}=6.7$ C/m$^2$;
 $\kappa_{11}=2200\varepsilon_0$ and $\kappa_{33}=56\varepsilon_0$;
-$\alpha_1=21.8\times10^{-6}$ and $\alpha_3=-4.3\times10^{-6}$ K$^{-1}$;
+$\alpha_1=21.8\times10^{-6}$\ and $\alpha_3=-4.3\times10^{-6}$ K$^{-1}$;
 and $p_3=-3.41\times10^{-4}$ C m$^{-2}$ K$^{-1}$. The elastic,
 piezoelectric and dielectric constants follow the nominal single-crystal
 inputs \cite{Zgonik1994}, while the thermal and primary pyroelectric inputs

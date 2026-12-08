@@ -5,7 +5,7 @@ matplotlib.use('Agg'); import matplotlib.pyplot as plt
 from matplotlib.ticker import NullFormatter
 plt.rcParams.update({'font.family':'serif','mathtext.fontset':'cm','font.size':9,'axes.linewidth':0.6,'lines.linewidth':1.1,'pdf.fonttype':42,'axes.spines.top':False,'axes.spines.right':False})
 OI={'blue':'#0072B2','orange':'#E69F00','verm':'#D55E00','green':'#009E73','grey':'#555555'}
-rows=list(csv.DictReader(open('verification/results/voltages_all.csv')))
+rows=list(csv.DictReader(open('verification/results_baseline/voltages_all.csv')))
 def ser(m,c): s=[r for r in rows if r['model']==m and r['case']==c]; return np.array([int(r['ndof']) for r in s]),np.array([float(r['V_volt']) for r in s])
 M=[('BFS all-derivative root, full beta','BFS, all-derivative root','o',OI['grey'],'--'),
    ('BFS classical clamp, full beta','BFS, classical clamp','s',OI['blue'],'-'),
@@ -23,7 +23,7 @@ for a_,t_ in zip(ax.ravel(),'abcd'): a_.annotate(f'({t_})',(-0.02,1.03),xycoords
 for a_ in ax.ravel(): a_.xaxis.set_minor_formatter(NullFormatter())
 fig.savefig('../figures/Fig2_mesh_convergence.pdf')
 # ---- Fig 9
-log=open('verification/results/run_checks.log').read()
+log=open('verification/results_baseline/run_checks.log').read()
 sp=re.findall(r'L=\s*(\d+) um nx=\d+: V_A=([-+\d.]+)\s+V_E=([-+\d.]+)',log); Ls=np.array([float(a) for a,_,_ in sp]); VE=np.array([float(c) for _,_,c in sp])
 ana=float(re.search(r'analytic: V_A=[-+\d.]+\s+V_E=([-+\d.]+)',log).group(1))
 fig,ax=plt.subplots(1,2,figsize=(6.6,2.7),constrained_layout=True)
@@ -37,14 +37,14 @@ simp={'BFS all-derivative root, simpl. beta':'BFS, all-deriv.','BFS classical cl
 full={'BFS all-derivative root, full beta':'BFS, all-deriv.','BFS classical clamp, full beta':'BFS, classical','Q9 classical clamp, full beta':'Q9, classical'}
 x=np.arange(3); w=0.36
 sv=[ser(k,'E')[1][-1] for k in simp]; fv=[ser(k,'E')[1][-1] for k in full]
-ax[1].bar(x-w/2,sv,w,color=OI['orange'],label='simplified reduction'); ax[1].bar(x+w/2,fv,w,color=OI['blue'],label='full contraction')
-ax[1].axhline(0,color='k',lw=0.6); ax[1].set_xticks(x); ax[1].set_xticklabels(list(full.values()),fontsize=7.5); ax[1].set_ylabel(r'Case E, $V_{\mathrm{oc}}$ (V)'); ax[1].set_ylim(-0.3,0.4); ax[1].legend(frameon=False,fontsize=7.5,loc='upper center',ncol=2)
+ax[1].bar(x-w/2,sv,w,color=OI['orange'],label='omitted transverse expansion\n(counterfactual)'); ax[1].bar(x+w/2,fv,w,color=OI['blue'],label='full contraction')
+ax[1].axhline(0,color='k',lw=0.6); ax[1].set_xticks(x); ax[1].set_xticklabels(list(full.values()),fontsize=7.5); ax[1].set_ylabel(r'Case E, $V_{\mathrm{oc}}$ (V)'); ax[1].set_ylim(-0.3,0.4); ax[1].legend(frameon=False,fontsize=7.5,loc='upper center',ncol=1)
 for a_,t_ in zip(ax,'ab'): a_.annotate(f'({t_})',(-0.02,1.03),xycoords='axes fraction',fontsize=9,fontweight='bold',ha='right')
 fig.savefig('../figures/Fig9_root_constraint_and_span.pdf')
 print('done',Ls,VE,ana)
 
 # ---- Fig 6 (consolidated; replaces old Figs 6-8): 3x3 alpha grid, classical clamp, 48x24
-g=list(csv.DictReader(open('verification/results/alpha_grid.csv')))
+g=list(csv.DictReader(open('verification/results_baseline/alpha_grid.csv')))
 S=[0.5,1.0,1.5]
 fig,ax=plt.subplots(1,2,figsize=(6.6,2.9),constrained_layout=True)
 for a_,key,lab in zip(ax,('V_E','V_A'),('(a) Case E','(b) Case A')):

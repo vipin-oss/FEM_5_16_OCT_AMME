@@ -144,3 +144,12 @@ Crossref metadata corrections and additions:
   publisher abstract pages supplied the legible chemical formulae.
 All new entries are abstract-level only; three intentionally uncited entries
 and the Megaw résumé limitation are documented in `BIBLIOGRAPHY_AUDIT.md`.
+
+## WP6g — figure restoration and source checks
+
+Six verified figures restored (model, mesh, p3 linearity, case voltages, span/
+root, MMS); Fig5 fields rejected because no independent saved field-array
+values were found for the required per-value check. Fig9 label changed to
+omitted transverse expansion (counterfactual); data unchanged. See
+`results_wp6g/figure_audit.md`. Three typography issues corrected. No existing
+result numbers changed. Compilation NOT DONE (Overleaf required).
