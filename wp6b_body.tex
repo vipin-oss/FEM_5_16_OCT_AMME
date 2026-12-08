@@ -723,7 +723,7 @@ $W/h=100$ & $-1.65584$ & $+0.11438$ & $-1.54147$ & 0.4815 \\
 \caption{Decomposition of the open-circuit voltage at nominal inputs. (a) Plane-strain $V_D$, the part driven by $p_3$ with piezoelectric coupling, the part with $p_3=0$ and the total $V_A$. (b) Screening ratio $(V_A-V_E)/V_D$ at finite widths (level-2 meshes). (c) The three voltages versus width; lines connect solved widths for display.}
 \label{fig:screening}
 \end{figure}
-The sampled variations therefore change the screening ratio by between about
+The individual variations considered above change the screening ratio by between about
 $-15\%$ and $+10\%$ of its nominal plane-strain value, whereas the
 thermal-expansion part changes sign. In the cases of this section and of
 Table~\ref{tab:e31phase}, $|V_E|$ does not exceed $0.32$~V, while the part
@@ -731,6 +731,43 @@ driven by $p_3$ lies between $-1.45$ and $-1.85$~V, so the total voltage remains
 negative. These results use the mixed-source inputs of
 Appendix~\ref{app:material}; they do not establish the sign or size of the
 thermal-expansion part for a real specimen.
+
+\subsection{Joint restraint and piezoelectric sensitivity}
+\label{sec:wp8-restraint-piezo}
+The local restraint and piezoelectric coefficients are varied jointly to
+examine the conditional screening response. Figures~\ref{fig:wp8-e31} and
+\ref{fig:wp8-e33} show the calculated total Case~A voltage and the screening
+ratio for the sampled combinations. Each cell represents an independently
+solved parameter point; the coloured regions do not certify a boundary between
+samples. The local restraint parameter is not identified with finite width.
+
+For the sampled $\lambda$--$e_{31}$ combinations, the screening ratio ranges
+from $0.3994$ to $0.5147$ on the $80\times40$ mesh. The corresponding
+$\lambda$--$e_{33}$ sweep gives $0.4084$ to $0.5135$. Total Case~A remains
+negative at all these solved points. At the minimum of the first sweep, the
+ratio is $0.3992$ on the preliminary $16\times8$ mesh and $0.3994$ on the
+$80\times40$ mesh. The two values are close for this particular point; this
+comparison is not a general discretization-error bound. Across all screening
+cases sampled in the earlier comparisons and the joint sweeps, including the
+preliminary mesh, the ratio ranges from $0.3992$ to $0.5373$. This range is
+restricted to those cases and is not a general material or device bound.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{results_wp8/restraint_e31_maps.pdf}
+\caption{Total Case~A voltage and screening ratio over sampled local restraint
+and $e_{31}$ values. Each cell denotes a solved point on the $80\times40$
+classical-clamp mesh; the diagnostic Case~E voltage enters the ratio.}
+\label{fig:wp8-e31}
+\end{figure}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{results_wp8/restraint_e33_maps.pdf}
+\caption{Total Case~A voltage and screening ratio over sampled local restraint
+and $e_{33}$ values on the $80\times40$ classical-clamp mesh. Each cell
+denotes a solved point, not a certified phase boundary.}
+\label{fig:wp8-e33}
+\end{figure}
 
 \subsection{Finite-width calculations}
 Table~\ref{tab:width} reports the full-contraction finite-width results at
@@ -962,8 +999,9 @@ omitted-expansion comparator is a counterfactual.
 driven by it is reduced by the piezoelectric coupling to a fraction of
 the pyroelectric-only voltage: $0.4919$ in plane strain, $0.4868$ in the
 stress-free interior, which equals $\kappa_{33}/(\kappa_{33}+\kappa_c)$, and
-between $0.42$ and $0.54$ over the sampled restraint, width, span and
-$(e_{31},e_{33})$ variations.
+from $0.3992$ to $0.5373$ over the sampled restraint, width, span and
+$(e_{31},e_{33})$ variations, including the joint sweeps; this is not a
+general bound.
 \item The thermal-expansion (Case E) part is smaller and its polarity depends on restraint, thermal-expansion
 coefficients and $e_{31}$; the reported Table II accuracy for $e_{31}$ is
 $\pm0.6\,\mathrm{C/m^2}$. Total Case A remained negative for the sampled nominal cases; no

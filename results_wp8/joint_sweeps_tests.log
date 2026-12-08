@@ -1,0 +1,39 @@
+=== test_wp8_restraint_piezo.py ===
+PASS joint grids, voltage identities, Case A signs, WP7/WP6c baselines and independently recomputed minimum
+=== test_wp7.py ===
+PASS WP7: identities, table transcription, quoted ranges and thickness scaling
+=== test_wp6e.py ===
+PASS source records, SI row transcriptions, measured/fitted distinctions, and protected files; no FE solve
+=== test_wp6f.py ===
+PASS all body citations exist, 19 Crossref records, and three intentional uncited entries
+PASS body Limitations section byte-identical (WP6g/WP7: figures and tables restored in Sections 2, 4, 5.1), unrelated bibliography preserved, protected files unchanged
+PASS no prior manuscript number changed; no compile claim
+=== test_wp8a.py ===
+PASS full 4mm contraction and piezoelectric matrices, Hermite endpoints, condensed interior voltage for A and E
+=== test_wp8b.py ===
+PASS material table against solver inputs and MMS observed-rate formula against CSV
+=== test_wp8_fields.py ===
+PASS all archived Case A nodal fields, cell-averaged Ez, voltage and manuscript statements
+=== audit_wp6b_numbers.py ===
+PASS original five cited keys and removed Introduction reference placeholder
+PASS width table E/A transcription
+PASS analytic constraint, published discrepancy, MMS and e=0 numeric statements
+PASS interior zero/endpoints, phase-map residual and mesh sensitivity
+PASS mixed-source diagnostic calculations; SI transcription separately user-confirmed
+PASS all 8 lattice table rows and both reported uncertainties against transcribed CSV
+Audit scope: selected numerical claims, not validation or full source verification.
+=== check_wp6b_latex.py ===
+PASS manuscript_FINEL.tex balanced braces/environments, input and figure paths, labels/refs, citations, protected metadata; cited keys: Whatmore1986,Bowen2014,Mindlin1974,Goernandt2002,Mindlin1974,Nowacki1978,Kuang2009,Goernandt2002,Ashida2000,Vel2001,Vel2003,Curatolo2019,Luschi2019,Maurini2006,Karthik2011,Tong2014,Tong2014,Arli2024,EklundKarttunen2023,Nakatani2016,Lang1969,EklundKarttunen2023,Zgonik1994,EklundKarttunen2023,Nakatani2016,Pouladkhan2021,Nakatani2016,EklundKarttunen2023,Zgonik1994,Nakatani2016,EklundKarttunen2023,Yang2005,EklundKarttunen2023,Zgonik1994,Nakatani2016,EklundKarttunen2023
+PASS manuscript_IJES_anonymized.tex balanced braces/environments, input and figure paths, labels/refs, citations, protected metadata; cited keys: Whatmore1986,Bowen2014,Mindlin1974,Goernandt2002,Mindlin1974,Nowacki1978,Kuang2009,Goernandt2002,Ashida2000,Vel2001,Vel2003,Curatolo2019,Luschi2019,Maurini2006,Karthik2011,Tong2014,Tong2014,Arli2024,EklundKarttunen2023,Nakatani2016,Lang1969,EklundKarttunen2023,Zgonik1994,EklundKarttunen2023,Nakatani2016,Pouladkhan2021,Nakatani2016,EklundKarttunen2023,Zgonik1994,Nakatani2016,EklundKarttunen2023,Yang2005,EklundKarttunen2023,Zgonik1994,Nakatani2016,EklundKarttunen2023
+PASS abstract.tex braces
+PASS highlight.tex braces
+PASS cover letter unchanged; title page unchanged apart from the title line
+Introduction reference placeholder removed; abstract-level references require full-text review before stronger claims
+STATIC CHECK ONLY: does not replace pdflatex/BibTeX or editorial review
+PASS exact number-map regeneration; 438 body lines inventoried
+Approximate prose words: 5709
+Numbered display equations (including align rows): 31
+Figures: 13
+Tables: 9
+Results subsections: 8
+Compilation NOT DONE (Overleaf).

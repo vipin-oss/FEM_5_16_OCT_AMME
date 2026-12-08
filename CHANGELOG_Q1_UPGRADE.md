@@ -182,3 +182,13 @@ A preliminary combined lambda/e31 sweep was also archived without inserting
 its results into the manuscript. Its minimum screening ratio is below the
 prior sampled range; see `results_wp8/README.md`. Mesh refinement and the
 remaining studies are NOT DONE pending user review.
+
+## WP8c — joint restraint–piezoelectric sweeps and screening range
+
+The user authorized continuation after noting independent 80x40 agreement.
+Two 18-point 80x40 local-restraint sweeps, e31 and e33, were solved and
+archived. All sampled Case A voltages remain negative. The combined sampled
+screening range is 0.3992–0.5373, including the 16x8 preflight and prior
+WP7 cases; it is not a general bound. Abstract, highlights and conclusions
+were updated and tests now derive the range from archived data. Additional
+WP8 studies remain NOT DONE. Compilation remains NOT DONE.
